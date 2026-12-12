@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=19').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=20').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -103,7 +103,7 @@ setInterval(()=>{
 function renderCarrinho(){
  const ul=document.getElementById('carrinho');
  ul.innerHTML=carrinho.length?carrinho.map((c,i)=>
-  `<li><span>${c.jogo}</span><span>R$ <input type="number" min="1" value="${c.valor}" data-valor-item="${i}"></span></li>`).join('')
+  `<li><span>${c.jogo}</span><span>R$ <input type="number" min="1" value="${c.valor}" data-valor-item="${i}"><button class="remover" data-remover="${i}" title="Remover">✕</button></span></li>`).join('')
   :'<li class="vazio">Nenhuma aposta ainda. Toque num jogo acima.</li>';
  const total=carrinho.reduce((s,c)=>s+c.valor,0);
  document.getElementById('total').textContent='R$ '+total;
@@ -146,7 +146,7 @@ function abrirTela(modalidade){
   };
  }
  const boxValores=document.getElementById('tela-valores');
- let valorEscolhido=valor;
+ let valorEscolhido=1;
  if(modalidade==='Grupo'){boxValores.hidden=true;}
  else{
   boxValores.hidden=false;
@@ -162,8 +162,9 @@ function abrirTela(modalidade){
  document.getElementById('tela-adicionar').onclick=()=>{
   if(!escolha){document.getElementById('tela-escolha').textContent='Escolha primeiro 👆';return;}
   carrinho.push({jogo:`Bicho ${modalidade} ${escolha}`,valor:valorEscolhido});
-  renderCarrinho();tela.hidden=true;
-  document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});
+  renderCarrinho();
+  document.getElementById('tela-escolha').textContent=
+   `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`;
  };
 }
 document.getElementById('voltar').addEventListener('click',()=>
@@ -173,6 +174,8 @@ document.addEventListener('change',e=>{
  if(inp){carrinho[+inp.dataset.valorItem].valor=Math.max(1,+inp.value||1);renderCarrinho();}
 });
 document.addEventListener('click',e=>{
+ const rem=e.target.closest('[data-remover]');
+ if(rem){carrinho.splice(+rem.dataset.remover,1);renderCarrinho();return;}
  const sel=e.target.closest('[data-sel]');
  if(sel){escolha=sel.dataset.sel;
   document.querySelectorAll('[data-sel]').forEach(x=>x.classList.toggle('sel',x===sel));
@@ -247,8 +250,9 @@ function abrirLoteria(nome){
     `Faltam números: escolha ${r.n}`+(r.extra?` + ${r.extra.n} ${r.extra.nome.toLowerCase()}`:'')+' 👆';
    return;}
   carrinho.push({jogo:nome+' '+s.p.join(' ')+(s.e.length?' + '+s.e.join(' '):''),valor});
-  renderCarrinho();tela.hidden=true;
-  document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});
+  renderCarrinho();
+  document.getElementById('tela-escolha').textContent=
+   '✅ Foi pro carrinho: '+nome+'. Pode jogar de novo ou voltar.';
  };
 }
 
