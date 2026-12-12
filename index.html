@@ -23,12 +23,7 @@
     <p class="fonte">Resultado oficial: <a href="https://dclottery.com/games/dc-4" target="_blank" rel="noopener">DC-4 · Washington DC (EUA)</a> · 3x ao dia</p>
     <p class="ultimo" id="dc-ultimo"></p>
     
-    <div class="modalidades">
-      <button data-jogo="Grupo">Grupo<br><small>paga 18x</small></button>
-      <button data-jogo="Dezena">Dezena<br><small>paga 60x</small></button>
-      <button data-jogo="Centena">Centena<br><small>paga 600x</small></button>
-      <button data-jogo="Milhar">Milhar<br><small>paga 6000x</small></button>
-    </div>
+    <div class="modalidades" id="modalidades"></div>
     <p class="contador">Próximo sorteio do bicho em <strong id="dc-contador">--:--:--</strong></p>
   </section>
 
@@ -42,17 +37,13 @@
     <h2>🛒 Seu carrinho</h2>
     <ul id="carrinho"><li class="vazio">Nenhuma aposta ainda. Toque num jogo acima.</li></ul>
     <p class="total">Total: <strong id="total">R$ 0</strong></p>
-    <div class="valores">
-      <span>Valor da aposta:</span>
-      <button class="valor ativo" data-valor="5">R$ 5</button>
-      <button class="valor" data-valor="10">R$ 10</button>
-      <button class="valor" data-valor="20">R$ 20</button>
-    </div>
+    
     <label class="promo">Código promocional (opcional)
       <input id="promo" type="text" placeholder="Ex.: JOAO28" autocomplete="off">
       <small>Com código, você entra no sorteio dos influenciadores mesmo se perder.</small>
     </label>
     <button id="finalizar">Finalizar e pagar ⚡</button>
+    <p id="codigo-carrinho" hidden></p>
     <p class="nota" id="nota">Pagamento via Lightning Network, na sua carteira. Em breve.</p>
   </section>
 

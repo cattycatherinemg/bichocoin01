@@ -49,12 +49,16 @@ fetch('resultados.json').then(r=>r.json()).then(p=>{
  if(milhar.length===4){
   const dezena=milhar.slice(2),grupo=Math.ceil((+dezena||100)/4);
   document.getElementById('dc-ultimo').textContent='Último resultado: '+(p.dc4.quando||'');
-  const rotulos={Grupo:`Grupo<br><small>${EMOJI[grupo-1]} ${String(grupo).padStart(2,'0')} ${BICHOS[grupo-1]} · paga 18x</small>`,
-   Dezena:`Dezena<br><small>${dezena} · paga 60x</small>`,
-   Centena:`Centena<br><small>${milhar.slice(1)} · paga 600x</small>`,
-   Milhar:`Milhar<br><small>${milhar} · paga 6000x</small>`};
-  document.querySelectorAll('.modalidades button').forEach(b=>{
-   b.innerHTML=rotulos[b.dataset.jogo];b.dataset.original=b.innerHTML;});
+  const dados=[
+   ['Grupo',String(grupo).padStart(2,'0'),EMOJI[grupo-1]+' '+BICHOS[grupo-1],'18x',''],
+   ['Dezena',dezena,EMOJI[grupo-1]+' '+BICHOS[grupo-1],'60x',''],
+   ['Centena',milhar.slice(1),'','600x','larga'],
+   ['Milhar',milhar,'','6000x','larga']];
+  document.getElementById('modalidades').innerHTML=dados.map(d=>
+   `<div class="modalidade" data-jogo="${d[0]}"><h3>${d[0]}</h3>
+    <div class="bola ${d[4]}">${d[1]}</div>
+    <p class="bichinho">${d[2]||'&nbsp;'}</p><p class="paga">paga ${d[3]}</p>
+    <button data-jogo="${d[0]}">Apostar</button></div>`).join('');
  }
  renderTudo();
  // Powerball e Mega Millions ao vivo da base oficial de Nova York
@@ -80,17 +84,14 @@ setInterval(()=>{
  const ms=msDC();
  document.getElementById('dc-contador').textContent=relogio(ms);
  const enc=encerrado(ms);
- document.querySelectorAll('.modalidades button').forEach(b=>{
-  b.disabled=enc;
-  if(enc&&!b.dataset.original)b.dataset.original=b.innerHTML;
-  b.innerHTML=enc?'Apostas<br>encerradas':(b.dataset.original||b.innerHTML);
- });
+ document.querySelectorAll('.modalidade button').forEach(b=>{
+  b.disabled=enc;b.textContent=enc?'Apostas encerradas':'Apostar';});
 },1000);
 // Carrinho
 function renderCarrinho(){
  const ul=document.getElementById('carrinho');
- ul.innerHTML=carrinho.length?carrinho.map(c=>
-  `<li><span>${c.jogo}</span><strong>R$ ${c.valor}</strong></li>`).join('')
+ ul.innerHTML=carrinho.length?carrinho.map((c,i)=>
+  `<li><span>${c.jogo}</span><span>R$ <input type="number" min="1" value="${c.valor}" data-valor-item="${i}"></span></li>`).join('')
   :'<li class="vazio">Nenhuma aposta ainda. Toque num jogo acima.</li>';
  const total=carrinho.reduce((s,c)=>s+c.valor,0);
  document.getElementById('total').textContent='R$ '+total;
@@ -146,6 +147,10 @@ function abrirTela(modalidade){
 }
 document.getElementById('voltar').addEventListener('click',()=>
  document.getElementById('tela-jogo').hidden=true);
+document.addEventListener('change',e=>{
+ const inp=e.target.closest('[data-valor-item]');
+ if(inp){carrinho[+inp.dataset.valorItem].valor=Math.max(1,+inp.value||1);renderCarrinho();}
+});
 document.addEventListener('click',e=>{
  const sel=e.target.closest('[data-sel]');
  if(sel){escolha=sel.dataset.sel;
@@ -157,15 +162,19 @@ document.addEventListener('click',e=>{
   else{carrinho.push({jogo:b.dataset.jogo,valor});renderCarrinho();
    document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});}
  }
- const v=e.target.closest('.valor');
- if(v){valor=+v.dataset.valor;
-  document.querySelectorAll('.valor').forEach(x=>x.classList.toggle('ativo',x===v));}
+
 });
 document.getElementById('finalizar').addEventListener('click',()=>{
  const nota=document.getElementById('nota');
  if(!carrinho.length){nota.textContent='Escolha pelo menos um jogo para apostar.';return;}
  const promo=document.getElementById('promo').value.trim().toUpperCase();
- nota.textContent='Carrinho pronto'+(promo?' com código '+promo:'')+
+ const total=carrinho.reduce((s,c)=>s+c.valor,0);
+ const codigo='BC-'+Math.random().toString(36).slice(2,7).toUpperCase()+'-'+total;
+ const box=document.getElementById('codigo-carrinho');
+ box.hidden=false;
+ box.innerHTML='Código do seu carrinho:<br>'+codigo+
+  '<br><small>Guarde ou copie. Na versão final, finalizar já abre sua carteira com valor e código preenchidos.</small>';
+ nota.textContent='Lista enviada ao escritório'+(promo?' com código promocional '+promo:'')+
   '. Pagamento Lightning em breve — conceito em estudo.';
 });
 renderCarrinho();
