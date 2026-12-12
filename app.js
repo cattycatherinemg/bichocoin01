@@ -58,7 +58,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=31').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=32').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -161,7 +161,6 @@ function abrirTela(modalidade){
 }
 const fecharTelaJogo=()=>document.getElementById('tela-jogo').hidden=true;
 document.getElementById('voltar').addEventListener('click',fecharTelaJogo);
-document.getElementById('voltar2').addEventListener('click',fecharTelaJogo);
 document.addEventListener('change',e=>{
  const inp=e.target.closest('[data-valor-item]');
  if(inp){carrinho[+inp.dataset.valorItem].valor=Math.max(1,+inp.value||1);renderCarrinho();}
@@ -377,7 +376,6 @@ function traduzirTela(){
  document.getElementById('carrinho-fechar').textContent=T('sairCarrinho');
  document.getElementById('finalizar').textContent=T('pagar');
  document.getElementById('voltar').textContent=T('voltar');
- document.getElementById('voltar2').textContent=T('voltar');
  document.getElementById('tela-adicionar').textContent=T('jogarCarrinho');
  const rod=document.querySelector('footer');
  if(rod)rod.innerHTML=T('rodape');

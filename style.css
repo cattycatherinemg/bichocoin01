@@ -159,3 +159,13 @@ body{padding-top:76px}
 .grade-bichos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .grade-bichos button{border-radius:50%;aspect-ratio:1;font-size:17px;line-height:1.25;padding:6px}
 .acoes-tela{position:sticky;bottom:0;background:#fff;padding:14px 0 6px;z-index:5}
+
+#tela-opcoes.grade-bichos{grid-template-columns:repeat(4,1fr);max-width:640px}
+#tela-opcoes.grade-bichos button{border-radius:50%;aspect-ratio:1;font-size:17px;line-height:1.25;padding:6px}
+#tela-jogo{padding-bottom:230px}
+#rodape-aposta{position:fixed;left:0;right:0;bottom:0;background:#0a2e22;color:#fff;padding:12px 16px 16px;z-index:20;text-align:center;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+#rodape-aposta #tela-valores p{margin:0 0 8px;font-size:20px;font-weight:800}
+#rodape-aposta #tela-escolha{color:#ffd23f;font-weight:800;margin:8px 0;min-height:24px}
+#rodape-aposta #tela-adicionar{font-size:24px;font-weight:900;padding:16px 34px;border:0;border-radius:18px;background:#ffd23f;color:#123;cursor:pointer}
+#valores-presets button{font-size:20px;font-weight:900;padding:12px 18px;margin:0 4px;border:3px solid transparent;border-radius:14px;background:#fff;color:#123;cursor:pointer}
+#valores-presets button.sel{background:#ffd23f;border-color:#fff}
