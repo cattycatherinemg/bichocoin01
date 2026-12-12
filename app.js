@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=21').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=22').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -198,8 +198,23 @@ document.getElementById('finalizar').addEventListener('click',()=>{
  const codigo='BC-'+Math.random().toString(36).slice(2,7).toUpperCase()+'-'+total;
  const box=document.getElementById('codigo-carrinho');
  box.hidden=false;
- box.innerHTML='Código do seu carrinho:<br>'+codigo+
-  '<br><small>Guarde ou copie. Na versão final, finalizar já abre sua carteira com valor e código preenchidos.</small>';
+ const fatura='lnbc'+total+'exemplo-falso-'+codigo.toLowerCase()+'-bichocoin-conceito';
+ box.innerHTML='Código do seu carrinho:<br><span id="cod-carrinho">'+codigo+'</span><br>'+
+  '<button class="copiar" data-copiar="cod-carrinho">📋 Copiar código</button>'+
+  '<canvas id="qr-exemplo" width="220" height="220"></canvas>'+
+  '<p class="codigo-fatura" id="cod-fatura">'+fatura+'</p>'+
+  '<button class="copiar" data-copiar="cod-fatura">📋 Copiar código da carteira</button>'+
+  '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar esta fatura.</p>'+
+  '<small>Exemplo ilustrativo. Na versão final, finalizar já abre sua carteira com valor e código preenchidos. Se demorar, sua aposta pode cair no próximo sorteio.</small>';
+ desenharQR(document.getElementById('qr-exemplo'),fatura);
+ let restante=300;
+ clearInterval(window._tempoPagar);
+ window._tempoPagar=setInterval(()=>{
+  restante=Math.max(0,restante-1);
+  const el=document.getElementById('tempo-pagar');
+  if(el)el.textContent=String(Math.floor(restante/60)).padStart(2,'0')+':'+String(restante%60).padStart(2,'0');
+  if(!restante)clearInterval(window._tempoPagar);
+ },1000);
  nota.textContent='Lista enviada ao escritório'+(promo?' com código promocional '+promo:'')+
   '. Pagamento Lightning em breve — conceito em estudo.';
 });
@@ -269,7 +284,7 @@ const INFO={
  <p>Você sempre joga no <strong>próximo sorteio</strong>. As apostas fecham 30 minutos antes e reabrem 30 minutos depois.</p>`],
  loterias:['🍀 Como jogar nas loterias',`<p>Você escolhe os números do seu jogo favorito: Quina, Mega-Sena, Dia de Sorte, +Milionária, Powerball, Mega Millions, Lotto America ou 2by2.</p>
  <p>O resultado é o <strong>sorteio oficial</strong> de cada loteria, na Caixa ou nos Estados Unidos. A casa não sorteia nada.</p>
- <p>O prêmio é o <strong>acumulado do nosso pote</strong>: o dinheiro dos apostadores daquele jogo, dividido entre quem acertar, conforme as regras de cada loteria.</p>
+ <p>O prêmio é o <strong>acumulado do nosso pote</strong>, que vai enchendo com as apostas. Um ganhador leva o pote todo; se vários acertarem, o prêmio é dividido entre eles e cada um recebe sua parte por voucher.</p>
  <p>As apostas fecham 30 minutos antes de cada sorteio.</p>`],
  premio:['🏆 Como você recebe o prêmio',`<p>Depois do sorteio, nosso agente confere todas as apostas pagas.</p>
  <p>Se você ganhou, recebe um <strong>voucher Lightning por e-mail</strong>, no endereço do seu cadastro. É só resgatar na sua carteira.</p>
@@ -278,8 +293,14 @@ const INFO={
  influenciador:['🎁 Código do influenciador',`<p>Seu influenciador favorito tem um código de <strong>5 letras ou números</strong>.</p>
  <p>Coloque o código na hora de finalizar o carrinho. Assim, mesmo se você perder, entra no <strong>sorteio dos influenciadores</strong>, decidido pelo número oficial da Loteria Federal.</p>
  <p>Sem o código, você joga normalmente, mas não entra nessa promoção.</p>`],
- somos:['👋 Quem somos',`<p>O BichoCoin é um conceito em estudo: jogo do bicho e loterias com <strong>resultados 100% oficiais</strong>, pagamento pela rede Lightning do Bitcoin e prêmio direto na sua carteira.</p>
- <p>Sem sorteio da casa, sem número inventado: tudo conferível na fonte oficial.</p>
+ regras:['📜 Regras do jogo',`<p><strong>Prazo de pagamento:</strong> depois de finalizar, você tem <strong>5 minutos</strong> para pagar a fatura. Se demorar, sua aposta pode cair no próximo sorteio, ou ficar pausada se o jogo já tiver encerrado.</p>
+ <p><strong>Pausa:</strong> as apostas fecham 30 minutos antes de cada sorteio e reabrem 30 minutos depois.</p>
+ <p><strong>Recibo:</strong> ao pagar, você recebe por e-mail o recibo da sua aposta, enviado do domínio oficial <strong>@bichocoin.com</strong>. É a prova de que apostou no lugar certo.</p>
+ <p><strong>Prêmio:</strong> voucher por e-mail, válido por 3 meses.</p>`],
+ somos:['👋 Quem somos',`<p>Você sabia? A maioria das casas de bicho <strong>inventa o próprio resultado</strong>. A Loteria Federal só sorteia 2 ou 3 vezes por semana — nos outros dias, cada casa sorteia seus números, do jeito que quiser. É aí que mora o golpe.</p>
+ <p>No BichoCoin é diferente: nosso resultado vem do <strong>DC-4, a loteria oficial de Washington DC (EUA)</strong>, 3 vezes ao dia, todos os dias. Número público, conferível por qualquer pessoa, impossível de manipular.</p>
+ <p>Nas loterias, o prêmio é o <strong>acumulado do nosso pote</strong>, que vai enchendo com as apostas. Um ganhador leva o pote todo; se 2, 3 ou 4 acertarem, o prêmio é <strong>dividido</strong> e cada um recebe sua parte por voucher.</p>
+ <p>E você sempre recebe o <strong>recibo da sua aposta por e-mail</strong>, do domínio oficial @bichocoin.com. Sem sorteio da casa, sem número inventado: tudo oficial, tudo conferível.</p>
  <p>Projeto em elaboração para um dia ser apresentado às autoridades.</p>`]
 };
 const cortina=document.getElementById('cortina'),
@@ -298,3 +319,25 @@ document.querySelectorAll('[data-info]').forEach(b=>
   fecharCortina();info.hidden=false;
  }));
 document.getElementById('info-fechar').addEventListener('click',()=>info.hidden=true);
+
+// Copiar codigos + QR ilustrativo
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-copiar]');if(!b)return;
+ const texto=document.getElementById(b.dataset.copiar).textContent;
+ navigator.clipboard&&navigator.clipboard.writeText(texto);
+ b.textContent='✅ Copiado!';
+ setTimeout(()=>b.textContent='📋 Copiar código',2000);
+});
+function desenharQR(cv,texto){
+ const ctx=cv.getContext('2d'),n=25,cel=cv.width/n;
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.fillStyle='#111';let s=0;
+ for(const ch of texto)s=(s*31+ch.charCodeAt(0))>>>0;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  s=(s*1103515245+12345)>>>0;
+  if(s%2)ctx.fillRect(x*cel,y*cel,cel,cel);}
+ const olho=(x,y)=>{ctx.fillStyle='#111';ctx.fillRect(x*cel,y*cel,7*cel,7*cel);
+  ctx.fillStyle='#fff';ctx.fillRect((x+1)*cel,(y+1)*cel,5*cel,5*cel);
+  ctx.fillStyle='#111';ctx.fillRect((x+2)*cel,(y+2)*cel,3*cel,3*cel);};
+ olho(0,0);olho(n-7,0);olho(0,n-7);
+}
