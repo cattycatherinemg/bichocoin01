@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=15').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=16').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -241,3 +241,43 @@ function abrirLoteria(nome){
   document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});
  };
 }
+
+// Cortina lateral + telinhas de explicacao
+const INFO={
+ bicho:['🐾 Como jogar no Jogo do Bicho',`<p>Todo dia, <strong>3 vezes ao dia</strong>, sai um número oficial de 4 dígitos em Washington DC (EUA), o <strong>DC-4</strong>. É ele que decide. A casa não sorteia nada.</p>
+ <p><strong>Grupo:</strong> os 2 últimos números dizem o bicho. Ex.: terminou em 84, deu grupo 21, Touro. Paga <strong>18x</strong>.</p>
+ <p><strong>Dezena:</strong> acertar os 2 últimos números. Paga <strong>60x</strong>.</p>
+ <p><strong>Centena:</strong> acertar os 3 últimos. Paga <strong>600x</strong>.</p>
+ <p><strong>Milhar:</strong> acertar os 4 números. Paga <strong>6000x</strong>.</p>
+ <p>Você sempre joga no <strong>próximo sorteio</strong>. As apostas fecham 30 minutos antes e reabrem 30 minutos depois.</p>`],
+ loterias:['🍀 Como jogar nas loterias',`<p>Você escolhe os números do seu jogo favorito: Quina, Mega-Sena, Dia de Sorte, +Milionária, Powerball, Mega Millions, Lotto America ou 2by2.</p>
+ <p>O resultado é o <strong>sorteio oficial</strong> de cada loteria, na Caixa ou nos Estados Unidos. A casa não sorteia nada.</p>
+ <p>O prêmio é o <strong>acumulado do nosso pote</strong>: o dinheiro dos apostadores daquele jogo, dividido entre quem acertar, conforme as regras de cada loteria.</p>
+ <p>As apostas fecham 30 minutos antes de cada sorteio.</p>`],
+ premio:['🏆 Como você recebe o prêmio',`<p>Depois do sorteio, nosso agente confere todas as apostas pagas.</p>
+ <p>Se você ganhou, recebe um <strong>voucher Lightning por e-mail</strong>, no endereço do seu cadastro. É só resgatar na sua carteira.</p>
+ <p>O prêmio fica esperando por <strong>3 meses</strong>. Depois desse prazo, o voucher é cancelado. Fique de olho no seu e-mail!</p>
+ <p>Ganhadores são publicados só pelo <strong>nick</strong>, nunca pelo nome de verdade.</p>`],
+ influenciador:['🎁 Código do influenciador',`<p>Seu influenciador favorito tem um código de <strong>5 letras ou números</strong>.</p>
+ <p>Coloque o código na hora de finalizar o carrinho. Assim, mesmo se você perder, entra no <strong>sorteio dos influenciadores</strong>, decidido pelo número oficial da Loteria Federal.</p>
+ <p>Sem o código, você joga normalmente, mas não entra nessa promoção.</p>`],
+ somos:['👋 Quem somos',`<p>O BichoCoin é um conceito em estudo: jogo do bicho e loterias com <strong>resultados 100% oficiais</strong>, pagamento pela rede Lightning do Bitcoin e prêmio direto na sua carteira.</p>
+ <p>Sem sorteio da casa, sem número inventado: tudo conferível na fonte oficial.</p>
+ <p>Projeto em elaboração para um dia ser apresentado às autoridades.</p>`]
+};
+const cortina=document.getElementById('cortina'),
+ fundo=document.getElementById('cortina-fundo'),
+ info=document.getElementById('info');
+function fecharCortina(){cortina.hidden=true;fundo.hidden=true;}
+document.getElementById('menu').addEventListener('click',()=>{
+ cortina.hidden=false;fundo.hidden=false;});
+document.getElementById('cortina-fechar').addEventListener('click',fecharCortina);
+fundo.addEventListener('click',fecharCortina);
+document.querySelectorAll('[data-info]').forEach(b=>
+ b.addEventListener('click',()=>{
+  const [titulo,texto]=INFO[b.dataset.info];
+  document.getElementById('info-titulo').textContent=titulo;
+  document.getElementById('info-texto').innerHTML=texto;
+  fecharCortina();info.hidden=false;
+ }));
+document.getElementById('info-fechar').addEventListener('click',()=>info.hidden=true);

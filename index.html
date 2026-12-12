@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BichoCoin.com — O Bicho sempre paga!</title>
 <meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
-<div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
+<div id="barra-carrinho"><button id="menu" title="Menu">☰</button>🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
 <button id="barra-finalizar">Finalizar carrinho</button>
 <button id="tema" title="Tela clara/escura">🌙</button></div>
 <header>
@@ -64,6 +64,21 @@
   <p id="tela-escolha"></p>
   <button id="tela-adicionar">Jogar pro carrinho 🛒</button>
 </div>
-<script src="app.js?v=15"></script>
+<div id="cortina-fundo" hidden></div>
+<nav id="cortina" hidden>
+  <button id="cortina-fechar">✕</button>
+  <h2>🎲 BichoCoin</h2>
+  <button data-info="bicho">🐾 Como jogar no Jogo do Bicho</button>
+  <button data-info="loterias">🍀 Como jogar nas loterias</button>
+  <button data-info="premio">🏆 Como você recebe o prêmio</button>
+  <button data-info="influenciador">🎁 Código do influenciador</button>
+  <button data-info="somos">👋 Quem somos</button>
+</nav>
+<div id="info" hidden>
+  <button id="info-fechar">✕</button>
+  <h2 id="info-titulo"></h2>
+  <div id="info-texto"></div>
+</div>
+<script src="app.js?v=16"></script>
 </body>
 </html>

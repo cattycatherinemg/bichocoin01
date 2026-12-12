@@ -77,3 +77,15 @@ body.claro #tela-jogo{background:#eef6f1;color:#123}
 .promo input{width:190px}
 #tela-opcoes button.sel{background:#ffd23f}
 .grupo-extra{grid-column:1/-1;font-size:21px;font-weight:800;margin-top:14px}
+
+#menu{background:#ffd23f;color:#123;border:0;border-radius:12px;font-size:22px;font-weight:900;padding:8px 16px;cursor:pointer}
+#cortina-fundo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
+#cortina{position:fixed;top:0;left:0;height:100%;width:min(50vw,340px);background:#082a20;color:#fff;z-index:31;padding:22px;box-shadow:6px 0 24px rgba(0,0,0,.4)}
+#cortina h2{text-align:left;margin:6px 0 20px}
+#cortina button[data-info]{display:block;width:100%;text-align:left;font-size:20px;font-weight:800;padding:16px;margin-bottom:12px;border:0;border-radius:14px;background:#0f3d2e;color:#fff;cursor:pointer}
+#cortina-fechar,#info-fechar{float:right;font-size:22px;font-weight:900;border:0;border-radius:10px;padding:6px 14px;background:#c0392b;color:#fff;cursor:pointer}
+#info{position:fixed;inset:4% 4%;background:#fff;color:#123;z-index:32;border-radius:24px;padding:28px;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#info h2{color:#0f3d2e;text-align:left;margin-bottom:16px}
+#info-texto{font-size:20px;line-height:1.65}
+#info-texto p{margin-bottom:14px}
+@media(max-width:560px){#cortina{width:50vw;min-width:230px}}
