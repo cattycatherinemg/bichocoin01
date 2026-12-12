@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=25').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=26').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -365,7 +365,10 @@ function aplicarIdioma(lang){
  try{localStorage.setItem('bichocoin-lang',lang);}catch(e){}
 }
 document.getElementById('idiomas-btn').addEventListener('click',()=>{
- const box=document.getElementById('idiomas');box.hidden=!box.hidden;});
+ fecharCortina();document.getElementById('idiomas-tela').hidden=false;});
+document.getElementById('idiomas-fechar').addEventListener('click',()=>
+ document.getElementById('idiomas-tela').hidden=true);
 document.querySelectorAll('[data-lang]').forEach(b=>
- b.addEventListener('click',()=>{aplicarIdioma(b.dataset.lang);fecharCortina();}));
+ b.addEventListener('click',()=>{aplicarIdioma(b.dataset.lang);
+  document.getElementById('idiomas-tela').hidden=true;}));
 try{const salvo=localStorage.getItem('bichocoin-lang');if(salvo)aplicarIdioma(salvo);}catch(e){}

@@ -142,3 +142,11 @@ body{padding-top:76px}
 .secao.verde{background:#e8f6ee;border-left:8px solid #0f3d2e}
 .secao.amarela{background:#fff7d6;border-left:8px solid #e6a817}
 .secao.azul{background:#e8f1fd;border-left:8px solid #1565c0}
+
+#cortina{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#cortina button[data-info],#idiomas-btn{display:block;width:100%;text-align:left;font-size:20px;font-weight:800;padding:16px;margin-bottom:12px;border:0;border-radius:14px;background:#0f3d2e;color:#fff;cursor:pointer}
+#idiomas-tela{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(50vw,520px);background:#fff;border-radius:24px;padding:28px;z-index:33;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center}
+#idiomas-fechar{float:right;font-size:22px;font-weight:900;border:0;border-radius:10px;padding:6px 14px;background:#c0392b;color:#fff;cursor:pointer}
+#bandeiras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;clear:both;padding-top:14px}
+#bandeiras button{font-size:64px;background:#eef6f1;border:3px solid #0f3d2e;border-radius:20px;padding:18px 0;cursor:pointer}
+@media(max-width:640px){#idiomas-tela{width:82vw}#bandeiras button{font-size:52px}}
