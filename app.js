@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=18').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=19').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -132,14 +132,10 @@ function abrirTela(modalidade){
   document.getElementById('tela-ajuda').textContent='Toque no bicho. Paga 18x.';
   opcoes.innerHTML=BICHOS.map((b,i)=>
    `<button data-sel="${String(i+1).padStart(2,'0')} ${b}">${EMOJI[i]}<br>${String(i+1).padStart(2,'0')} ${b}</button>`).join('');
- }else if(modalidade==='Dezena'){
-  document.getElementById('tela-ajuda').textContent='Toque na dezena de 00 a 99. Paga 60x.';
-  opcoes.innerHTML=Array.from({length:100},(_,i)=>String(i).padStart(2,'0'))
-   .map(n=>`<button data-sel="${n}">${n}</button>`).join('');
  }else{
-  const digitos=modalidade==='Centena'?3:4;
+  const digitos=modalidade==='Dezena'?2:modalidade==='Centena'?3:4;
   document.getElementById('tela-ajuda').textContent=
-   `Digite os ${digitos} números. Paga ${modalidade==='Centena'?'600x':'6000x'}.`;
+   `Digite os ${digitos} números. Paga ${modalidade==='Dezena'?'60x':modalidade==='Centena'?'600x':'6000x'}.`;
   numBox.hidden=false;input.value='';input.maxLength=digitos;
   input.placeholder='0'.repeat(digitos);
   input.oninput=()=>{
@@ -149,10 +145,23 @@ function abrirTela(modalidade){
     escolha?'Você escolheu: '+escolha:'';
   };
  }
+ const boxValores=document.getElementById('tela-valores');
+ let valorEscolhido=valor;
+ if(modalidade==='Grupo'){boxValores.hidden=true;}
+ else{
+  boxValores.hidden=false;
+  document.getElementById('valores-presets').innerHTML=
+   [1,5,10,20,50,100].map(v=>
+    `<button data-preset="${v}" class="${v===valorEscolhido?'sel':''}">R$ ${v}</button>`).join('');
+  document.getElementById('valores-presets').onclick=e=>{
+   const b=e.target.closest('[data-preset]');if(!b)return;
+   valorEscolhido=+b.dataset.preset;
+   document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('sel',x===b));};
+ }
  tela.hidden=false;
  document.getElementById('tela-adicionar').onclick=()=>{
   if(!escolha){document.getElementById('tela-escolha').textContent='Escolha primeiro 👆';return;}
-  carrinho.push({jogo:`Bicho ${modalidade} ${escolha}`,valor});
+  carrinho.push({jogo:`Bicho ${modalidade} ${escolha}`,valor:valorEscolhido});
   renderCarrinho();tela.hidden=true;
   document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});
  };
@@ -206,6 +215,7 @@ function abrirLoteria(nome){
  const tela=document.getElementById('tela-jogo');
  const opcoes=document.getElementById('tela-opcoes');
  document.getElementById('tela-numero').hidden=true;
+ document.getElementById('tela-valores').hidden=true;
  document.getElementById('tela-titulo').textContent='🍀 '+nome;
  document.getElementById('tela-ajuda').textContent=
   `Escolha ${r.n} números${r.rotulo?' '+r.rotulo.toLowerCase():''}`+
@@ -270,7 +280,6 @@ const cortina=document.getElementById('cortina'),
  info=document.getElementById('info');
 function fecharCortina(){cortina.classList.remove('aberta');fundo.hidden=true;}
 const abrirCortina=()=>{cortina.classList.add('aberta');fundo.hidden=false;};
-document.getElementById('menu').addEventListener('click',abrirCortina);
 document.getElementById('aba-cortina').addEventListener('click',abrirCortina);
 document.getElementById('cortina-fechar').addEventListener('click',fecharCortina);
 fundo.addEventListener('click',fecharCortina);

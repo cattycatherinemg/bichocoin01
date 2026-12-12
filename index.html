@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BichoCoin.com — O Bicho sempre paga!</title>
 <meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
-<div id="barra-carrinho"><button id="menu" title="Menu">☰ Menu</button>🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
+<div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
 <button id="barra-finalizar">Finalizar carrinho</button>
 <button id="tema" title="Tela clara/escura">🌙</button></div>
 <header>
@@ -61,6 +61,10 @@
   <div id="tela-numero" hidden>
     <input id="numero-input" inputmode="numeric" autocomplete="off">
   </div>
+  <div id="tela-valores" hidden>
+    <p>Quanto quer apostar?</p>
+    <div id="valores-presets"></div>
+  </div>
   <p id="tela-escolha"></p>
   <button id="tela-adicionar">Jogar pro carrinho 🛒</button>
 </div>
@@ -80,6 +84,6 @@
   <h2 id="info-titulo"></h2>
   <div id="info-texto"></div>
 </div>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
