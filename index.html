@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
+<button id="barra-finalizar">Finalizar carrinho</button>
+<button id="tema" title="Tela clara/escura">🌙</button></div>
 <header>
   <div class="logo">🎲 BichoCoin<span>.com</span></div>
   <p class="slogan">O Bicho sempre paga!</p>
@@ -58,6 +61,17 @@
     <p>Ganhadores publicados só pelo nick. Jogue com responsabilidade. 18+</p>
   </footer>
 </main>
+<div id="tela-jogo" hidden>
+  <button id="voltar">⬅ Voltar</button>
+  <h2 id="tela-titulo"></h2>
+  <p id="tela-ajuda"></p>
+  <div id="tela-opcoes"></div>
+  <div id="tela-numero" hidden>
+    <input id="numero-input" inputmode="numeric" autocomplete="off">
+  </div>
+  <p id="tela-escolha"></p>
+  <button id="tela-adicionar">Jogar pro carrinho 🛒</button>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

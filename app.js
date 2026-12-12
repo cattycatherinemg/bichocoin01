@@ -1,35 +1,141 @@
+const BICHOS=['Avestruz','Águia','Burro','Borboleta','Cachorro','Cabra','Carneiro','Camelo','Cobra','Coelho','Cavalo','Elefante','Galo','Gato','Jacaré','Leão','Macaco','Porco','Pavão','Peru','Touro','Tigre','Urso','Veado','Vaca'];
+const EMOJI=['🦩','🦅','🫏','🦋','🐶','🐐','🐏','🐪','🐍','🐰','🐎','🐘','🐓','🐱','🐊','🦁','🐒','🐷','🦚','🦃','🐂','🐯','🐻','🦌','🐄'];
+// dias: 0=dom ... 6=sáb ; hora no fuso do sorteio
 const LOTERIAS_BR=[
- {nome:'Quina',preco:1,nums:'— — — — —'},
- {nome:'Mega-Sena',preco:2,nums:'— — — — — —'},
- {nome:'Dia de Sorte',preco:3,nums:'— — — — — — —'},
- {nome:'+Milionária',preco:6,nums:'— — — — — —'}
+ {nome:'Quina',nums:'— — — — —',dias:[1,2,3,4,5,6],hora:[20,0],tz:'America/Sao_Paulo'},
+ {nome:'Mega-Sena',nums:'— — — — — —',dias:[2,4,6],hora:[20,0],tz:'America/Sao_Paulo'},
+ {nome:'Dia de Sorte',nums:'— — — — — — —',dias:[2,4,6],hora:[20,0],tz:'America/Sao_Paulo'},
+ {nome:'+Milionária',nums:'— — — — — —',dias:[3,6],hora:[20,0],tz:'America/Sao_Paulo'}
 ];
 const LOTERIAS_US=[
- {nome:'Powerball',preco:5,nums:'— — — — — + —'},
- {nome:'Mega Millions',preco:10,nums:'— — — — — + —'},
- {nome:'Lotto America',preco:2,nums:'— — — — — + —'},
- {nome:'2by2',preco:1,nums:'— — + — —'}
+ {nome:'Powerball',nums:'— — — — — + —',dias:[1,3,6],hora:[22,59],tz:'America/New_York'},
+ {nome:'Mega Millions',nums:'— — — — — + —',dias:[2,5],hora:[23,0],tz:'America/New_York'},
+ {nome:'Lotto America',nums:'— — — — — + —',dias:[1,3,6],hora:[22,15],tz:'America/New_York'},
+ {nome:'2by2',nums:'— — + — —',dias:[0,1,2,3,4,5,6],hora:[22,0],tz:'America/New_York'}
 ];
-let valor=5; const carrinho=[];
-function renderGrade(id,lista){
- document.getElementById(id).innerHTML=lista.map(l=>
-  `<div class="card"><h3>${l.nome}</h3><div class="nums">${l.nums}</div>
-   <p>Último resultado oficial · a partir de R$ ${l.preco}</p>
-   <button data-jogo="${l.nome}">Apostar</button></div>`).join('');
+let valor=5; const carrinho=[]; let potes={};
+const fmt=v=>'R$ '+Number(v).toLocaleString('pt-BR');
+function agoraNoFuso(tz){return new Date(new Date().toLocaleString('en-US',{timeZone:tz}));}
+function msProximo(l){
+ const agora=agoraNoFuso(l.tz);
+ for(let d=0;d<8;d++){
+  const alvo=new Date(agora);alvo.setDate(alvo.getDate()+d);
+  alvo.setHours(l.hora[0],l.hora[1],0,0);
+  if(l.dias.includes(alvo.getDay())&&alvo>agora)return alvo-agora;
+ }
+ return 0;
 }
-renderGrade('loterias-br',LOTERIAS_BR);
-renderGrade('loterias-us',LOTERIAS_US);
+function relogio(ms){
+ const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),
+ m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+ const p=n=>String(n).padStart(2,'0');
+ return (d?d+'d ':'')+p(h)+':'+p(m)+':'+p(s);
+}
+function encerrado(ms){return ms<=30*6e4;} // pausa 30 min antes do sorteio
+function renderGrade(id,lista){
+ document.getElementById(id).innerHTML=lista.map(l=>{
+  const ms=msProximo(l),enc=encerrado(ms);
+  return `<div class="card"><h3>${l.nome}</h3><div class="nums">${l.nums}</div>
+   <p>Último resultado oficial</p>
+   <p class="pote">🏆 Pote: ${fmt(potes[l.nome]||0)}</p>
+   <p class="relogio">⏰ Próximo em ${relogio(ms)}</p>
+   <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?'Apostas encerradas':'Apostar'}</button></div>`;
+ }).join('');
+}
+function renderTudo(){renderGrade('loterias-br',LOTERIAS_BR);renderGrade('loterias-us',LOTERIAS_US);}
+fetch('pots.json').then(r=>r.json()).then(p=>{potes=p;renderTudo();}).catch(renderTudo);
+setInterval(renderTudo,1000);
+// DC-4
+function msDC(){
+ const et=agoraNoFuso('America/New_York');
+ for(const [h,m] of [[13,50],[19,50],[23,30]]){
+  const alvo=new Date(et);alvo.setHours(h,m,0,0);
+  if(alvo>et)return alvo-et;
+ }
+ const alvo=new Date(et);alvo.setDate(alvo.getDate()+1);alvo.setHours(13,50,0,0);
+ return alvo-et;
+}
+setInterval(()=>{
+ const ms=msDC();
+ document.getElementById('dc-contador').textContent=relogio(ms);
+ const enc=encerrado(ms);
+ document.querySelectorAll('.modalidades button').forEach(b=>{
+  b.disabled=enc;
+  if(enc&&!b.dataset.original)b.dataset.original=b.innerHTML;
+  b.innerHTML=enc?'Apostas<br>encerradas':(b.dataset.original||b.innerHTML);
+ });
+},1000);
+// Carrinho
 function renderCarrinho(){
  const ul=document.getElementById('carrinho');
- ul.innerHTML=carrinho.length?carrinho.map((c,i)=>
+ ul.innerHTML=carrinho.length?carrinho.map(c=>
   `<li><span>${c.jogo}</span><strong>R$ ${c.valor}</strong></li>`).join('')
   :'<li class="vazio">Nenhuma aposta ainda. Toque num jogo acima.</li>';
- document.getElementById('total').textContent='R$ '+carrinho.reduce((s,c)=>s+c.valor,0);
+ const total=carrinho.reduce((s,c)=>s+c.valor,0);
+ document.getElementById('total').textContent='R$ '+total;
+ document.getElementById('barra-total').textContent='R$ '+total;
+ document.getElementById('barra-itens').textContent=
+  carrinho.length+(carrinho.length===1?' aposta':' apostas');
 }
+document.getElementById('barra-finalizar').addEventListener('click',()=>
+ document.querySelector('.apostar').scrollIntoView({behavior:'smooth'}));
+document.getElementById('tema').addEventListener('click',e=>{
+ document.body.classList.toggle('claro');
+ e.target.textContent=document.body.classList.contains('claro')?'☀️':'🌙';
+});
+// Tela do jogo do bicho
+let escolha=null;
+function abrirTela(modalidade){
+ escolha=null;
+ const tela=document.getElementById('tela-jogo');
+ const opcoes=document.getElementById('tela-opcoes');
+ const numBox=document.getElementById('tela-numero');
+ const input=document.getElementById('numero-input');
+ document.getElementById('tela-titulo').textContent='🐾 Bicho — '+modalidade;
+ document.getElementById('tela-escolha').textContent='';
+ opcoes.innerHTML='';numBox.hidden=true;
+ if(modalidade==='Grupo'){
+  document.getElementById('tela-ajuda').textContent='Toque no bicho. Paga 18x.';
+  opcoes.innerHTML=BICHOS.map((b,i)=>
+   `<button data-sel="${String(i+1).padStart(2,'0')} ${b}">${EMOJI[i]}<br>${String(i+1).padStart(2,'0')} ${b}</button>`).join('');
+ }else if(modalidade==='Dezena'){
+  document.getElementById('tela-ajuda').textContent='Toque na dezena de 00 a 99. Paga 60x.';
+  opcoes.innerHTML=Array.from({length:100},(_,i)=>String(i).padStart(2,'0'))
+   .map(n=>`<button data-sel="${n}">${n}</button>`).join('');
+ }else{
+  const digitos=modalidade==='Centena'?3:4;
+  document.getElementById('tela-ajuda').textContent=
+   `Digite os ${digitos} números. Paga ${modalidade==='Centena'?'600x':'6000x'}.`;
+  numBox.hidden=false;input.value='';input.maxLength=digitos;
+  input.placeholder='0'.repeat(digitos);
+  input.oninput=()=>{
+   input.value=input.value.replace(/\D/g,'').slice(0,digitos);
+   escolha=input.value.length===digitos?input.value:null;
+   document.getElementById('tela-escolha').textContent=
+    escolha?'Você escolheu: '+escolha:'';
+  };
+ }
+ tela.hidden=false;
+ document.getElementById('tela-adicionar').onclick=()=>{
+  if(!escolha){document.getElementById('tela-escolha').textContent='Escolha primeiro 👆';return;}
+  carrinho.push({jogo:`Bicho ${modalidade} ${escolha}`,valor});
+  renderCarrinho();tela.hidden=true;
+  document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});
+ };
+}
+document.getElementById('voltar').addEventListener('click',()=>
+ document.getElementById('tela-jogo').hidden=true);
 document.addEventListener('click',e=>{
+ const sel=e.target.closest('[data-sel]');
+ if(sel){escolha=sel.dataset.sel;
+  document.querySelectorAll('[data-sel]').forEach(x=>x.classList.toggle('sel',x===sel));
+  document.getElementById('tela-escolha').textContent='Você escolheu: '+escolha;return;}
  const b=e.target.closest('[data-jogo]');
- if(b){carrinho.push({jogo:b.dataset.jogo,valor});renderCarrinho();
-  document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});}
+ if(b&&!b.disabled){
+  if(['Grupo','Dezena','Centena','Milhar'].includes(b.dataset.jogo))abrirTela(b.dataset.jogo);
+  else{carrinho.push({jogo:b.dataset.jogo,valor});renderCarrinho();
+   document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});}
+ }
  const v=e.target.closest('.valor');
  if(v){valor=+v.dataset.valor;
   document.querySelectorAll('.valor').forEach(x=>x.classList.toggle('ativo',x===v));}
@@ -41,22 +147,4 @@ document.getElementById('finalizar').addEventListener('click',()=>{
  nota.textContent='Carrinho pronto'+(promo?' com código '+promo:'')+
   '. Pagamento Lightning em breve — conceito em estudo.';
 });
-// Contador DC-4: 13:50, 19:50, 23:30 ET
-function proximoDC(){
- const agora=new Date();
- const et=new Date(agora.toLocaleString('en-US',{timeZone:'America/New_York'}));
- const horarios=[[13,50],[19,50],[23,30]];
- for(const [h,m] of horarios){
-  const alvo=new Date(et);alvo.setHours(h,m,0,0);
-  if(alvo>et)return alvo-et;
- }
- const alvo=new Date(et);alvo.setDate(alvo.getDate()+1);alvo.setHours(13,50,0,0);
- return alvo-et;
-}
-setInterval(()=>{
- let ms=proximoDC();
- const h=Math.floor(ms/3.6e6),m=Math.floor(ms%3.6e6/6e4),s=Math.floor(ms%6e4/1e3);
- document.getElementById('dc-contador').textContent=
-  [h,m,s].map(n=>String(n).padStart(2,'0')).join(':');
-},1000);
 renderCarrinho();
