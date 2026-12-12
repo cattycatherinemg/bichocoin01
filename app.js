@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=24').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=25').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -298,11 +298,16 @@ const INFO={
  <p><strong>Pausa:</strong> as apostas fecham 30 minutos antes de cada sorteio e reabrem 30 minutos depois.</p>
  <p><strong>Recibo:</strong> ao pagar, você recebe por e-mail o recibo da sua aposta, enviado do domínio oficial <strong>@bichocoin.com</strong>. É a prova de que apostou no lugar certo.</p>
  <p><strong>Prêmio:</strong> voucher por e-mail, válido por 3 meses.</p>`],
- somos:['👋 Quem somos',`<p>Você sabia? A maioria das casas de bicho <strong>inventa o próprio resultado</strong>. A Loteria Federal só sorteia 2 ou 3 vezes por semana — nos outros dias, cada casa sorteia seus números, do jeito que quiser. É aí que mora o golpe.</p>
- <p>No BichoCoin é diferente: nosso resultado vem do <strong>DC-4, a loteria oficial de Washington DC (EUA)</strong>, 3 vezes ao dia, todos os dias. Número público, conferível por qualquer pessoa, impossível de manipular.</p>
- <p>Nas loterias, o prêmio é o <strong>acumulado do nosso pote</strong>, que vai enchendo com as apostas. Um ganhador leva o pote todo; se 2, 3 ou 4 acertarem, o prêmio é <strong>dividido</strong> e cada um recebe sua parte por voucher.</p>
- <p>E você sempre recebe o <strong>recibo da sua aposta por e-mail</strong>, do domínio oficial @bichocoin.com. Sem sorteio da casa, sem número inventado: tudo oficial, tudo conferível.</p>
- <p>Projeto em elaboração para um dia ser apresentado às autoridades.</p>`]
+ somos:['👋 Quem somos',`
+ <div class="secao vermelha"><h3>🚨 O golpe das casas de bicho</h3>
+ <p>A maioria das casas <strong>inventa o próprio resultado</strong>. A Loteria Federal só sorteia 2 ou 3 vezes por semana — nos outros dias, cada casa sorteia seus números, do jeito que quiser. É aí que mora o golpe.</p></div>
+ <div class="secao verde"><h3>✅ Nosso resultado é oficial</h3>
+ <p>Nosso número vem do <strong>DC-4, a loteria oficial de Washington DC (EUA)</strong>, 3 vezes ao dia, todos os dias. Público, conferível por qualquer pessoa, <strong>impossível de manipular</strong>.</p></div>
+ <div class="secao amarela"><h3>🏆 O pote das loterias</h3>
+ <p>O prêmio é o <strong>acumulado do nosso pote</strong>, que vai enchendo com as apostas. Um ganhador leva tudo; se 2, 3 ou 4 acertarem, o prêmio é <strong>dividido</strong> e cada um recebe sua parte por voucher.</p></div>
+ <div class="secao azul"><h3>🧾 Recibo garantido</h3>
+ <p>Você sempre recebe o <strong>recibo da sua aposta por e-mail</strong>, do domínio oficial <strong>@bichocoin.com</strong>. Sem sorteio da casa, sem número inventado: tudo oficial, tudo conferível.</p></div>
+ <p><em>Projeto em elaboração para um dia ser apresentado às autoridades.</em></p>`]
 };
 const cortina=document.getElementById('cortina'),
  fundo=document.getElementById('cortina-fundo'),
@@ -342,3 +347,25 @@ function desenharQR(cv,texto){
   ctx.fillStyle='#111';ctx.fillRect((x+2)*cel,(y+2)*cel,3*cel,3*cel);};
  olho(0,0);olho(n-7,0);olho(0,n-7);
 }
+
+// Idiomas
+const I18N={
+ pt:{slogan:'O Bicho sempre paga!',aviso:'Conceito em estudo — resultados oficiais, sem sorteio da casa',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 LOTERIAS BRASILEIRAS',lotus:'🇺🇸 LOTERIAS AMERICANAS',ver:'Ver',finalizar:'Finalizar'},
+ en:{slogan:'The Bicho always pays!',aviso:'Concept under study — official results, no house draw',bicho:'🐾 JOGO DO BICHO (ANIMAL GAME)',lotbr:'🍀 BRAZILIAN LOTTERIES',lotus:'🇺🇸 AMERICAN LOTTERIES',ver:'View',finalizar:'Checkout'},
+ es:{slogan:'¡El Bicho siempre paga!',aviso:'Concepto en estudio — resultados oficiales, sin sorteo de la casa',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 LOTERÍAS BRASILEÑAS',lotus:'🇺🇸 LOTERÍAS AMERICANAS',ver:'Ver',finalizar:'Finalizar'},
+ fr:{slogan:'Le Bicho paie toujours !',aviso:'Concept à l’étude — résultats officiels, aucun tirage de la maison',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 LOTERIES BRÉSILIENNES',lotus:'🇺🇸 LOTERIES AMÉRICAINES',ver:'Voir',finalizar:'Finaliser'},
+ ja:{slogan:'ビチョはいつも払います！',aviso:'研究中のコンセプト — 公式結果のみ、胴元の抽選なし',bicho:'🐾 ジョゴ・ド・ビチョ',lotbr:'🍀 ブラジルの宝くじ',lotus:'🇺🇸 アメリカの宝くじ',ver:'見る',finalizar:'精算'},
+ zh:{slogan:'Bicho 永遠賠付！',aviso:'研究中的概念 — 官方結果，莊家不抽獎',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 巴西彩票',lotus:'🇺🇸 美國彩票',ver:'查看',finalizar:'結帳'}
+};
+function aplicarIdioma(lang){
+ const t=I18N[lang]||I18N.pt;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+  if(t[el.dataset.i18n])el.textContent=t[el.dataset.i18n];});
+ document.documentElement.lang=lang==='zh'?'zh-Hant':lang;
+ try{localStorage.setItem('bichocoin-lang',lang);}catch(e){}
+}
+document.getElementById('idiomas-btn').addEventListener('click',()=>{
+ const box=document.getElementById('idiomas');box.hidden=!box.hidden;});
+document.querySelectorAll('[data-lang]').forEach(b=>
+ b.addEventListener('click',()=>{aplicarIdioma(b.dataset.lang);fecharCortina();}));
+try{const salvo=localStorage.getItem('bichocoin-lang');if(salvo)aplicarIdioma(salvo);}catch(e){}

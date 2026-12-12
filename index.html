@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BichoCoin.com — O Bicho sempre paga!</title>
 <meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
-<button id="barra-ver">Ver</button><button id="barra-finalizar">Finalizar</button>
+<button id="barra-ver" data-i18n="ver">Ver</button><button id="barra-finalizar" data-i18n="finalizar">Finalizar</button>
 <button id="tema" title="Tela clara/escura">🌙</button></div>
 <header>
   <div class="logo">🎲 BichoCoin<span>.com</span></div>
-  <p class="slogan">O Bicho sempre paga!</p>
-  <p class="aviso">Conceito em estudo — resultados oficiais, sem sorteio da casa</p>
+  <p class="slogan" data-i18n="slogan">O Bicho sempre paga!</p>
+  <p class="aviso" data-i18n="aviso">Conceito em estudo — resultados oficiais, sem sorteio da casa</p>
 </header>
 
 <main>
   <section class="destaque">
-    <h1>🐾 JOGO DO BICHO</h1>
+    <h1 data-i18n="bicho">🐾 JOGO DO BICHO</h1>
     <p class="fonte">Resultado oficial: <a href="https://dclottery.com/games/dc-4" target="_blank" rel="noopener">DC-4 · Washington DC (EUA)</a> · 3x ao dia</p>
     <p class="ultimo" id="dc-ultimo"></p>
     
@@ -28,10 +28,10 @@
     <p class="contador">Próximo sorteio do bicho em <strong id="dc-contador">--:--:--</strong></p>
   </section>
 
-  <h2>🍀 LOTERIAS BRASILEIRAS</h2>
+  <h2 data-i18n="lotbr">🍀 LOTERIAS BRASILEIRAS</h2>
   <section class="grade" id="loterias-br"></section>
 
-  <h2>🇺🇸 LOTERIAS AMERICANAS</h2>
+  <h2 data-i18n="lotus">🇺🇸 LOTERIAS AMERICANAS</h2>
   <section class="grade" id="loterias-us"></section>
 
   <section class="apostar" id="tela-carrinho" hidden><button id="carrinho-fechar">✕ Sair do carrinho</button>
@@ -79,6 +79,15 @@
   <button data-info="premio">🏆 Como você recebe o prêmio</button>
   <button data-info="influenciador">🎁 Código do influenciador</button>
   <button data-info="regras">📜 Regras do jogo</button>
+  <button id="idiomas-btn">🌐 Idioma / Language</button>
+  <div id="idiomas" hidden>
+    <button data-lang="pt">🇧🇷 Português</button>
+    <button data-lang="en">🇺🇸 English</button>
+    <button data-lang="es">🇪🇸 Español</button>
+    <button data-lang="fr">🇫🇷 Français</button>
+    <button data-lang="ja">🇯🇵 日本語</button>
+    <button data-lang="zh">🇹🇼 繁體中文</button>
+  </div>
   <button data-info="somos">👋 Quem somos</button>
 </nav>
 <div id="info" hidden>
@@ -86,6 +95,6 @@
   <h2 id="info-titulo"></h2>
   <div id="info-texto"></div>
 </div>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>
