@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=22').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=23').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -170,8 +170,9 @@ function abrirTela(modalidade){
    `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`;
  };
 }
-document.getElementById('voltar').addEventListener('click',()=>
- document.getElementById('tela-jogo').hidden=true);
+const fecharTelaJogo=()=>document.getElementById('tela-jogo').hidden=true;
+document.getElementById('voltar').addEventListener('click',fecharTelaJogo);
+document.getElementById('voltar2').addEventListener('click',fecharTelaJogo);
 document.addEventListener('change',e=>{
  const inp=e.target.closest('[data-valor-item]');
  if(inp){carrinho[+inp.dataset.valorItem].valor=Math.max(1,+inp.value||1);renderCarrinho();}
