@@ -150,3 +150,8 @@ body{padding-top:76px}
 #bandeiras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;clear:both;padding-top:14px}
 #bandeiras button{font-size:64px;background:#eef6f1;border:3px solid #0f3d2e;border-radius:20px;padding:18px 0;cursor:pointer}
 @media(max-width:640px){#idiomas-tela{width:82vw}#bandeiras button{font-size:52px}}
+
+@media(min-width:761px){
+ #tela-carrinho{left:50%;right:auto;transform:translateX(-50%);width:min(50vw,640px)}
+}
+#codigo-fechar{float:right;background:#c0392b;color:#fff;border:0;border-radius:10px;font-size:20px;font-weight:900;padding:6px 14px;cursor:pointer}

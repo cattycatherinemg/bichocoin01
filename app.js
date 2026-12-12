@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=28').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=29').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -179,7 +179,7 @@ document.getElementById('finalizar').addEventListener('click',()=>{
  const box=document.getElementById('codigo-carrinho');
  box.hidden=false;
  const fatura='lnbc'+total+'exemplo-falso-'+codigo.toLowerCase()+'-bichocoin-conceito';
- box.innerHTML='Código do seu carrinho:<br><span id="cod-carrinho">'+codigo+'</span><br>'+
+ box.innerHTML='<button id="codigo-fechar">✕</button>Código do seu carrinho:<br><span id="cod-carrinho">'+codigo+'</span><br>'+
   '<button class="copiar" data-copiar="cod-carrinho">📋 Copiar código</button>'+
   '<canvas id="qr-exemplo" width="220" height="220"></canvas>'+
   '<p class="codigo-fatura" id="cod-fatura">'+fatura+'</p>'+
@@ -187,6 +187,8 @@ document.getElementById('finalizar').addEventListener('click',()=>{
   '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar esta fatura.</p>'+
   '<small>Exemplo ilustrativo. Na versão final, finalizar já abre sua carteira com valor e código preenchidos. Se demorar, sua aposta pode cair no próximo sorteio.</small>';
  desenharQR(document.getElementById('qr-exemplo'),fatura);
+ document.getElementById('codigo-fechar').addEventListener('click',()=>{
+  box.hidden=true;clearInterval(window._tempoPagar);});
  let restante=300;
  clearInterval(window._tempoPagar);
  window._tempoPagar=setInterval(()=>{
