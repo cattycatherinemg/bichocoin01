@@ -37,7 +37,7 @@ function renderGrade(id,lista){
   const ms=msProximo(l),enc=encerrado(ms);
   return `<div class="card"><h3>${l.nome}</h3><div class="nums">${(resultados[l.nome]||{}).nums||l.nums}</div>
    <p>Último resultado oficial ${(resultados[l.nome]||{}).quando||''} · <a href="${(resultados[l.nome]||{}).fonte||'#'}" target="_blank" rel="noopener">conferir na fonte</a></p>
-   <p class="pote">🏆 Acumulado: ${fmt((resultados[l.nome]||{}).acumulado||0)}</p>
+   <p class="pote">🏆 Acumulado do nosso pote: ${fmt((resultados[l.nome]||{}).acumulado||0)}</p>
    <p class="relogio">⏰ Próximo em ${relogio(ms)}</p>
    <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?'Apostas encerradas':'Apostar'}</button></div>`;
  }).join('');
@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=14').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=15').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -171,8 +171,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-jogo]');
  if(b&&!b.disabled){
   if(['Grupo','Dezena','Centena','Milhar'].includes(b.dataset.jogo))abrirTela(b.dataset.jogo);
-  else{carrinho.push({jogo:b.dataset.jogo,valor});renderCarrinho();
-   document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});}
+  else abrirLoteria(b.dataset.jogo);
  }
 
 });
@@ -190,3 +189,55 @@ document.getElementById('finalizar').addEventListener('click',()=>{
   '. Pagamento Lightning em breve — conceito em estudo.';
 });
 renderCarrinho();
+
+// Telas das loterias: escolher numeros e jogar pro carrinho
+const REGRAS={
+ 'Quina':{n:5,max:80},
+ 'Mega-Sena':{n:6,max:60},
+ 'Dia de Sorte':{n:7,max:31,extra:{nome:'Mês da sorte',n:1,opcoes:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']}},
+ '+Milionária':{n:6,max:50,extra:{nome:'Trevos',n:2,max:6}},
+ 'Powerball':{n:5,max:69,extra:{nome:'Powerball',n:1,max:26}},
+ 'Mega Millions':{n:5,max:70,extra:{nome:'Mega Ball',n:1,max:25}},
+ 'Lotto America':{n:5,max:52,extra:{nome:'Estrela',n:1,max:10}},
+ '2by2':{n:2,max:26,rotulo:'Vermelhas',extra:{nome:'Brancas',n:2,max:26}}
+};
+function abrirLoteria(nome){
+ const r=REGRAS[nome];if(!r)return;
+ const tela=document.getElementById('tela-jogo');
+ const opcoes=document.getElementById('tela-opcoes');
+ document.getElementById('tela-numero').hidden=true;
+ document.getElementById('tela-titulo').textContent='🍀 '+nome;
+ document.getElementById('tela-ajuda').textContent=
+  `Escolha ${r.n} números${r.rotulo?' '+r.rotulo.toLowerCase():''}`+
+  (r.extra?` e ${r.extra.n} ${r.extra.nome.toLowerCase()}`:'')+'.';
+ document.getElementById('tela-escolha').textContent='';
+ const grade=(grupo,max,op)=>Array.from({length:max},(_,i)=>i+1).map(i=>
+  `<button data-grupo="${grupo}" data-num="${op?op[i-1]:i}">${op?op[i-1]:String(i).padStart(2,'0')}</button>`).join('');
+ opcoes.innerHTML=grade('principal',r.max)+
+  (r.extra?`<div class="grupo-extra">${r.extra.nome}:</div>`+
+   grade('extra',r.extra.max,r.extra.opcoes):'');
+ tela.hidden=false;window.scrollTo(0,0);
+ const escolhidos=()=>({
+  p:[...opcoes.querySelectorAll('[data-grupo="principal"].sel')].map(x=>x.dataset.num),
+  e:[...opcoes.querySelectorAll('[data-grupo="extra"].sel')].map(x=>x.dataset.num)});
+ opcoes.onclick=e=>{
+  const b=e.target.closest('[data-grupo]');if(!b)return;
+  const limite=b.dataset.grupo==='principal'?r.n:r.extra.n;
+  const atual=opcoes.querySelectorAll(`[data-grupo="${b.dataset.grupo}"].sel`).length;
+  if(!b.classList.contains('sel')&&atual>=limite)return;
+  b.classList.toggle('sel');
+  const s=escolhidos();
+  document.getElementById('tela-escolha').textContent=
+   'Você escolheu: '+[...s.p,...(s.e.length?['+ '+s.e.join(' ')]:[])].join(' ');
+ };
+ document.getElementById('tela-adicionar').onclick=()=>{
+  const s=escolhidos();
+  if(s.p.length<r.n||(r.extra&&s.e.length<r.extra.n)){
+   document.getElementById('tela-escolha').textContent=
+    `Faltam números: escolha ${r.n}`+(r.extra?` + ${r.extra.n} ${r.extra.nome.toLowerCase()}`:'')+' 👆';
+   return;}
+  carrinho.push({jogo:nome+' '+s.p.join(' ')+(s.e.length?' + '+s.e.join(' '):''),valor});
+  renderCarrinho();tela.hidden=true;
+  document.querySelector('.apostar').scrollIntoView({behavior:'smooth'});
+ };
+}
