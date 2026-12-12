@@ -1,35 +1,63 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>BichoCoin.com</title>
-    <meta name="description" content="BichoCoin">
-    <meta name="author" content="Lovable" />
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BichoCoin.com — O Bicho sempre paga!</title>
+<meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">🎲 BichoCoin<span>.com</span></div>
+  <p class="slogan">O Bicho sempre paga!</p>
+  <p class="aviso">Conceito em estudo — resultados oficiais, sem sorteio da casa</p>
+</header>
 
-    <!-- TODO: Update og:title to match your application name -->
-    
-    
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/w90YNQvyI4MREjhTgR7Vhq9VEtq1/social-images/social-1771815804875-jogobicho.webp">
+<main>
+  <section class="destaque">
+    <h1>🐾 JOGO DO BICHO</h1>
+    <p class="fonte">Resultado oficial: DC-4 · Washington DC (EUA) · 3x ao dia</p>
+    <div class="bolinhas" id="dc-bolinhas"><span>–</span><span>–</span><span>–</span><span>–</span></div>
+    <p class="ultimo" id="dc-ultimo">Último sorteio oficial</p>
+    <p class="contador">Próximo sorteio em <strong id="dc-contador">--:--:--</strong></p>
+    <div class="modalidades">
+      <button data-jogo="Grupo">Grupo<br><small>paga 18x</small></button>
+      <button data-jogo="Dezena">Dezena<br><small>paga 60x</small></button>
+      <button data-jogo="Centena">Centena<br><small>paga 600x</small></button>
+      <button data-jogo="Milhar">Milhar<br><small>paga 6000x</small></button>
+    </div>
+  </section>
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/w90YNQvyI4MREjhTgR7Vhq9VEtq1/social-images/social-1771815804875-jogobicho.webp">
-    <meta property="og:title" content="BichoCoin.com">
-  <meta name="twitter:title" content="BichoCoin.com">
-  <meta property="og:description" content="BichoCoin">
-  <meta name="twitter:description" content="BichoCoin">
-  <link rel="apple-touch-icon" href="/bichocoin01/dist/apple-touch-icon.png" sizes="180x180">
-  <meta name="theme-color" content="#1a1b1e">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <script>if(location.pathname.startsWith("/bichocoin01"))history.replaceState(null,"","/");</script>
-  <script type="module" crossorigin src="/bichocoin01/dist/assets/index-BRs0aZtS.js"></script>
-  <link rel="stylesheet" crossorigin href="/bichocoin01/dist/assets/index-D26PKmVA.css">
-<link rel="manifest" href="/bichocoin01/dist/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/bichocoin01/dist/registerSW.js"></script></head>
+  <h2>🍀 LOTERIAS BRASILEIRAS</h2>
+  <section class="grade" id="loterias-br"></section>
 
-  <body>
-    <div id="root"></div>
-  </body>
+  <h2>🇺🇸 LOTERIAS AMERICANAS</h2>
+  <section class="grade" id="loterias-us"></section>
+
+  <section class="apostar">
+    <h2>🛒 Seu carrinho</h2>
+    <ul id="carrinho"><li class="vazio">Nenhuma aposta ainda. Toque num jogo acima.</li></ul>
+    <p class="total">Total: <strong id="total">R$ 0</strong></p>
+    <div class="valores">
+      <span>Valor da aposta:</span>
+      <button class="valor ativo" data-valor="5">R$ 5</button>
+      <button class="valor" data-valor="10">R$ 10</button>
+      <button class="valor" data-valor="20">R$ 20</button>
+    </div>
+    <label class="promo">Código promocional (opcional)
+      <input id="promo" type="text" placeholder="Ex.: JOAO28" autocomplete="off">
+      <small>Com código, você entra no sorteio dos influenciadores mesmo se perder.</small>
+    </label>
+    <button id="finalizar">Finalizar e pagar ⚡</button>
+    <p class="nota" id="nota">Pagamento via Lightning Network, na sua carteira. Em breve.</p>
+  </section>
+
+  <footer>
+    <p>Resultados: DC Lottery (Washington DC) · Caixa Econômica Federal · loterias oficiais dos EUA</p>
+    <p>Ganhadores publicados só pelo nick. Jogue com responsabilidade. 18+</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
 </html>

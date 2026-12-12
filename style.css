@@ -1,0 +1,42 @@
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:#0f3d2e;color:#fff}
+header{text-align:center;padding:28px 16px 10px}
+.logo{font-size:42px;font-weight:900}
+.logo span{color:#ffd23f}
+.slogan{font-size:22px;color:#ffd23f;font-weight:700}
+.aviso{opacity:.85;margin-top:6px;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h2{font-size:26px;margin:28px 0 12px;text-align:center}
+.destaque{background:#fff;color:#123;border-radius:24px;padding:24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.destaque h1{font-size:34px}
+.fonte{font-size:16px;color:#456;margin:6px 0 14px}
+.bolinhas{display:flex;gap:12px;justify-content:center}
+.bolinhas span{width:64px;height:64px;border-radius:50%;background:#ffd23f;color:#123;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center;border:4px solid #0f3d2e}
+.ultimo{margin-top:10px;font-size:17px;color:#345}
+.contador{font-size:21px;margin:8px 0 18px}
+.contador strong{color:#c0392b}
+.modalidades{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modalidades button,.grade button{font-size:22px;font-weight:800;padding:18px;border:0;border-radius:18px;background:#0f3d2e;color:#fff;cursor:pointer}
+.modalidades small{font-size:16px;color:#ffd23f}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;color:#123;border-radius:20px;padding:18px;text-align:center}
+.card h3{font-size:24px;margin-bottom:8px}
+.card .nums{font-size:20px;font-weight:800;letter-spacing:2px;color:#0f3d2e;min-height:28px}
+.card p{font-size:16px;color:#456;margin:6px 0 12px}
+.card button{width:100%;background:#ffd23f;color:#123}
+.apostar{background:#fff;color:#123;border-radius:24px;padding:24px;margin-top:30px}
+.apostar h2{margin-top:0;color:#0f3d2e}
+#carrinho{list-style:none;font-size:19px;margin-bottom:12px}
+#carrinho li{padding:8px 0;border-bottom:1px solid #e5e5e5;display:flex;justify-content:space-between}
+#carrinho .vazio{color:#678;justify-content:center}
+.total{font-size:24px;text-align:right;margin-bottom:16px}
+.valores{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:19px;font-weight:700}
+.valores button{font-size:20px;font-weight:800;padding:12px 20px;border-radius:14px;border:3px solid #0f3d2e;background:#fff;cursor:pointer}
+.valores button.ativo{background:#0f3d2e;color:#ffd23f}
+.promo{display:block;margin:18px 0;font-size:19px;font-weight:700}
+.promo input{width:100%;font-size:22px;padding:14px;border:3px solid #0f3d2e;border-radius:14px;margin:8px 0 4px;text-transform:uppercase}
+.promo small{font-size:15px;color:#456;font-weight:400}
+#finalizar{width:100%;font-size:26px;font-weight:900;padding:20px;border:0;border-radius:18px;background:#c0392b;color:#fff;cursor:pointer}
+.nota{text-align:center;margin-top:12px;font-size:16px;color:#456}
+footer{text-align:center;padding:28px 10px 40px;font-size:16px;opacity:.9;line-height:1.6}
+@media(max-width:560px){.logo{font-size:34px}.bolinhas span{width:54px;height:54px;font-size:28px}.grade{grid-template-columns:1fr 1fr}}
