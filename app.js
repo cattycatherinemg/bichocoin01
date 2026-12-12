@@ -37,9 +37,9 @@ function renderGrade(id,lista){
   const ms=msProximo(l),enc=encerrado(ms);
   return `<div class="card"><h3>${l.nome}</h3><div class="nums">${(resultados[l.nome]||{}).nums||l.nums}</div>
    <p>Último resultado oficial ${(resultados[l.nome]||{}).quando||''} · <a href="${(resultados[l.nome]||{}).fonte||'#'}" target="_blank" rel="noopener">conferir na fonte</a></p>
-   <p class="pote">🏆 Acumulado do nosso pote: ${fmt((resultados[l.nome]||{}).acumulado||0)}</p>
-   <p class="relogio">⏰ Próximo em ${relogio(ms)}</p>
-   <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?'Apostas encerradas':'Apostar'}</button></div>`;
+   <p class="pote">🏆 ${T('acumulado')}: ${fmt((resultados[l.nome]||{}).acumulado||0)}</p>
+   <p class="relogio">⏰ ${T('proximoEm')} ${relogio(ms)}</p>
+   <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?T('encerradas'):T('apostar')}</button></div>`;
  }).join('');
 }
 function renderTudo(){renderGrade('loterias-br',LOTERIAS_BR);renderGrade('loterias-us',LOTERIAS_US);}
@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=26').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=27').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -97,7 +97,7 @@ setInterval(()=>{
  document.getElementById('dc-contador').textContent=relogio(ms);
  const enc=encerrado(ms);
  document.querySelectorAll('.modalidade button').forEach(b=>{
-  b.disabled=enc;b.textContent=enc?'Apostas encerradas':'Apostar';});
+  b.disabled=enc;b.textContent=enc?T('encerradas'):T('apostar');});
 },1000);
 // Carrinho
 function renderCarrinho(){
@@ -109,7 +109,7 @@ function renderCarrinho(){
  document.getElementById('total').textContent='R$ '+total;
  document.getElementById('barra-total').textContent='R$ '+total;
  document.getElementById('barra-itens').textContent=
-  carrinho.length+(carrinho.length===1?' aposta':' apostas');
+  carrinho.length+' '+(carrinho.length===1?T('aposta'):T('apostas'));
 }
 const abrirCarrinho=()=>{document.getElementById('tela-carrinho').hidden=false;window.scrollTo(0,0);};
 document.getElementById('barra-finalizar').addEventListener('click',abrirCarrinho);
@@ -357,12 +357,24 @@ const I18N={
  ja:{slogan:'ビチョはいつも払います！',aviso:'研究中のコンセプト — 公式結果のみ、胴元の抽選なし',bicho:'🐾 ジョゴ・ド・ビチョ',lotbr:'🍀 ブラジルの宝くじ',lotus:'🇺🇸 アメリカの宝くじ',ver:'見る',finalizar:'精算'},
  zh:{slogan:'Bicho 永遠賠付！',aviso:'研究中的概念 — 官方結果，莊家不抽獎',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 巴西彩票',lotus:'🇺🇸 美國彩票',ver:'查看',finalizar:'結帳'}
 };
+let LANG='pt';
+const TR={
+ pt:{apostas:'apostas',aposta:'aposta',oficial:'Resultado oficial',vezes:'3x ao dia',ultimo:'Último resultado',grupo:'Grupo',dezena:'Dezena',centena:'Centena',milhar:'Milhar',paga:'paga',apostar:'Apostar',encerradas:'Apostas encerradas',anteriores:'Anteriores',proximoBicho:'Próximo sorteio do bicho em',ultimoOficial:'Último resultado oficial',conferir:'conferir na fonte',acumulado:'Acumulado do nosso pote',proximoEm:'Próximo em',menuBicho:'🐾 Como jogar no Jogo do Bicho',menuLot:'🍀 Como jogar nas loterias',menuPremio:'🏆 Como você recebe o prêmio',menuPromo:'🎁 Código do influenciador',menuRegras:'📜 Regras do jogo',menuSomos:'👋 Quem somos',carrinho:'🛒 Seu carrinho',sairCarrinho:'✕ Sair do carrinho',total:'Total',promo:'Código promocional (opcional)',pagar:'Finalizar e pagar ⚡',voltar:'⬅ Voltar',jogarCarrinho:'Jogar pro carrinho 🛒',quanto:'Quanto quer apostar?'},
+ en:{apostas:'bets',aposta:'bet',oficial:'Official result',vezes:'3x a day',ultimo:'Latest result',grupo:'Group',dezena:'Two digits',centena:'Three digits',milhar:'Four digits',paga:'pays',apostar:'Bet',encerradas:'Betting closed',anteriores:'Previous',proximoBicho:'Next draw in',ultimoOficial:'Latest official result',conferir:'check the source',acumulado:'Our pot jackpot',proximoEm:'Next in',menuBicho:'🐾 How to play the Animal Game',menuLot:'🍀 How to play the lotteries',menuPremio:'🏆 How you get your prize',menuPromo:'🎁 Influencer code',menuRegras:'📜 Game rules',menuSomos:'👋 About us',carrinho:'🛒 Your cart',sairCarrinho:'✕ Leave cart',total:'Total',promo:'Promo code (optional)',pagar:'Checkout and pay ⚡',voltar:'⬅ Back',jogarCarrinho:'Add to cart 🛒',quanto:'How much do you want to bet?'},
+ es:{apostas:'apuestas',aposta:'apuesta',oficial:'Resultado oficial',vezes:'3x al día',ultimo:'Último resultado',grupo:'Grupo',dezena:'Decena',centena:'Centena',milhar:'Millar',paga:'paga',apostar:'Apostar',encerradas:'Apuestas cerradas',anteriores:'Anteriores',proximoBicho:'Próximo sorteo en',ultimoOficial:'Último resultado oficial',conferir:'ver la fuente',acumulado:'Acumulado de nuestro pote',proximoEm:'Próximo en',menuBicho:'🐾 Cómo jugar al Jogo do Bicho',menuLot:'🍀 Cómo jugar a las loterías',menuPremio:'🏆 Cómo recibes tu premio',menuPromo:'🎁 Código del influencer',menuRegras:'📜 Reglas del juego',menuSomos:'👋 Quiénes somos',carrinho:'🛒 Tu carrito',sairCarrinho:'✕ Salir del carrito',total:'Total',promo:'Código promocional (opcional)',pagar:'Finalizar y pagar ⚡',voltar:'⬅ Volver',jogarCarrinho:'Añadir al carrito 🛒',quanto:'¿Cuánto quieres apostar?'},
+ fr:{apostas:'paris',aposta:'pari',oficial:'Résultat officiel',vezes:'3x par jour',ultimo:'Dernier résultat',grupo:'Groupe',dezena:'Dizaine',centena:'Centaine',milhar:'Millier',paga:'paie',apostar:'Parier',encerradas:'Paris fermés',anteriores:'Précédents',proximoBicho:'Prochain tirage dans',ultimoOficial:'Dernier résultat officiel',conferir:'vérifier la source',acumulado:'Cagnotte accumulée',proximoEm:'Prochain dans',menuBicho:'🐾 Comment jouer au Jogo do Bicho',menuLot:'🍀 Comment jouer aux loteries',menuPremio:'🏆 Comment recevoir votre prix',menuPromo:'🎁 Code influenceur',menuRegras:'📜 Règles du jeu',menuSomos:'👋 Qui sommes-nous',carrinho:'🛒 Votre panier',sairCarrinho:'✕ Quitter le panier',total:'Total',promo:'Code promo (optionnel)',pagar:'Finaliser et payer ⚡',voltar:'⬅ Retour',jogarCarrinho:'Ajouter au panier 🛒',quanto:'Combien voulez-vous parier ?'},
+ ja:{apostas:'ベット',aposta:'ベット',oficial:'公式結果',vezes:'1日3回',ultimo:'最新結果',grupo:'グループ',dezena:'下2桁',centena:'下3桁',milhar:'4桁',paga:'配当',apostar:'ベットする',encerradas:'受付終了',anteriores:'過去の結果',proximoBicho:'次の抽選まで',ultimoOficial:'最新の公式結果',conferir:'公式で確認',acumulado:'ポットの積立金',proximoEm:'次回まで',menuBicho:'🐾 ビチョの遊び方',menuLot:'🍀 宝くじの遊び方',menuPremio:'🏆 賞金の受け取り方',menuPromo:'🎁 インフルエンサーコード',menuRegras:'📜 ゲームのルール',menuSomos:'👋 私たちについて',carrinho:'🛒 カート',sairCarrinho:'✕ カートを閉じる',total:'合計',promo:'プロモコード（任意）',pagar:'精算して支払う ⚡',voltar:'⬅ 戻る',jogarCarrinho:'カートに入れる 🛒',quanto:'いくら賭けますか？'},
+ zh:{apostas:'注',aposta:'注',oficial:'官方結果',vezes:'每天3次',ultimo:'最新結果',grupo:'組別',dezena:'兩位數',centena:'三位數',milhar:'四位數',paga:'賠付',apostar:'下注',encerradas:'已截止下注',anteriores:'往期結果',proximoBicho:'下次開獎倒數',ultimoOficial:'最新官方結果',conferir:'查看官方來源',acumulado:'獎池累積',proximoEm:'下次開獎',menuBicho:'🐾 如何玩 Jogo do Bicho',menuLot:'🍀 如何玩彩票',menuPremio:'🏆 如何領取獎金',menuPromo:'🎁 網紅代碼',menuRegras:'📜 遊戲規則',menuSomos:'👋 關於我們',carrinho:'🛒 您的購物車',sairCarrinho:'✕ 離開購物車',total:'總計',promo:'優惠碼（可選）',pagar:'結帳付款 ⚡',voltar:'⬅ 返回',jogarCarrinho:'加入購物車 🛒',quanto:'您想下注多少？'}
+};
+const T=k=>(TR[LANG]||TR.pt)[k]||TR.pt[k]||k;
 function aplicarIdioma(lang){
+ LANG=lang;
  const t=I18N[lang]||I18N.pt;
  document.querySelectorAll('[data-i18n]').forEach(el=>{
   if(t[el.dataset.i18n])el.textContent=t[el.dataset.i18n];});
  document.documentElement.lang=lang==='zh'?'zh-Hant':lang;
  try{localStorage.setItem('bichocoin-lang',lang);}catch(e){}
+ traduzirTela();
 }
 document.getElementById('idiomas-btn').addEventListener('click',()=>{
  fecharCortina();document.getElementById('idiomas-tela').hidden=false;});
@@ -372,3 +384,48 @@ document.querySelectorAll('[data-lang]').forEach(b=>
  b.addEventListener('click',()=>{aplicarIdioma(b.dataset.lang);
   document.getElementById('idiomas-tela').hidden=true;}));
 try{const salvo=localStorage.getItem('bichocoin-lang');if(salvo)aplicarIdioma(salvo);}catch(e){}
+
+function traduzirTela(){
+ const fonte=document.querySelector('.fonte');
+ if(fonte)fonte.innerHTML=T('oficial')+': <a href="https://dclottery.com/games/dc-4" target="_blank" rel="noopener">DC-4 · Washington DC (EUA)</a> · '+T('vezes');
+ const cont=document.querySelector('.contador');
+ if(cont)cont.innerHTML=T('proximoBicho')+' <strong id="dc-contador">--:--:--</strong>';
+ const menus={bicho:'menuBicho',loterias:'menuLot',premio:'menuPremio',influenciador:'menuPromo',regras:'menuRegras',somos:'menuSomos'};
+ document.querySelectorAll('[data-info]').forEach(b=>b.textContent=T(menus[b.dataset.info]));
+ document.querySelector('#tela-carrinho h2').textContent=T('carrinho');
+ document.getElementById('carrinho-fechar').textContent=T('sairCarrinho');
+ document.getElementById('finalizar').textContent=T('pagar');
+ document.getElementById('voltar').textContent=T('voltar');
+ document.getElementById('voltar2').textContent=T('voltar');
+ document.getElementById('tela-adicionar').textContent=T('jogarCarrinho');
+ const q=document.querySelector('#tela-valores p');if(q)q.textContent=T('quanto');
+ const tot=document.querySelector('.total');
+ if(tot&&tot.firstChild)tot.firstChild.textContent=T('total')+': ';
+ const pr=document.querySelector('.promo');
+ if(pr&&pr.firstChild)pr.firstChild.textContent=T('promo')+' ';
+ renderCarrinho();renderTudo();
+ if(window._dc)renderModalidades(window._dc);
+}
+function renderModalidades(p){
+ window._dc=p;
+ const milhar=(p.dc4||{}).milhar||'';if(milhar.length!==4)return;
+ const dezena=milhar.slice(2),grupo=Math.ceil((+dezena||100)/4);
+ document.getElementById('dc-ultimo').textContent=T('ultimo')+': '+(p.dc4.quando||'');
+ const dados=[
+  ['Grupo',T('grupo'),String(grupo).padStart(2,'0'),EMOJI[grupo-1]+' '+BICHOS[grupo-1],'18x',''],
+  ['Dezena',T('dezena'),dezena,EMOJI[grupo-1]+' '+BICHOS[grupo-1],'60x',''],
+  ['Centena',T('centena'),milhar.slice(1),'','600x','larga'],
+  ['Milhar',T('milhar'),milhar,'','6000x','larga']];
+ document.getElementById('modalidades').innerHTML=dados.map(d=>
+  `<div class="modalidade" data-jogo="${d[0]}"><h3>${d[1]}</h3>
+   <div class="bola ${d[5]}">${d[2]}</div>
+   <p class="bichinho">${d[3]||'&nbsp;'}</p><p class="paga">${T('paga')} ${d[4]}</p>
+   <button data-jogo="${d[0]}">${T('apostar')}</button></div>`).join('');
+ const ant=(p.dc4||{}).anteriores||[];
+ document.getElementById('anteriores').innerHTML=ant.length?
+  '<strong>'+T('anteriores')+':</strong>'+ant.map(x=>{
+   const dz=x.milhar.slice(2),g=Math.ceil((+dz||100)/4);
+   return `<div class="ant"><span>${x.quando}</span>`+
+    x.milhar.split('').map(n=>`<span class="mini-bola">${n}</span>`).join('')+
+    `<span>${EMOJI[g-1]} ${String(g).padStart(2,'0')} ${BICHOS[g-1]}</span></div>`;}).join(''):'';
+}
