@@ -13,7 +13,7 @@ const LOTERIAS_US=[
  {nome:'Lotto America',nums:'— — — — — + —',dias:[1,3,6],hora:[22,15],tz:'America/New_York'},
  {nome:'2by2',nums:'— — + — —',dias:[0,1,2,3,4,5,6],hora:[22,0],tz:'America/New_York'}
 ];
-let valor=5; const carrinho=[]; let potes={};
+let valor=5; const carrinho=[]; let resultados={};
 const fmt=v=>'R$ '+Number(v).toLocaleString('pt-BR');
 function agoraNoFuso(tz){return new Date(new Date().toLocaleString('en-US',{timeZone:tz}));}
 function msProximo(l){
@@ -35,15 +35,36 @@ function encerrado(ms){return ms<=30*6e4;} // pausa 30 min antes do sorteio
 function renderGrade(id,lista){
  document.getElementById(id).innerHTML=lista.map(l=>{
   const ms=msProximo(l),enc=encerrado(ms);
-  return `<div class="card"><h3>${l.nome}</h3><div class="nums">${l.nums}</div>
-   <p>Último resultado oficial</p>
-   <p class="pote">🏆 Pote: ${fmt(potes[l.nome]||0)}</p>
+  return `<div class="card"><h3>${l.nome}</h3><div class="nums">${(resultados[l.nome]||{}).nums||l.nums}</div>
+   <p>Último resultado oficial ${(resultados[l.nome]||{}).quando||''} · <a href="${(resultados[l.nome]||{}).fonte||'#'}" target="_blank" rel="noopener">conferir na fonte</a></p>
+   <p class="pote">🏆 Acumulado: ${fmt((resultados[l.nome]||{}).acumulado||0)}</p>
    <p class="relogio">⏰ Próximo em ${relogio(ms)}</p>
    <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?'Apostas encerradas':'Apostar'}</button></div>`;
  }).join('');
 }
 function renderTudo(){renderGrade('loterias-br',LOTERIAS_BR);renderGrade('loterias-us',LOTERIAS_US);}
-fetch('pots.json').then(r=>r.json()).then(p=>{potes=p;renderTudo();}).catch(renderTudo);
+fetch('resultados.json').then(r=>r.json()).then(p=>{
+ resultados=p.loterias||{};
+ const milhar=(p.dc4||{}).milhar||'';
+ if(milhar.length===4){
+  const dezena=milhar.slice(2),grupo=Math.ceil((+dezena||100)/4);
+  document.getElementById('dc-ultimo').textContent='Último resultado: '+(p.dc4.quando||'');
+  const rotulos={Grupo:`Grupo<br><small>${EMOJI[grupo-1]} ${String(grupo).padStart(2,'0')} ${BICHOS[grupo-1]} · paga 18x</small>`,
+   Dezena:`Dezena<br><small>${dezena} · paga 60x</small>`,
+   Centena:`Centena<br><small>${milhar.slice(1)} · paga 600x</small>`,
+   Milhar:`Milhar<br><small>${milhar} · paga 6000x</small>`};
+  document.querySelectorAll('.modalidades button').forEach(b=>{
+   b.innerHTML=rotulos[b.dataset.jogo];b.dataset.original=b.innerHTML;});
+ }
+ renderTudo();
+ // Powerball e Mega Millions ao vivo da base oficial de Nova York
+ const ny=(id,nome,extra)=>fetch(`https://data.ny.gov/resource/${id}.json?$limit=1&$order=draw_date%20DESC`)
+  .then(r=>r.json()).then(d=>{if(d[0]&&resultados[nome]){
+   resultados[nome].nums=d[0].winning_numbers+(extra?(' + '+d[0][extra]):'');
+   resultados[nome].quando=d[0].draw_date.slice(0,10).split('-').reverse().join('/');
+   renderTudo();}}).catch(()=>{});
+ ny('d6yy-54nr','Powerball');ny('5xaw-6ayf','Mega Millions','mega_ball');
+}).catch(renderTudo);
 setInterval(renderTudo,1000);
 // DC-4
 function msDC(){
