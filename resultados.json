@@ -1,14 +1,68 @@
 {
- "atualizado":"2026-12-12",
- "dc4":{"milhar":"7584","quando":"12/12/2026 · meio-dia ET","fonte":"https://dclottery.com/games/dc-4"},
- "loterias":{
-  "Quina":{"nums":"03 27 36 42 79","quando":"11/12/2026 · concurso 7184","acumulado":14000000,"fonte":"https://loterias.caixa.gov.br/Paginas/Quina.aspx"},
-  "Mega-Sena":{"nums":"08 12 33 37 39 60","quando":"10/12/2026 · concurso 3097","acumulado":12000000,"fonte":"https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx"},
-  "Dia de Sorte":{"nums":"01 04 06 07 14 16 30 · Julho","quando":"11/12/2026 · concurso 1370","acumulado":900000,"fonte":"https://loterias.caixa.gov.br/Paginas/Dia-de-Sorte.aspx"},
-  "+Milionária":{"nums":"17 18 19 22 24 25 · trevos 2 e 3","quando":"11/12/2026 · concurso 415","acumulado":125000000,"fonte":"https://loterias.caixa.gov.br/Paginas/Mais-Milionaria.aspx"},
-  "Powerball":{"nums":"11 19 46 47 60 + 05","quando":"09/12/2026","acumulado":20000000,"fonte":"https://www.powerball.com/"},
-  "Mega Millions":{"nums":"10 19 33 40 41 + 01","quando":"11/12/2026","acumulado":60000000,"fonte":"https://www.megamillions.com/"},
-  "Lotto America":{"nums":"— — — — — + —","quando":"","acumulado":3000000,"fonte":"https://www.lottoamerica.com/"},
-  "2by2":{"nums":"— — + — —","quando":"","acumulado":22000,"fonte":"https://www.2by2lottery.com/"}
+ "atualizado": "2026-12-12",
+ "dc4": {
+  "milhar": "7584",
+  "quando": "12/12/2026 · meio-dia ET",
+  "fonte": "https://dclottery.com/games/dc-4",
+  "anteriores": [
+   {
+    "milhar": "7346",
+    "quando": "11/12/2026 · 23h30 ET"
+   },
+   {
+    "milhar": "4097",
+    "quando": "11/12/2026 · 19h50 ET"
+   }
+  ]
+ },
+ "loterias": {
+  "Quina": {
+   "nums": "03 27 36 42 79",
+   "quando": "11/12/2026 · concurso 7184",
+   "acumulado": 14000000,
+   "fonte": "https://loterias.caixa.gov.br/Paginas/Quina.aspx"
+  },
+  "Mega-Sena": {
+   "nums": "08 12 33 37 39 60",
+   "quando": "10/12/2026 · concurso 3097",
+   "acumulado": 12000000,
+   "fonte": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx"
+  },
+  "Dia de Sorte": {
+   "nums": "01 04 06 07 14 16 30 · Julho",
+   "quando": "11/12/2026 · concurso 1370",
+   "acumulado": 900000,
+   "fonte": "https://loterias.caixa.gov.br/Paginas/Dia-de-Sorte.aspx"
+  },
+  "+Milionária": {
+   "nums": "17 18 19 22 24 25 · trevos 2 e 3",
+   "quando": "11/12/2026 · concurso 415",
+   "acumulado": 125000000,
+   "fonte": "https://loterias.caixa.gov.br/Paginas/Mais-Milionaria.aspx"
+  },
+  "Powerball": {
+   "nums": "11 19 46 47 60 + 05",
+   "quando": "09/12/2026",
+   "acumulado": 20000000,
+   "fonte": "https://www.powerball.com/"
+  },
+  "Mega Millions": {
+   "nums": "10 19 33 40 41 + 01",
+   "quando": "11/12/2026",
+   "acumulado": 60000000,
+   "fonte": "https://www.megamillions.com/"
+  },
+  "Lotto America": {
+   "nums": "— — — — — + —",
+   "quando": "",
+   "acumulado": 3000000,
+   "fonte": "https://www.lottoamerica.com/"
+  },
+  "2by2": {
+   "nums": "— — + — —",
+   "quando": "",
+   "acumulado": 22000,
+   "fonte": "https://www.2by2lottery.com/"
+  }
  }
 }
