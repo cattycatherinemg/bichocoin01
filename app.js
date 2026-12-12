@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=16').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=17').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -269,8 +269,9 @@ const cortina=document.getElementById('cortina'),
  fundo=document.getElementById('cortina-fundo'),
  info=document.getElementById('info');
 function fecharCortina(){cortina.hidden=true;fundo.hidden=true;}
-document.getElementById('menu').addEventListener('click',()=>{
- cortina.hidden=false;fundo.hidden=false;});
+const abrirCortina=()=>{cortina.hidden=false;fundo.hidden=false;};
+document.getElementById('menu').addEventListener('click',abrirCortina);
+document.getElementById('aba-cortina').addEventListener('click',abrirCortina);
 document.getElementById('cortina-fechar').addEventListener('click',fecharCortina);
 fundo.addEventListener('click',fecharCortina);
 document.querySelectorAll('[data-info]').forEach(b=>
