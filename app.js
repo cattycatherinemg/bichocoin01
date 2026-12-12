@@ -48,7 +48,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=20').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=21').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  const milhar=(p.dc4||{}).milhar||'';
  if(milhar.length===4){
@@ -111,8 +111,11 @@ function renderCarrinho(){
  document.getElementById('barra-itens').textContent=
   carrinho.length+(carrinho.length===1?' aposta':' apostas');
 }
-document.getElementById('barra-finalizar').addEventListener('click',()=>
- document.querySelector('.apostar').scrollIntoView({behavior:'smooth'}));
+const abrirCarrinho=()=>{document.getElementById('tela-carrinho').hidden=false;window.scrollTo(0,0);};
+document.getElementById('barra-finalizar').addEventListener('click',abrirCarrinho);
+document.getElementById('barra-ver').addEventListener('click',abrirCarrinho);
+document.getElementById('carrinho-fechar').addEventListener('click',()=>
+ document.getElementById('tela-carrinho').hidden=true);
 document.getElementById('tema').addEventListener('click',e=>{
  document.body.classList.toggle('claro');
  e.target.textContent=document.body.classList.contains('claro')?'☀️':'🌙';
