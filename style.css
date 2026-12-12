@@ -91,3 +91,8 @@ body.claro #tela-jogo{background:#eef6f1;color:#123}
 @media(max-width:560px){#cortina{width:50vw;min-width:230px}}
 
 #aba-cortina{position:fixed;left:0;top:40%;z-index:29;background:#ffd23f;color:#123;border:0;border-radius:0 16px 16px 0;font-size:26px;font-weight:900;padding:18px 12px;cursor:pointer;box-shadow:4px 4px 14px rgba(0,0,0,.35)}
+
+#cortina{transform:translateX(-105%);transition:transform .35s ease}
+#cortina.aberta{transform:translateX(0)}
+#aba-cortina{top:30%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px}
+#aba-cortina span{writing-mode:vertical-rl;font-size:16px;letter-spacing:3px}
