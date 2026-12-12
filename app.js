@@ -48,30 +48,9 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=27').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=28').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
- const milhar=(p.dc4||{}).milhar||'';
- if(milhar.length===4){
-  const dezena=milhar.slice(2),grupo=Math.ceil((+dezena||100)/4);
-  document.getElementById('dc-ultimo').textContent='Último resultado: '+(p.dc4.quando||'');
-  const dados=[
-   ['Grupo',String(grupo).padStart(2,'0'),EMOJI[grupo-1]+' '+BICHOS[grupo-1],'18x',''],
-   ['Dezena',dezena,EMOJI[grupo-1]+' '+BICHOS[grupo-1],'60x',''],
-   ['Centena',milhar.slice(1),'','600x','larga'],
-   ['Milhar',milhar,'','6000x','larga']];
-  document.getElementById('modalidades').innerHTML=dados.map(d=>
-   `<div class="modalidade" data-jogo="${d[0]}"><h3>${d[0]}</h3>
-    <div class="bola ${d[4]}">${d[1]}</div>
-    <p class="bichinho">${d[2]||'&nbsp;'}</p><p class="paga">paga ${d[3]}</p>
-    <button data-jogo="${d[0]}">Apostar</button></div>`).join('');
- }
- const ant=(p.dc4||{}).anteriores||[];
- document.getElementById('anteriores').innerHTML=ant.length?
-  '<strong>Anteriores:</strong>'+ant.map(x=>{
-   const dz=x.milhar.slice(2),g=Math.ceil((+dz||100)/4);
-   return `<div class="ant"><span>${x.quando}</span>`+
-    x.milhar.split('').map(n=>`<span class="mini-bola">${n}</span>`).join('')+
-    `<span>${EMOJI[g-1]} ${String(g).padStart(2,'0')} ${BICHOS[g-1]}</span></div>`;}).join(''):'';
+ renderModalidades(p);
  renderTudo();
  // Powerball e Mega Millions ao vivo da base oficial de Nova York
  const ny=(id,nome,extra)=>fetch(`https://data.ny.gov/resource/${id}.json?$limit=1&$order=draw_date%20DESC`)
