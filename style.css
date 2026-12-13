@@ -270,3 +270,7 @@ body.claro .slogan{color:#0f5a2a}
 .faixa-codigo{background:#e3f0ff;border-radius:14px;padding:14px;margin:12px 0;text-align:center;font-size:20px}
 .faixa-qr{background:#e6f7e9;border-radius:14px;padding:14px;margin:12px 0;text-align:center;font-size:20px}
 .faixa-qr canvas{display:block;margin:10px auto;background:#fff}
+.alerta-codigo{color:#c0392b;font-weight:900;font-size:19px;animation:piscar 1s infinite}
+@keyframes piscar{50%{opacity:.25}}
+.pulsa{animation:pulsar 1s infinite}
+@keyframes pulsar{50%{transform:scale(1.07)}}

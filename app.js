@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=78').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=79').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -249,7 +249,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
  const areaQR=document.getElementById('area-qr-carrinho');
  areaQR.hidden=true;
  areaQR.innerHTML='<div class="faixa-codigo"><strong>Código do seu carrinho</strong><br><span id="cod-carrinho">'+codigo+'</span><br>'+
-  '<button class="copiar" data-copiar="cod-carrinho">📋 Copiar código</button></div>'+
+  '<p class="alerta-codigo">🚨 NÃO PAGUE sem colar este código no memo/comentário da carteira! Sem ele, não sabemos que a aposta é sua.</p>'+'<button class="copiar pulsa" data-copiar="cod-carrinho">📋 Copiar código</button></div>'+
   '<div class="faixa-qr"><strong>QR Code da carteira Lightning</strong><br>'+
   '<canvas id="qr-exemplo" width="220" height="220"></canvas>'+
   '<p class="codigo-fatura" id="cod-fatura">'+fatura+'</p>'+
