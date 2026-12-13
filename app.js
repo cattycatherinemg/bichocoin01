@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=114').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=115').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -629,7 +629,7 @@ document.getElementById('btn-sair').onclick=()=>{
 document.getElementById('midia-btn').onclick=()=>document.getElementById('midia-tela').hidden=false;
 document.getElementById('midia-fechar').onclick=()=>document.getElementById('midia-tela').hidden=true;
 document.getElementById('proposta-btn').onclick=()=>{document.getElementById('midia-tela').hidden=true;document.getElementById('proposta-tela').hidden=false;
- document.getElementById('prop-nick').value=localStorage.getItem('bc_nickname')||'';};
+ document.getElementById('prop-nick').value=localStorage.getItem('bc_codigo')||'';};
 document.getElementById('proposta-fechar').onclick=()=>document.getElementById('proposta-tela').hidden=true;
 document.getElementById('prop-enviar').onclick=()=>{
  const nick=document.getElementById('prop-nick').value.trim(),

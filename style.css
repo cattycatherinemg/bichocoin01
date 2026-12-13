@@ -315,3 +315,8 @@ h1 .bandeira-bicho{display:inline-flex;vertical-align:middle;margin-right:12px}
 .midia-link{display:block;background:#0f3d2e;color:#fff;text-decoration:none;font-size:22px;font-weight:800;padding:16px;margin:10px 0;border-radius:14px;border:0;width:100%;cursor:pointer}
 .midia-link.destaque{background:#ffd23f;color:#123}
 .midia-rodape{margin-top:18px;font-size:14px;opacity:.7}
+#midia-tela,#proposta-tela{max-width:640px;margin:0 auto;left:0;right:0}
+.prop-botoes{display:flex;gap:12px;margin-top:16px}
+.prop-botoes button{flex:1;font-size:20px;font-weight:900;padding:16px;border:0;border-radius:14px;cursor:pointer}
+#prop-enviar{background:#0a8a2a;color:#fff}
+#proposta-fechar{background:#ddd;color:#123}
