@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=61').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=62').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -508,37 +508,77 @@ const INFO_I18N={
   document.getElementById('entrada').hidden=false;window.scrollTo(0,0);});
 })();
 
-// Login/cadastro (teste visual, sem Supabase ainda)
+// Login/cadastro REAL via Supabase Auth
+const SB_URL='https://fbxlpbhiswdqjfpmaxzk.supabase.co';
+const SB_KEY='sb_publishable_-LGaXkVJq0KYvSKFN5dWXQ_0GLv4Z4i';
 const elLogin=document.getElementById('tela-login'),elCad=document.getElementById('tela-cadastro'),elEntrada=document.getElementById('entrada');
+let sbToken=localStorage.getItem('bc_token')||'';
 function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;window.scrollTo(0,0);}
+async function sb(path,opts={}){
+ const r=await fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,'Content-Type':'application/json',...(sbToken?{Authorization:'Bearer '+sbToken}:{}),...(opts.headers||{})}});
+ const t=await r.text();let j={};try{j=JSON.parse(t)}catch(e){}
+ return {ok:r.ok,status:r.status,j};}
+// voltou do link do e-mail?
+(function(){
+ const h=new URLSearchParams(location.hash.slice(1));
+ const tok=h.get('access_token'),tipo=h.get('type');
+ if(tok){sbToken=tok;localStorage.setItem('bc_token',tok);history.replaceState(null,'',location.pathname);
+  sb('/auth/v1/user').then(async({j})=>{
+   if(tipo==='recovery'){elLogin.hidden=false;elEntrada.hidden=true;
+    document.getElementById('login-aviso').textContent='🔑 Crie sua nova senha na tela de cadastro.';
+    elLogin.hidden=true;elCad.hidden=false;
+    document.getElementById('cadastro-email-box').hidden=true;
+    document.getElementById('cadastro-dados-box').hidden=false;
+    document.getElementById('cadastro-email2').value=j.email||'';return;}
+   // ja tem perfil?
+   const {j:perfil}=await sb('/rest/v1/perfis?select=codigo,nickname&id=eq.'+j.id);
+   if(perfil&&perfil.length){mostrarEntrada();}
+   else{elLogin.hidden=true;elEntrada.hidden=true;elCad.hidden=false;
+    document.getElementById('cadastro-email-box').hidden=true;
+    document.getElementById('cadastro-dados-box').hidden=false;
+    document.getElementById('cadastro-email2').value=j.email||'';}
+  });}
+})();
 document.getElementById('btn-pular').onclick=mostrarEntrada;
-document.getElementById('btn-entrar').onclick=()=>{
+document.getElementById('btn-entrar').onclick=async()=>{
  const e=document.getElementById('login-email').value.trim(),s=document.getElementById('login-senha').value;
- document.getElementById('login-aviso').textContent=(e&&s)?'✅ (teste) Login aceito, bem-vindo!':'Preencha e-mail e senha.';
- if(e&&s)setTimeout(mostrarEntrada,700);};
+ const aviso=document.getElementById('login-aviso');
+ if(!e||!s){aviso.textContent='Preencha e-mail e senha.';return;}
+ aviso.textContent='Entrando...';
+ const {ok,j}=await sb('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:e,password:s})});
+ if(ok&&j.access_token){sbToken=j.access_token;localStorage.setItem('bc_token',sbToken);aviso.textContent='✅ Bem-vindo!';setTimeout(mostrarEntrada,600);}
+ else aviso.textContent='E-mail ou senha incorretos. Se é novo, cadastre-se.';};
 document.getElementById('btn-novo-usuario').onclick=()=>{elLogin.hidden=true;elCad.hidden=false;window.scrollTo(0,0);};
 document.getElementById('btn-voltar-login').onclick=()=>{elCad.hidden=true;elLogin.hidden=false;};
-document.getElementById('btn-enviar-link').onclick=()=>{
+document.getElementById('btn-enviar-link').onclick=async()=>{
  const e=document.getElementById('cadastro-email').value.trim();
- if(!e.includes('@')){document.getElementById('cadastro-aviso').textContent='Digite um e-mail válido.';return;}
- document.getElementById('cadastro-aviso').textContent='📧 (teste) Link enviado para '+e+' — simulando o clique no link...';
- setTimeout(()=>{document.getElementById('cadastro-email-box').hidden=true;
-  document.getElementById('cadastro-dados-box').hidden=false;
-  document.getElementById('cadastro-email2').value=e;
-  document.getElementById('cadastro-aviso').textContent='';},1200);};
-document.getElementById('btn-completar').onclick=()=>{
+ const aviso=document.getElementById('cadastro-aviso');
+ if(!e.includes('@')){aviso.textContent='Digite um e-mail válido.';return;}
+ aviso.textContent='Enviando...';
+ const {ok}=await sb('/auth/v1/otp',{method:'POST',body:JSON.stringify({email:e,create_user:true,options:{email_redirect_to:'https://bichocoin.com/'}})});
+ aviso.textContent=ok?'📧 Link enviado para '+e+'. Abra seu e-mail e clique no link para completar o cadastro.':'Não consegui enviar agora. Tente de novo em instantes.';};
+document.getElementById('btn-completar').onclick=async()=>{
  const n=document.getElementById('cadastro-nick').value.trim(),s=document.getElementById('cadastro-senha').value;
- if(!n||!s){document.getElementById('cadastro-aviso').textContent='Preencha nickname e senha.';return;}
- document.getElementById('cadastro-aviso').textContent='';
- document.getElementById('cadastro-dados-box').hidden=true;
+ const aviso=document.getElementById('cadastro-aviso');
+ if(!n||s.length<6){aviso.textContent='Preencha nickname e senha (mínimo 6 caracteres).';return;}
+ aviso.textContent='Salvando...';
+ const {j:livre}=await sb('/rest/v1/rpc/nickname_livre',{method:'POST',body:JSON.stringify({p_nick:n})});
+ if(livre===false){aviso.textContent='⚠️ Esse nickname já está em uso. Escolha outro.';return;}
+ const {j:user}=await sb('/auth/v1/user');
+ await sb('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:s})});
  const letras='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let cod='';
  for(let i=0;i<4;i++)cod+=letras[Math.floor(Math.random()*letras.length)];
- document.getElementById('numero-usuario').textContent=cod;
- document.getElementById('cadastro-sucesso').hidden=false;};
-
+ const {ok,j}=await sb('/rest/v1/perfis',{method:'POST',headers:{Prefer:'return=representation'},
+  body:JSON.stringify({id:user.id,codigo:cod,nickname:n,email:user.email})});
+ if(ok){aviso.textContent='';
+  document.getElementById('cadastro-dados-box').hidden=true;
+  document.getElementById('numero-usuario').textContent=(j[0]&&j[0].codigo)||cod;
+  document.getElementById('cadastro-sucesso').hidden=false;}
+ else aviso.textContent='Algo deu errado ao salvar. Tente outro nickname.';};
 document.getElementById('btn-ir-site').onclick=mostrarEntrada;
-document.getElementById('btn-esqueci').onclick=()=>{
+document.getElementById('btn-esqueci').onclick=async()=>{
  const e=document.getElementById('login-email').value.trim();
- document.getElementById('login-aviso').textContent=e.includes('@')
-  ?'📧 (teste) Se esse e-mail estiver cadastrado, enviamos um link para criar uma nova senha.'
-  :'Digite seu e-mail no campo acima e toque em Esqueci minha senha.';};
+ const aviso=document.getElementById('login-aviso');
+ if(!e.includes('@')){aviso.textContent='Digite seu e-mail no campo acima e toque em Esqueci minha senha.';return;}
+ await sb('/auth/v1/recover',{method:'POST',body:JSON.stringify({email:e,options:{redirect_to:'https://bichocoin.com/'}})});
+ aviso.textContent='📧 Se esse e-mail estiver cadastrado, enviamos um link para criar uma nova senha.';};
