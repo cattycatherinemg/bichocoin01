@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=87').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=88').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -226,7 +226,7 @@ document.addEventListener('click',e=>{
  }
 
 });
-document.getElementById('finalizar').addEventListener('click',async()=>{
+document.getElementById('finalizar').addEventListener('click',async()=>{const gerarDireto=document.getElementById('finalizar').textContent.includes('Gerar novo');
  const nota=document.getElementById('nota');
  if(!carrinho.length){nota.textContent='Escolha pelo menos um jogo para apostar.';return;}
  const promo=document.getElementById('promo').value.trim().toUpperCase();
@@ -239,7 +239,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
  const codigoRecibo=Math.random().toString(36).slice(2,7).toUpperCase();
  const codigo=(codigoUsuario?codigoUsuario+'-':'')+codigoRecibo+'-'+(promo?promo.slice(0,3):'XXX');
  const box=document.getElementById('codigo-carrinho');
- box.hidden=false;
+ box.hidden=gerarDireto;
  const fatura='LNURL1DP68GURN8GHJ7ER9D4HJUMRWVF5HGUEWVDHK6TMVDE6HYMRS9AF9GARN235S3H9F7A';
  box.innerHTML='<button id="codigo-fechar">✕</button><strong>Como quer pagar?</strong>'+
   '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar.</p>'+
@@ -247,7 +247,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
   [['Wallet of Satoshi','lightning:','🟡'],['Phoenix','phoenix:','🔥'],['Zeus','zeusln:','⚡'],['Blink','blink:','👁️'],['Outra carteira','lightning:','👛']]
   .map(c=>'<a class="copiar escolha-carteira" style="display:block;margin:8px auto;text-decoration:none;max-width:300px" href="'+c[1]+fatura+'">'+c[2]+' '+c[0]+'</a>').join('');
  const areaQR=document.getElementById('area-qr-carrinho');
- areaQR.hidden=true;
+ areaQR.hidden=!gerarDireto;
  areaQR.innerHTML='<p class="aviso-tempo">⏰ <span class="tempo-pagar2">05:00.000</span></p><div class="faixa-codigo">'+
   '<button class="copiar pulsa" data-copiar="cod-carrinho" style="font-size:20px">📋 <span id="cod-carrinho">'+codigo+'</span></button>'+
   '<div style="font-size:13px;color:#333;margin-top:4px">Código do seu carrinho — copiar código</div>'+
@@ -268,11 +268,11 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
   const txt=String(Math.floor(restanteMs/60000)).padStart(2,'0')+':'+String(Math.floor(restanteMs/1000)%60).padStart(2,'0')+'.'+String(restanteMs%1000).padStart(3,'0');
   const el=document.getElementById('tempo-pagar');if(el)el.textContent=txt;
   document.querySelectorAll('.tempo-pagar2').forEach(e=>e.textContent=txt);
-  if(!restanteMs){clearInterval(window._tempoPagar);areaQR.hidden=true;box.hidden=true;
+  if(!restanteMs){clearInterval(window._tempoPagar);areaQR.hidden=!gerarDireto;box.hidden=true;
    nota.textContent='Tempo esgotado. Gere um novo código de invoice.';
    const bf2=document.getElementById('finalizar');bf2.disabled=false;bf2.style.opacity=1;bf2.textContent='Gerar novo código de invoice ⚡';}
  },47);
- document.getElementById('finalizar').textContent='Finalizar e pagar ⚡';nota.textContent='Escolha como pagar: QR Code ou uma carteira. A invoice só é emitida ao escritório quando você escolher.';
+ if(gerarDireto){const bf=document.getElementById('finalizar');bf.disabled=true;bf.style.opacity=.45;bf.textContent='Finalizar e pagar ⚡';nota.textContent='Aguardando pagamento para validação.';}else{document.getElementById('finalizar').textContent='Finalizar e pagar ⚡';nota.textContent='Escolha como pagar: QR Code ou uma carteira. A invoice só é emitida ao escritório quando você escolher.';}
 });
 renderCarrinho();
 
