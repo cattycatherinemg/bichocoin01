@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=74').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=75').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -241,21 +241,21 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
  const box=document.getElementById('codigo-carrinho');
  box.hidden=false;
  const fatura='lnbc'+total+'exemplo-falso-'+codigo.toLowerCase()+'-bichocoin-conceito';
- box.innerHTML='<button id="codigo-fechar">✕</button>Código do seu carrinho:<br><span id="cod-carrinho">'+codigo+'</span><br>'+
+ box.innerHTML='<button id="codigo-fechar">✕</button><strong>Como quer pagar?</strong>'+
+  '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar.</p>'+
+  '<button class="copiar" id="btn-ver-qr" style="display:block;margin:10px auto;max-width:300px">📷 QR Code</button>'+
+  [['Wallet of Satoshi','walletofsatoshi:','🟡'],['Phoenix','phoenix:','🔥'],['Zeus','zeusln:','⚡'],['Blink','blink:','👁️'],['Outra carteira','lightning:','👛']]
+  .map(c=>'<a class="copiar escolha-carteira" style="display:block;margin:8px auto;text-decoration:none;max-width:300px" href="'+c[1]+fatura+'">'+c[2]+' '+c[0]+'</a>').join('');
+ const areaQR=document.getElementById('area-qr-carrinho');
+ areaQR.hidden=true;
+ areaQR.innerHTML='<p><strong>Código do seu carrinho:</strong><br><span id="cod-carrinho">'+codigo+'</span></p>'+
   '<button class="copiar" data-copiar="cod-carrinho">📋 Copiar código</button>'+
-  '<button class="copiar" id="btn-ver-qr">📷 Ver QR Code</button><div id="area-qr" hidden><canvas id="qr-exemplo" width="220" height="220"></canvas>'+
+  '<canvas id="qr-exemplo" width="220" height="220"></canvas>'+
   '<p class="codigo-fatura" id="cod-fatura">'+fatura+'</p>'+
-  '<button class="copiar" id="btn-carteiras">⚡ Abrir na carteira</button><div id="escolha-carteira" hidden>'+
- '<p><strong>Escolha sua carteira:</strong></p>'+
- [['Wallet of Satoshi','walletofsatoshi:'],['Phoenix','phoenix:'],['Zeus','zeusln:'],['Blink','blink:'],['Outra carteira','lightning:']]
- .map(c=>'<a class="copiar" style="display:block;margin:8px auto;text-decoration:none;max-width:280px" href="'+c[1]+fatura+'">⚡ '+c[0]+'</a>').join('')+
- '</div><br>'+'<button class="copiar" data-copiar="cod-fatura">📋 Copiar código da carteira</button></div>'+
-  '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar esta fatura.</p>'+
-  '<small>Exemplo ilustrativo. Na versão final, finalizar já abre sua carteira com valor e código preenchidos. Se demorar, sua aposta pode cair no próximo sorteio.</small>';
+  '<button class="copiar" data-copiar="cod-fatura">📋 Copiar código da carteira</button>';
  desenharQR(document.getElementById('qr-exemplo'),fatura);
- document.getElementById('btn-carteiras').addEventListener('click',()=>{document.getElementById('escolha-carteira').hidden=false;});
- document.getElementById('btn-ver-qr').addEventListener('click',e=>{document.getElementById('area-qr').hidden=false;e.target.hidden=true;nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';});
- document.querySelectorAll('#escolha-carteira a').forEach(l=>l.addEventListener('click',()=>{nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';}));
+ document.getElementById('btn-ver-qr').addEventListener('click',()=>{box.hidden=true;areaQR.hidden=false;nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';});
+ document.querySelectorAll('.escolha-carteira').forEach(l=>l.addEventListener('click',()=>{nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';}));
  document.getElementById('codigo-fechar').addEventListener('click',()=>{
   box.hidden=true;clearInterval(window._tempoPagar);});
  let restante=300;
