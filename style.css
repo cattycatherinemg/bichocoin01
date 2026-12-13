@@ -176,3 +176,6 @@ body{padding-top:76px}
 .bicho-img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block}
 .bicho-img-pequena{width:54px;height:54px;border-radius:50%;object-fit:cover;vertical-align:middle}
 .bicho-img-mini{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle}
+
+#tela-jogo{padding-bottom:320px}
+.bicho-nome{color:#ffd23f}

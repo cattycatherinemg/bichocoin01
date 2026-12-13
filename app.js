@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=33').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=34').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -417,7 +417,7 @@ function renderModalidades(p){
    const dz=x.milhar.slice(2),g=Math.ceil((+dz||100)/4);
    return `<div class="ant"><span>${x.quando}</span>`+
     x.milhar.split('').map(n=>`<span class="mini-bola">${n}</span>`).join('')+
-    `<span>${EMOJI[g-1]} ${String(g).padStart(2,'0')} ${BICHOS[g-1]}</span></div>`;}).join(''):'';
+    `<span>${imgBicho(g-1,'bicho-img-mini')} ${String(g).padStart(2,'0')} ${nomeBicho(g-1)}</span></div>`;}).join(''):'';
 }
 
 const INFO_I18N={
