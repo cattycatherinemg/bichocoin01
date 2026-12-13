@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=109').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=110').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -192,7 +192,7 @@ function abrirTela(modalidade){
  }else{
   const digitos=modalidade==='Dezena'?2:modalidade==='Centena'?3:4;
   document.getElementById('tela-ajuda').innerHTML=
-   `Digite os ${digitos} números. Paga <span class="paga-num">${modalidade==='Dezena'?'60x':modalidade==='Centena'?'600x':'6000x'}</span>.`;
+   `Digite os ${digitos} números. Paga <span class="paga-num">${modalidade==='Dezena'?'60x':modalidade==='Centena'?'600x':'4000x'}</span>.`;
   numBox.hidden=false;input.value='';input.maxLength=digitos;
   input.placeholder='0'.repeat(digitos);
   input.oninput=()=>{
@@ -221,7 +221,7 @@ function abrirTela(modalidade){
   if(!escolha){document.getElementById('tela-escolha').textContent='Escolha primeiro 👆';return;}
   carrinho.push({jogo:`Bicho ${modalidade} ${escolha}`,valor:valorEscolhido});
   renderCarrinho();
-  const mult={Grupo:18,Dezena:60,Centena:600,Milhar:6000}[modalidade]||0;
+  const mult={Grupo:18,Dezena:60,Centena:600,Milhar:4000}[modalidade]||0;
   document.getElementById('tela-escolha').textContent=
    `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`;
   document.getElementById('previsao-box').innerHTML=
@@ -384,7 +384,7 @@ const INFO={
  <p><strong>Grupo:</strong> os 2 últimos números dizem o bicho. Ex.: terminou em 84, deu grupo 21, Touro. Paga <strong>18x</strong>.</p>
  <p><strong>Dezena:</strong> acertar os 2 últimos números. Paga <strong>60x</strong>.</p>
  <p><strong>Centena:</strong> acertar os 3 últimos. Paga <strong>600x</strong>.</p>
- <p><strong>Milhar:</strong> acertar os 4 números. Paga <strong>6000x</strong>.</p>
+ <p><strong>Milhar:</strong> acertar os 4 números. Paga <strong>4000x</strong>.</p>
  <p>Você sempre joga no <strong>próximo sorteio</strong>. As apostas fecham 30 minutos antes e reabrem 30 minutos depois.</p>`],
  loterias:['🍀 Como jogar nas loterias',`<p>Você escolhe os números do seu jogo favorito: Quina, Mega-Sena, Dia de Sorte, +Milionária, Powerball, Mega Millions, Lotto America ou 2by2.</p>
  <p>O resultado é o <strong>sorteio oficial</strong> de cada loteria, na Caixa ou nos Estados Unidos. A casa não sorteia nada.</p>
@@ -496,7 +496,7 @@ function renderModalidades(p){
   ['Grupo',T('grupo'),String(grupo).padStart(2,'0'),imgBicho(grupo-1,'bicho-img-pequena')+' '+nomeBicho(grupo-1),'18x',''],
   ['Dezena',T('dezena'),dezena,imgBicho(grupo-1,'bicho-img-pequena')+' '+nomeBicho(grupo-1),'60x',''],
   ['Centena',T('centena'),milhar.slice(1),'','600x','larga'],
-  ['Milhar',T('milhar'),milhar,'','6000x','larga']];
+  ['Milhar',T('milhar'),milhar,'','4000x','larga']];
  document.getElementById('modalidades').innerHTML=dados.map(d=>
   `<div class="modalidade" data-jogo="${d[0]}"><h3>${d[1]}</h3>
    <div class="bola ${d[5]}">${d[2]}</div>
