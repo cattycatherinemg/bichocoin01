@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BichoCoin.com — O Bicho sempre paga!</title>
 <meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
-<link rel="stylesheet" href="style.css?v=110">
+<link rel="stylesheet" href="style.css?v=111">
 </head>
 <body>
 <div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
@@ -121,12 +121,36 @@
   <button data-info="influenciador">🎁 Código do influenciador</button>
   <button data-info="regras">📜 Regras do jogo</button>
     <button data-info="somos">👋 Quem somos</button>
+<button id="midia-btn">📣 Mídia</button>
 <button id="idiomas-btn">🌐 Idioma / Language</button>
 </nav>
 <div id="info" hidden>
   <button id="info-fechar">✕</button>
   <h2 id="info-titulo"></h2>
   <div id="info-texto"></div>
+</div>
+<div id="midia-tela" hidden>
+  <button id="midia-fechar">✕</button>
+  <h2>📣 Mídia</h2>
+  <p><a href="#" target="_blank" rel="noopener">▶️ YouTube</a></p>
+  <p><a href="#" target="_blank" rel="noopener">📘 Facebook</a></p>
+  <p><a href="#" target="_blank" rel="noopener">📸 Instagram</a></p>
+  <p><a href="#" target="_blank" rel="noopener">💬 WhatsApp</a></p>
+  <p><a href="#" target="_blank" rel="noopener">✈️ Telegram</a></p>
+  <p>💡 Dicas e sugestões: <a href="mailto:dicas@bichocoin.com">dicas@bichocoin.com</a></p>
+  <button id="proposta-btn">🎁 Cadastro de influenciador</button>
+</div>
+<div id="proposta-tela" hidden>
+  <button id="proposta-fechar">✕</button>
+  <h2>🎁 Seja nosso divulgador!</h2>
+  <p>Divulgue o BichoCoin e ganhe porcentagem de todas as apostas feitas com o seu código. Parte do seu ganho ainda forma um sorteio para os seus seguidores que apostaram e não ganharam!</p>
+  <p>Seu código tem <strong>3 caracteres</strong> (letras e/ou números). Ex.: RIO, R10, AB1. Sugira 5 opções, na ordem da sua preferência — aprovando, você recebe a primeira que estiver livre, junto com o contrato.</p>
+  <label>Nickname (o mesmo do site)<input id="prop-nick"></label>
+  <label>E-mail<input id="prop-email" type="email"></label>
+  <label>5 sugestões de código (3 caracteres cada)<input id="prop-codigos" placeholder="Ex.: RIO, R10, SOL, AB1, XYZ"></label>
+  <label>Links das suas redes sociais<textarea id="prop-redes" rows="3" placeholder="Instagram, YouTube, TikTok..."></textarea></label>
+  <button id="prop-enviar">Enviar proposta</button>
+  <p id="prop-aviso"></p>
 </div>
 <div id="idiomas-tela" hidden>
   <button id="idiomas-fechar">✕</button>
@@ -139,7 +163,7 @@
     <button data-lang="zh" title="繁體中文"><img src="https://flagcdn.com/w160/tw.png" alt=""></button>
   </div>
 </div>
-<script src="bichinhos.js?v=110"></script>
-<script src="logo.js?v=110"></script><script src="app.js?v=110"></script>
+<script src="bichinhos.js?v=111"></script>
+<script src="logo.js?v=111"></script><script src="app.js?v=111"></script>
 </body>
 </html>

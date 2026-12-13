@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=110').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=111').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -625,3 +625,17 @@ document.getElementById('btn-sair').onclick=()=>{
  p.value=localStorage.getItem('bc_promo')||'';
  p.addEventListener('input',()=>{const v=p.value.trim().toUpperCase();
   if(v)localStorage.setItem('bc_promo',v);else localStorage.removeItem('bc_promo');});})();
+
+document.getElementById('midia-btn').onclick=()=>document.getElementById('midia-tela').hidden=false;
+document.getElementById('midia-fechar').onclick=()=>document.getElementById('midia-tela').hidden=true;
+document.getElementById('proposta-btn').onclick=()=>{document.getElementById('midia-tela').hidden=true;document.getElementById('proposta-tela').hidden=false;};
+document.getElementById('proposta-fechar').onclick=()=>document.getElementById('proposta-tela').hidden=true;
+document.getElementById('prop-enviar').onclick=()=>{
+ const nick=document.getElementById('prop-nick').value.trim(),
+ email=document.getElementById('prop-email').value.trim(),
+ cod=document.getElementById('prop-codigos').value.trim(),
+ redes=document.getElementById('prop-redes').value.trim();
+ document.getElementById('prop-aviso').textContent=(!nick||!email||!cod||!redes)?
+  'Preencha todos os campos 👆':
+  '✅ Proposta enviada para análise! Aprovando, você recebe seu código e o contrato por e-mail.';
+};

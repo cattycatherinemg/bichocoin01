@@ -304,3 +304,6 @@ h1 .bandeira-bicho{display:inline-flex;vertical-align:middle;margin-right:12px}
 .previsao{font-size:26px}
 .card p.premio-grande{font-size:clamp(36px,9vw,72px);white-space:nowrap}
 .card p.premio-grande{font-size:clamp(32px,8vw,72px);padding:0 6px}
+#midia-tela,#proposta-tela{position:fixed;inset:8% 5%;background:#fff;color:#123;border-radius:18px;padding:22px;z-index:80;overflow:auto;text-align:center}
+#proposta-tela label{display:block;text-align:left;margin:12px 0;font-weight:700}
+#proposta-tela input,#proposta-tela textarea{width:100%;padding:12px;font-size:18px;border-radius:10px;border:2px solid #999}
