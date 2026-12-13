@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=77').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=78').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -248,11 +248,12 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
   .map(c=>'<a class="copiar escolha-carteira" style="display:block;margin:8px auto;text-decoration:none;max-width:300px" href="'+c[1]+fatura+'">'+c[2]+' '+c[0]+'</a>').join('');
  const areaQR=document.getElementById('area-qr-carrinho');
  areaQR.hidden=true;
- areaQR.innerHTML='<p><strong>Código do seu carrinho:</strong><br><span id="cod-carrinho">'+codigo+'</span></p>'+
-  '<button class="copiar" data-copiar="cod-carrinho">📋 Copiar código</button>'+
+ areaQR.innerHTML='<div class="faixa-codigo"><strong>Código do seu carrinho</strong><br><span id="cod-carrinho">'+codigo+'</span><br>'+
+  '<button class="copiar" data-copiar="cod-carrinho">📋 Copiar código</button></div>'+
+  '<div class="faixa-qr"><strong>QR Code da carteira Lightning</strong><br>'+
   '<canvas id="qr-exemplo" width="220" height="220"></canvas>'+
   '<p class="codigo-fatura" id="cod-fatura">'+fatura+'</p>'+
-  '<button class="copiar" data-copiar="cod-fatura">📋 Copiar código da carteira</button>';
+  '<button class="copiar" data-copiar="cod-fatura">📋 Copiar QR Code</button></div>';
  desenharQR(document.getElementById('qr-exemplo'),fatura);
  document.getElementById('btn-ver-qr').addEventListener('click',()=>{box.hidden=true;areaQR.hidden=false;nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';});
  document.querySelectorAll('.escolha-carteira').forEach(l=>l.addEventListener('click',()=>{nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';}));
