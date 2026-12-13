@@ -74,7 +74,7 @@ body.claro #tela-jogo{background:#eef6f1;color:#123}
 #anteriores .ant{display:flex;gap:10px;justify-content:center;align-items:center;margin:6px 0;flex-wrap:wrap}
 #anteriores .mini-bola{width:38px;height:38px;border-radius:50%;background:#0f3d2e;color:#ffd23f;font-weight:900;display:inline-flex;align-items:center;justify-content:center;font-size:18px}
 
-.promo input{width:190px}
+.promo input{width:120px}
 #tela-opcoes button.sel{background:#ffd23f}
 .grupo-extra{grid-column:1/-1;font-size:21px;font-weight:800;margin-top:14px}
 

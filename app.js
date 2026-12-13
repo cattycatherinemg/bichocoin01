@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=64').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=65').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -237,7 +237,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
    const {j:perfil}=await sb('/rest/v1/perfis?select=codigo&id=eq.'+user.id);
    if(perfil&&perfil[0]){codigoUsuario=perfil[0].codigo;localStorage.setItem('bc_codigo',codigoUsuario);}}catch(e){}}
  const codigoRecibo=Math.random().toString(36).slice(2,7).toUpperCase();
- const codigo=(codigoUsuario?codigoUsuario+'-':'')+codigoRecibo+'-'+total;
+ const codigo=(codigoUsuario?codigoUsuario+'-':'')+codigoRecibo+(promo?'-'+promo.slice(0,3):'')+'-'+total;
  const box=document.getElementById('codigo-carrinho');
  box.hidden=false;
  const fatura='lnbc'+total+'exemplo-falso-'+codigo.toLowerCase()+'-bichocoin-conceito';
