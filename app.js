@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=117').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=118').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -570,7 +570,7 @@ async function sb(path,opts={}){
     document.getElementById('cadastro-email2').value=j.email||'';}
   });}
 })();
-document.getElementById('btn-pular').onclick=mostrarEntrada;
+document.getElementById('btn-pular').onclick=()=>{localStorage.setItem('bc_codigo','0000');mostrarEntrada();};
 document.getElementById('btn-entrar').onclick=async()=>{
  const e=document.getElementById('login-email').value.trim(),s=document.getElementById('login-senha').value;
  const aviso=document.getElementById('login-aviso');
