@@ -89,7 +89,7 @@ function renderGrade(id,lista){
   const ms=msProximo(l),enc=encerrado(ms);
   const nums=((resultados[l.nome]||{}).nums||l.nums||'').split(/\s+/).filter(x=>/^\d+$/.test(x));
   const extraQ={'Powerball':1,'Mega Millions':1,'Lotto America':1,'2by2':2,'+Milionária':2,'Dia de Sorte':0}[l.nome]||0;
-  const bolas=nums.map((n,i)=>`<span class="bola-num${i>=nums.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):''}">${n}</span>`).join('');
+  const bolas=nums.map((n,i)=>(l.nome==='Dia de Sorte'&&i===4?'<span class="quebra"></span>':'')+`<span class="bola-num${i>=nums.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):''}">${n}</span>`).join('');
   const premio=1000+((l.nome.length*137)%8500);
   return `<div class="card"><h3 class="titulo-card">${l.nome}</h3><div class="bolas">${bolas}</div>
    <p class="ultimo-peq">Último resultado · ${(resultados[l.nome]||{}).quando||''}</p>
@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=100').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=101').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -496,7 +496,7 @@ function renderModalidades(p){
  document.getElementById('modalidades').innerHTML=dados.map(d=>
   `<div class="modalidade" data-jogo="${d[0]}"><h3>${d[1]}</h3>
    <div class="bola ${d[5]}">${d[2]}</div>
-   <p class="bichinho">${d[3]||'&nbsp;'}</p><p class="paga">${T('paga')} ${d[4]}</p>
+   <p class="bichinho">${d[3]||'&nbsp;'}</p><p class="paga">${T('paga')} <span class="paga-num">${d[4]}</span></p>
    <button data-jogo="${d[0]}">${T('apostar')}</button></div>`).join('');
  const ant=((p.dc4||{}).anteriores||[]).slice().reverse();
  document.getElementById('anteriores').innerHTML=ant.length?
