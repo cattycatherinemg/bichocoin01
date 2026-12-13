@@ -311,3 +311,7 @@ h1 .bandeira-bicho{display:inline-flex;vertical-align:middle;margin-right:12px}
 #proposta-tela h2{font-size:26px}
 .codigos5{display:flex;gap:8px}
 .codigos5 input{text-align:center;text-transform:uppercase;font-weight:900}
+#cortina #midia-btn{display:block;width:100%;text-align:left;font-size:20px;font-weight:800;padding:16px;margin-bottom:12px;border:0;border-radius:14px;background:#0f3d2e;color:#fff;cursor:pointer}
+.midia-link{display:block;background:#0f3d2e;color:#fff;text-decoration:none;font-size:22px;font-weight:800;padding:16px;margin:10px 0;border-radius:14px;border:0;width:100%;cursor:pointer}
+.midia-link.destaque{background:#ffd23f;color:#123}
+.midia-rodape{margin-top:18px;font-size:14px;opacity:.7}
