@@ -203,3 +203,6 @@ body{padding-top:76px}
 
 [hidden]{display:none!important}
 #tela-opcoes .grade-numeros button{border-radius:50%;aspect-ratio:1}
+
+#tela-opcoes .grade-numeros button{font-size:30px;font-weight:900;color:#000}
+@media(max-width:640px){#tela-opcoes .grade-numeros button{font-size:26px}}
