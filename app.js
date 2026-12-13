@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=89').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=90').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -403,7 +403,7 @@ document.querySelectorAll('[data-info]').forEach(b=>
  }));
 document.getElementById('info-fechar').addEventListener('click',()=>info.hidden=true);
 
-// Copiar codigos + QR ilustrativo
+// Copiar codigos
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-copiar]');if(!b)return;
  const texto=document.getElementById(b.dataset.copiar).textContent;
@@ -411,19 +411,6 @@ document.addEventListener('click',e=>{
  const original=b.innerHTML;b.textContent='✅ Copiado!';
  setTimeout(()=>b.innerHTML=original,2000);
 });
-function desenharQR(cv,texto){
- const ctx=cv.getContext('2d'),n=25,cel=cv.width/n;
- ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
- ctx.fillStyle='#111';let s=0;
- for(const ch of texto)s=(s*31+ch.charCodeAt(0))>>>0;
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-  s=(s*1103515245+12345)>>>0;
-  if(s%2)ctx.fillRect(x*cel,y*cel,cel,cel);}
- const olho=(x,y)=>{ctx.fillStyle='#111';ctx.fillRect(x*cel,y*cel,7*cel,7*cel);
-  ctx.fillStyle='#fff';ctx.fillRect((x+1)*cel,(y+1)*cel,5*cel,5*cel);
-  ctx.fillStyle='#111';ctx.fillRect((x+2)*cel,(y+2)*cel,3*cel,3*cel);};
- olho(0,0);olho(n-7,0);olho(0,n-7);
-}
 
 // Idiomas
 const I18N={
