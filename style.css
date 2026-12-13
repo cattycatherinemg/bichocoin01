@@ -265,3 +265,4 @@ body{padding-top:76px}
 .link-pequeno{color:#ffd23f}
 body.claro .link-pequeno{color:#0f5a2a}
 body.claro .slogan{color:#0f5a2a}
+#codigo-carrinho{position:fixed;inset:0;margin:auto;width:min(92vw,430px);height:fit-content;max-height:92vh;overflow:auto;z-index:60;box-shadow:0 0 0 100vmax rgba(0,0,0,.65)}
