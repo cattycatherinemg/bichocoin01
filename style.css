@@ -200,3 +200,6 @@ body{padding-top:76px}
 .grade-numeros button{border-radius:50%;aspect-ratio:1;padding:4px}
 .area-principal{max-height:none;overflow:visible}
 .area-extra{max-height:none;overflow:visible}
+
+[hidden]{display:none!important}
+#tela-opcoes .grade-numeros button{border-radius:50%;aspect-ratio:1}
