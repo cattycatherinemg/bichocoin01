@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=39').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=40').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -359,12 +359,12 @@ function desenharQR(cv,texto){
 
 // Idiomas
 const I18N={
- pt:{slogan:'O Bicho sempre paga!',aviso:'Conceito em estudo — resultados oficiais, sem sorteio da casa',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 LOTERIAS BRASILEIRAS',lotus:'🇺🇸 LOTERIAS AMERICANAS',ver:'Ver',finalizar:'Finalizar'},
- en:{slogan:'The Bicho always pays!',aviso:'Concept under study — official results, no house draw',bicho:'🐾 JOGO DO BICHO (ANIMAL GAME)',lotbr:'🍀 BRAZILIAN LOTTERIES',lotus:'🇺🇸 AMERICAN LOTTERIES',ver:'View',finalizar:'Checkout'},
- es:{slogan:'¡El Bicho siempre paga!',aviso:'Concepto en estudio — resultados oficiales, sin sorteo de la casa',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 LOTERÍAS BRASILEÑAS',lotus:'🇺🇸 LOTERÍAS AMERICANAS',ver:'Ver',finalizar:'Finalizar'},
- fr:{slogan:'Le Bicho paie toujours !',aviso:'Concept à l’étude — résultats officiels, aucun tirage de la maison',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 LOTERIES BRÉSILIENNES',lotus:'🇺🇸 LOTERIES AMÉRICAINES',ver:'Voir',finalizar:'Finaliser'},
- ja:{slogan:'ビチョはいつも払います！',aviso:'研究中のコンセプト — 公式結果のみ、胴元の抽選なし',bicho:'🐾 ジョゴ・ド・ビチョ',lotbr:'🍀 ブラジルの宝くじ',lotus:'🇺🇸 アメリカの宝くじ',ver:'見る',finalizar:'精算'},
- zh:{slogan:'Bicho 永遠賠付！',aviso:'研究中的概念 — 官方結果，莊家不抽獎',bicho:'🐾 JOGO DO BICHO',lotbr:'🍀 巴西彩票',lotus:'🇺🇸 美國彩票',ver:'查看',finalizar:'結帳'}
+ pt:{slogan:'O Bicho sempre paga!',aviso:'Conceito em estudo — resultados oficiais, sem sorteio da casa',bicho:'🐾 JOGO DO BICHO',lotbr:'LOTERIAS BRASILEIRAS',lotus:'LOTERIAS AMERICANAS',ver:'Ver',finalizar:'Finalizar'},
+ en:{slogan:'The Bicho always pays!',aviso:'Concept under study — official results, no house draw',bicho:'🐾 JOGO DO BICHO (ANIMAL GAME)',lotbr:'BRAZILIAN LOTTERIES',lotus:'AMERICAN LOTTERIES',ver:'View',finalizar:'Checkout'},
+ es:{slogan:'¡El Bicho siempre paga!',aviso:'Concepto en estudio — resultados oficiales, sin sorteo de la casa',bicho:'🐾 JOGO DO BICHO',lotbr:'LOTERÍAS BRASILEÑAS',lotus:'LOTERÍAS AMERICANAS',ver:'Ver',finalizar:'Finalizar'},
+ fr:{slogan:'Le Bicho paie toujours !',aviso:'Concept à l’étude — résultats officiels, aucun tirage de la maison',bicho:'🐾 JOGO DO BICHO',lotbr:'LOTERIES BRÉSILIENNES',lotus:'LOTERIES AMÉRICAINES',ver:'Voir',finalizar:'Finaliser'},
+ ja:{slogan:'ビチョはいつも払います！',aviso:'研究中のコンセプト — 公式結果のみ、胴元の抽選なし',bicho:'🐾 ジョゴ・ド・ビチョ',lotbr:'ブラジルの宝くじ',lotus:'アメリカの宝くじ',ver:'見る',finalizar:'精算'},
+ zh:{slogan:'Bicho 永遠賠付！',aviso:'研究中的概念 — 官方結果，莊家不抽獎',bicho:'🐾 JOGO DO BICHO',lotbr:'巴西彩票',lotus:'美國彩票',ver:'查看',finalizar:'結帳'}
 };
 function aplicarIdioma(lang){
  LANG=lang;
