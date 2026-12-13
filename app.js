@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=45').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=46').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -259,8 +259,10 @@ function abrirLoteria(nome){
    const mostrarExtra=s.p.length>=r.n;
    areaExtra.hidden=!mostrarExtra;
    areaPrincipal.hidden=mostrarExtra;
-   if(mostrarExtra)document.getElementById('tela-ajuda').textContent=
+   if(mostrarExtra){document.getElementById('tela-ajuda').textContent=
     'Agora escolha '+r.extra.n+' '+r.extra.nome.toLowerCase()+' 👇';
+    if(!window._extraAberta){window.scrollTo(0,0);window._extraAberta=true;}}
+   else window._extraAberta=false;
   }};
  tela.hidden=false;window.scrollTo(0,0);
  const escolhidos=()=>({

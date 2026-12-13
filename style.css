@@ -217,3 +217,7 @@ body{padding-top:76px}
 #tela-opcoes .area-extra .grade-numeros button.sel{background:#ffd23f;color:#000}
 .area-extra{box-sizing:border-box;width:100%;margin-left:auto;margin-right:auto}
 #tela-opcoes.loteria-areas{box-sizing:border-box;padding:0 6px}
+
+.grade-numeros{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:640px){.grade-numeros{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#tela-opcoes .grade-numeros button{width:100%;min-width:0;box-sizing:border-box}
