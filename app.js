@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=40').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=41').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -247,12 +247,21 @@ function abrirLoteria(nome){
   `<button data-grupo="${grupo}" data-num="${op?op[i-1]:i}">${op?op[i-1]:String(i).padStart(2,'0')}</button>`).join('');
  opcoes.className='loteria-areas';
  opcoes.innerHTML='<div class="area-principal"><div class="grade-numeros">'+grade('principal',r.max)+'</div></div>'+
-  (r.extra?`<div class="area-extra"><div class="grupo-extra">${r.extra.nome}:</div><div class="grade-numeros">`+
+  (r.extra?`<div class="area-extra" hidden><div class="grupo-extra">${r.extra.nome}:</div><div class="grade-numeros">`+
    grade('extra',r.extra.max,r.extra.opcoes)+'</div></div>':'');
  const btnAdd=document.getElementById('tela-adicionar');
  const atualizarBotao=()=>{const s=escolhidos();
   btnAdd.textContent=(s.p.length>=r.n&&(!r.extra||s.e.length>=r.extra.n))?
-   T('jogarCarrinho'):T('apostar');};
+   T('jogarCarrinho'):T('apostar');
+  const areaExtra=opcoes.querySelector('.area-extra');
+  const areaPrincipal=opcoes.querySelector('.area-principal');
+  if(areaExtra){
+   const mostrarExtra=s.p.length>=r.n;
+   areaExtra.hidden=!mostrarExtra;
+   areaPrincipal.hidden=mostrarExtra;
+   if(mostrarExtra)document.getElementById('tela-ajuda').textContent=
+    'Agora escolha '+r.extra.n+' '+r.extra.nome.toLowerCase()+' 👇';
+  }};
  tela.hidden=false;window.scrollTo(0,0);
  const escolhidos=()=>({
   p:[...opcoes.querySelectorAll('[data-grupo="principal"].sel')].map(x=>x.dataset.num),

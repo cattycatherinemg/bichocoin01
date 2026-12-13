@@ -196,3 +196,7 @@ body{padding-top:76px}
 .grade-numeros button.sel{background:#ffd23f;border-color:#fff}
 
 .bandeira-titulo{width:44px;height:auto;border-radius:6px;vertical-align:middle}
+
+.grade-numeros button{border-radius:50%;aspect-ratio:1;padding:4px}
+.area-principal{max-height:none;overflow:visible}
+.area-extra{max-height:none;overflow:visible}
