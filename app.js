@@ -32,7 +32,24 @@ const LOTERIAS_US=[
  {nome:'Lotto America',nums:'— — — — — + —',dias:[1,3,6],hora:[22,15],tz:'America/New_York'},
  {nome:'2by2',nums:'— — + — —',dias:[0,1,2,3,4,5,6],hora:[22,0],tz:'America/New_York'}
 ];
-let valor=5; const carrinho=[]; let resultados={};
+let valor=5; const carrinho=[];
+
+function fogos(){
+ const cv=document.createElement('canvas');cv.className='fogos';
+ cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);
+ const ctx=cv.getContext('2d');const cores=['#ffd23f','#ff5252','#4caf50','#40c4ff','#ff80ab','#fff'];
+ const ps=[];
+ for(let i=0;i<160;i++){const ang=Math.random()*Math.PI*2,v=3+Math.random()*7;
+  ps.push({x:innerWidth/2,y:innerHeight*0.55,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v-4,
+   r:3+Math.random()*5,c:cores[i%cores.length],vida:70+Math.random()*40});}
+ let t=0;
+ (function anim(){ctx.clearRect(0,0,cv.width,cv.height);t++;
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.14;p.vida--;
+   if(p.vida>0){ctx.globalAlpha=Math.min(1,p.vida/40);ctx.fillStyle=p.c;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}});
+  if(t<120)requestAnimationFrame(anim);else cv.remove();})();
+}
+ let resultados={};
 const fmt=v=>'R$ '+Number(v).toLocaleString('pt-BR');
 function agoraNoFuso(tz){return new Date(new Date().toLocaleString('en-US',{timeZone:tz}));}
 function msProximo(l){
@@ -67,7 +84,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=48').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=49').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -167,6 +184,9 @@ function abrirTela(modalidade){
   renderCarrinho();
   document.getElementById('tela-escolha').textContent=
    `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`;
+  const campo=document.getElementById('tela-numero');
+  if(campo&&!campo.hidden){campo.value='';escolha='';}
+  fogos();
  };
 }
 const fecharTelaJogo=()=>document.getElementById('tela-jogo').hidden=true;
@@ -222,21 +242,6 @@ document.getElementById('finalizar').addEventListener('click',()=>{
 renderCarrinho();
 
 
-function fogos(){
- const cv=document.createElement('canvas');cv.className='fogos';
- cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);
- const ctx=cv.getContext('2d');const cores=['#ffd23f','#ff5252','#4caf50','#40c4ff','#ff80ab','#fff'];
- const ps=[];
- for(let i=0;i<160;i++){const ang=Math.random()*Math.PI*2,v=3+Math.random()*7;
-  ps.push({x:innerWidth/2,y:innerHeight*0.55,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v-4,
-   r:3+Math.random()*5,c:cores[i%cores.length],vida:70+Math.random()*40});}
- let t=0;
- (function anim(){ctx.clearRect(0,0,cv.width,cv.height);t++;
-  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.14;p.vida--;
-   if(p.vida>0){ctx.globalAlpha=Math.min(1,p.vida/40);ctx.fillStyle=p.c;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}});
-  if(t<120)requestAnimationFrame(anim);else cv.remove();})();
-}
 
 // Telas das loterias: escolher numeros e jogar pro carrinho
 const REGRAS={
@@ -309,8 +314,6 @@ function abrirLoteria(nome){
   atualizarBotao();
   document.getElementById('tela-escolha').textContent=
    '✅ Foi pro carrinho: '+nome+'. Pode jogar de novo ou voltar.';fogos();
-  const campo=document.getElementById('tela-numero');if(campo&&!campo.hidden)campo.value='';
-  fogos();
  };
 }
 
