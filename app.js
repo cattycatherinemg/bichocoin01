@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=72').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=73').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -254,7 +254,8 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
   '<small>Exemplo ilustrativo. Na versão final, finalizar já abre sua carteira com valor e código preenchidos. Se demorar, sua aposta pode cair no próximo sorteio.</small>';
  desenharQR(document.getElementById('qr-exemplo'),fatura);
  document.getElementById('btn-carteiras').addEventListener('click',()=>{document.getElementById('escolha-carteira').hidden=false;});
- document.getElementById('btn-ver-qr').addEventListener('click',e=>{document.getElementById('area-qr').hidden=false;e.target.hidden=true;});
+ document.getElementById('btn-ver-qr').addEventListener('click',e=>{document.getElementById('area-qr').hidden=false;e.target.hidden=true;nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';});
+ document.querySelectorAll('#escolha-carteira a').forEach(l=>l.addEventListener('click',()=>{nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';}));
  document.getElementById('codigo-fechar').addEventListener('click',()=>{
   box.hidden=true;clearInterval(window._tempoPagar);});
  let restante=300;
@@ -265,8 +266,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
   if(el)el.textContent=String(Math.floor(restante/60)).padStart(2,'0')+':'+String(restante%60).padStart(2,'0');
   if(!restante)clearInterval(window._tempoPagar);
  },1000);
- nota.textContent='Lista enviada ao escritório'+(promo?' com código promocional '+promo:'')+
-  '. Pagamento Lightning em breve — conceito em estudo.';
+ nota.textContent='Escolha como pagar: QR Code ou uma carteira. A invoice só é emitida ao escritório quando você escolher.';
 });
 renderCarrinho();
 
