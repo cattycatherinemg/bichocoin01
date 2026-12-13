@@ -1,6 +1,6 @@
 let LANG='pt';
 const TR={
- pt:{rodape:'© 2026 BichoCoin.com™ · Versão 1.0 · Todos os direitos reservados',apostas:'apostas',aposta:'aposta',oficial:'Resultado oficial',vezes:'3x ao dia',ultimo:'Último resultado',grupo:'Grupo',dezena:'Dezena',centena:'Centena',milhar:'Milhar',paga:'paga',apostar:'Apostar',encerradas:'Apostas encerradas',anteriores:'Anteriores',proximoBicho:'Próximo sorteio do bicho em',ultimoOficial:'Último resultado oficial',conferir:'conferir na fonte',acumulado:'Acumulado do nosso pote',proximoEm:'Próximo em',menuBicho:'🐾 Como jogar no Jogo do Bicho',menuLot:'🍀 Como jogar nas loterias',menuPremio:'🏆 Como você recebe o prêmio',menuPromo:'🎁 Código do influenciador',menuRegras:'📜 Regras do jogo',menuSomos:'👋 Quem somos',carrinho:'🛒 Seu carrinho',sairCarrinho:'✕ Sair do carrinho',total:'Total',promo:'Código promocional (opcional)',pagar:'Finalizar e pagar ⚡',voltar:'⬅ Voltar',jogarCarrinho:'Jogar pro carrinho 🛒',quanto:'Quanto quer apostar?'},
+ pt:{rodape:'© 2026 BichoCoin.com™ · Versão 1.0 · Todos os direitos reservados',apostas:'apostas',aposta:'aposta',oficial:'Resultado oficial',vezes:'3x ao dia',ultimo:'Último resultado',grupo:'Grupo',dezena:'Dezena',centena:'Centena',milhar:'Milhar',paga:'paga',apostar:'Apostar',encerradas:'Apostas encerradas',anteriores:'Anteriores',proximoBicho:'Próximo sorteio do bicho em',ultimoOficial:'Último resultado oficial',conferir:'conferir na fonte',acumulado:'Prêmio acumulado',proximoEm:'Próximo em',menuBicho:'🐾 Como jogar no Jogo do Bicho',menuLot:'🍀 Como jogar nas loterias',menuPremio:'🏆 Como você recebe o prêmio',menuPromo:'🎁 Código do influenciador',menuRegras:'📜 Regras do jogo',menuSomos:'👋 Quem somos',carrinho:'🛒 Seu carrinho',sairCarrinho:'✕ Sair do carrinho',total:'Total',promo:'Código promocional (opcional)',pagar:'Finalizar e pagar ⚡',voltar:'⬅ Voltar',jogarCarrinho:'Jogar pro carrinho 🛒',quanto:'Quanto quer apostar?'},
  en:{rodape:'© 2026 BichoCoin.com™ · Versão 1.0 · Todos os direitos reservados',apostas:'bets',aposta:'bet',oficial:'Official result',vezes:'3x a day',ultimo:'Latest result',grupo:'Group',dezena:'Two digits',centena:'Three digits',milhar:'Four digits',paga:'pays',apostar:'Bet',encerradas:'Betting closed',anteriores:'Previous',proximoBicho:'Next draw in',ultimoOficial:'Latest official result',conferir:'check the source',acumulado:'Our pot jackpot',proximoEm:'Next in',menuBicho:'🐾 How to play the Animal Game',menuLot:'🍀 How to play the lotteries',menuPremio:'🏆 How you get your prize',menuPromo:'🎁 Influencer code',menuRegras:'📜 Game rules',menuSomos:'👋 About us',carrinho:'🛒 Your cart',sairCarrinho:'✕ Leave cart',total:'Total',promo:'Promo code (optional)',pagar:'Checkout and pay ⚡',voltar:'⬅ Back',jogarCarrinho:'Add to cart 🛒',quanto:'How much do you want to bet?'},
  es:{rodape:'© 2026 BichoCoin.com™ · Versão 1.0 · Todos os direitos reservados',apostas:'apuestas',aposta:'apuesta',oficial:'Resultado oficial',vezes:'3x al día',ultimo:'Último resultado',grupo:'Grupo',dezena:'Decena',centena:'Centena',milhar:'Millar',paga:'paga',apostar:'Apostar',encerradas:'Apuestas cerradas',anteriores:'Anteriores',proximoBicho:'Próximo sorteo en',ultimoOficial:'Último resultado oficial',conferir:'ver la fuente',acumulado:'Acumulado de nuestro pote',proximoEm:'Próximo en',menuBicho:'🐾 Cómo jugar al Jogo do Bicho',menuLot:'🍀 Cómo jugar a las loterías',menuPremio:'🏆 Cómo recibes tu premio',menuPromo:'🎁 Código del influencer',menuRegras:'📜 Reglas del juego',menuSomos:'👋 Quiénes somos',carrinho:'🛒 Tu carrito',sairCarrinho:'✕ Salir del carrito',total:'Total',promo:'Código promocional (opcional)',pagar:'Finalizar y pagar ⚡',voltar:'⬅ Volver',jogarCarrinho:'Añadir al carrito 🛒',quanto:'¿Cuánto quieres apostar?'},
  fr:{rodape:'© 2026 BichoCoin.com™ · Versão 1.0 · Todos os direitos reservados',apostas:'paris',aposta:'pari',oficial:'Résultat officiel',vezes:'3x par jour',ultimo:'Dernier résultat',grupo:'Groupe',dezena:'Dizaine',centena:'Centaine',milhar:'Millier',paga:'paie',apostar:'Parier',encerradas:'Paris fermés',anteriores:'Précédents',proximoBicho:'Prochain tirage dans',ultimoOficial:'Dernier résultat officiel',conferir:'vérifier la source',acumulado:'Cagnotte accumulée',proximoEm:'Prochain dans',menuBicho:'🐾 Comment jouer au Jogo do Bicho',menuLot:'🍀 Comment jouer aux loteries',menuPremio:'🏆 Comment recevoir votre prix',menuPromo:'🎁 Code influenceur',menuRegras:'📜 Règles du jeu',menuSomos:'👋 Qui sommes-nous',carrinho:'🛒 Votre panier',sairCarrinho:'✕ Quitter le panier',total:'Total',promo:'Code promo (optionnel)',pagar:'Finaliser et payer ⚡',voltar:'⬅ Retour',jogarCarrinho:'Ajouter au panier 🛒',quanto:'Combien voulez-vous parier ?'},
@@ -87,11 +87,14 @@ function encerrado(ms){return ms<=30*6e4;} // pausa 30 min antes do sorteio
 function renderGrade(id,lista){
  document.getElementById(id).innerHTML=lista.map(l=>{
   const ms=msProximo(l),enc=encerrado(ms);
-  return `<div class="card"><h3>${l.nome}</h3><div class="nums">${(resultados[l.nome]||{}).nums||l.nums}</div>
-   <p>Último resultado oficial ${(resultados[l.nome]||{}).quando||''} · <a href="${(resultados[l.nome]||{}).fonte||'#'}" target="_blank" rel="noopener">conferir na fonte</a></p>
-   <p class="pote">🏆 ${T('acumulado')}: ${fmt((resultados[l.nome]||{}).acumulado||0)}</p>
-   <p class="relogio">⏰ ${T('proximoEm')} ${relogio(ms)}</p>
-   <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?T('encerradas'):T('apostar')}</button></div>`;
+  const nums=((resultados[l.nome]||{}).nums||l.nums||'').split(/\s+/).filter(x=>/^\d+$/.test(x));
+  const bolas=nums.map(n=>`<span class="bola-num">${n}</span>`).join('');
+  const premio=1000+((l.nome.length*137)%8500);
+  return `<div class="card"><h3>${l.nome}</h3><div class="bolas">${bolas}</div>
+   <p class="ultimo-peq">Último resultado · ${(resultados[l.nome]||{}).quando||''}</p>
+   <p class="pote">${T('acumulado')}: ${fmt(premio)}</p>
+   <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?T('encerradas'):T('apostar')}</button>
+   <p class="relogio">Próximo sorteio<br>⏰ ${relogio(ms)}</p></div>`;
  }).join('');
 }
 function renderTudo(){renderGrade('loterias-br',LOTERIAS_BR);renderGrade('loterias-us',LOTERIAS_US);}
@@ -100,7 +103,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=93').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=94').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();

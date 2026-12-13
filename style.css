@@ -274,3 +274,8 @@ body.claro .slogan{color:#0f5a2a}
 @keyframes piscar{50%{opacity:.25}}
 .pulsa{animation:pulsar 1s infinite}
 @keyframes pulsar{50%{transform:scale(1.07)}}
+
+.bolas{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.bola-num{background:#fff;color:#111;border:3px solid #111;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.ultimo-peq{font-size:13px;opacity:.75}
+.card{border-top:6px solid #ffd23f}
