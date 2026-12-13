@@ -302,3 +302,4 @@ body.claro .slogan{color:#0f5a2a}
 h1 .bandeira-bicho{display:inline-flex;vertical-align:middle;margin-right:12px}
 .previsao{display:block;font-size:34px;font-weight:900;color:#0a8a2a;margin-top:8px;animation:pulsoPremio .8s ease-in-out infinite}
 .previsao{font-size:26px}
+.card p.premio-grande{font-size:clamp(36px,9vw,72px);white-space:nowrap}
