@@ -187,3 +187,10 @@ body{padding-top:76px}
 .grupo-extra{color:#ffd23f;font-weight:900;font-size:22px;text-align:center;margin-bottom:10px}
 
 .extra-fixa{position:static;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+#tela-opcoes.loteria-areas{display:block;max-width:760px;margin:0 auto}
+.area-principal{max-height:48dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px}
+.area-extra{max-height:32dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0f3d2e;border:3px solid #ffd23f;border-radius:20px;padding:12px;margin-top:14px}
+.grade-numeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.grade-numeros button{font-size:21px;font-weight:800;padding:18px 4px;border:3px solid transparent;border-radius:16px;background:#fff;color:#123;cursor:pointer}
+.grade-numeros button.sel{background:#ffd23f;border-color:#fff}

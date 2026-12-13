@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=37').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=38').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -129,6 +129,7 @@ function abrirTela(modalidade){
  document.getElementById('tela-titulo').textContent='🐾 Bicho — '+modalidade;
  document.getElementById('tela-escolha').textContent='';
  opcoes.innerHTML='';opcoes.className='';numBox.hidden=true;
+ document.getElementById('tela-adicionar').textContent=T('jogarCarrinho');
  if(modalidade==='Grupo'){
   document.getElementById('tela-ajuda').textContent='Toque no bicho. Paga 18x.';
   opcoes.className='grade-bichos';opcoes.innerHTML=BICHOS.map((b,i)=>
@@ -244,9 +245,15 @@ function abrirLoteria(nome){
  document.getElementById('tela-escolha').textContent='';
  const grade=(grupo,max,op)=>Array.from({length:max},(_,i)=>i+1).map(i=>
   `<button data-grupo="${grupo}" data-num="${op?op[i-1]:i}">${op?op[i-1]:String(i).padStart(2,'0')}</button>`).join('');
- opcoes.innerHTML=grade('principal',r.max)+
-  (r.extra?`<div class="extra-fixa"><div class="grupo-extra">${r.extra.nome}:</div>`+
-   grade('extra',r.extra.max,r.extra.opcoes)+'</div>':'');
+ opcoes.className='loteria-areas';
+ opcoes.innerHTML='<div class="area-principal"><div class="grade-numeros">'+grade('principal',r.max)+'</div></div>'+
+  (r.extra?`<div class="area-extra"><div class="grupo-extra">${r.extra.nome}:</div><div class="grade-numeros">`+
+   grade('extra',r.extra.max,r.extra.opcoes)+'</div></div>':'');
+ const btnAdd=document.getElementById('tela-adicionar');
+ const atualizarBotao=()=>{const s=escolhidos();
+  btnAdd.textContent=(s.p.length>=r.n&&(!r.extra||s.e.length>=r.extra.n))?
+   T('jogarCarrinho'):T('apostar');};
+ atualizarBotao();
  tela.hidden=false;window.scrollTo(0,0);
  const escolhidos=()=>({
   p:[...opcoes.querySelectorAll('[data-grupo="principal"].sel')].map(x=>x.dataset.num),
@@ -260,6 +267,7 @@ function abrirLoteria(nome){
   const s=escolhidos();
   document.getElementById('tela-escolha').textContent=
    'Você escolheu: '+[...s.p,...(s.e.length?['+ '+s.e.join(' ')]:[])].join(' ');
+  atualizarBotao();
  };
  document.getElementById('tela-adicionar').onclick=()=>{
   const s=escolhidos();
@@ -270,6 +278,7 @@ function abrirLoteria(nome){
   carrinho.push({jogo:nome+' '+s.p.join(' ')+(s.e.length?' + '+s.e.join(' '):''),valor});
   renderCarrinho();
   opcoes.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
+  atualizarBotao();
   document.getElementById('tela-escolha').textContent=
    '✅ Foi pro carrinho: '+nome+'. Pode jogar de novo ou voltar.';
  };
