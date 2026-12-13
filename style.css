@@ -194,3 +194,5 @@ body{padding-top:76px}
 .grade-numeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 .grade-numeros button{font-size:21px;font-weight:800;padding:18px 4px;border:3px solid transparent;border-radius:16px;background:#fff;color:#123;cursor:pointer}
 .grade-numeros button.sel{background:#ffd23f;border-color:#fff}
+
+.bandeira-titulo{width:44px;height:auto;border-radius:6px;vertical-align:middle}

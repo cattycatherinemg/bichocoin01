@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=38').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=39').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -253,11 +253,11 @@ function abrirLoteria(nome){
  const atualizarBotao=()=>{const s=escolhidos();
   btnAdd.textContent=(s.p.length>=r.n&&(!r.extra||s.e.length>=r.extra.n))?
    T('jogarCarrinho'):T('apostar');};
- atualizarBotao();
  tela.hidden=false;window.scrollTo(0,0);
  const escolhidos=()=>({
   p:[...opcoes.querySelectorAll('[data-grupo="principal"].sel')].map(x=>x.dataset.num),
   e:[...opcoes.querySelectorAll('[data-grupo="extra"].sel')].map(x=>x.dataset.num)});
+ atualizarBotao();
  opcoes.onclick=e=>{
   const b=e.target.closest('[data-grupo]');if(!b)return;
   const limite=b.dataset.grupo==='principal'?r.n:r.extra.n;
