@@ -221,3 +221,21 @@ body{padding-top:76px}
 .grade-numeros{grid-template-columns:repeat(8,minmax(0,1fr))}
 @media(max-width:640px){.grade-numeros{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #tela-opcoes .grade-numeros button{width:100%;min-width:0;box-sizing:border-box}
+
+#carrinho .promo-bloco,#carrinho .promo{text-align:center}
+#carrinho input#promo{display:block;margin:8px auto;text-align:center}
+@media(max-width:640px){
+ #lista-carrinho li{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;font-size:15px}
+ #lista-carrinho li input{width:52px!important;flex:0 0 52px}
+ #lista-carrinho li button{flex:0 0 auto}
+}
+
+.promo{display:block;text-align:center}
+.promo input{display:block;margin:10px auto;text-align:center}
+.promo small{display:block;text-align:center}
+@media(max-width:640px){
+ ul#carrinho li{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;font-size:15px}
+ ul#carrinho li span:first-child{flex:1 1 auto;min-width:0}
+ ul#carrinho li span:last-child{display:flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}
+ ul#carrinho li input{width:48px!important}
+}
