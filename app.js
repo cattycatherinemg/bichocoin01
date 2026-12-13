@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=63').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=64').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -226,12 +226,18 @@ document.addEventListener('click',e=>{
  }
 
 });
-document.getElementById('finalizar').addEventListener('click',()=>{
+document.getElementById('finalizar').addEventListener('click',async()=>{
  const nota=document.getElementById('nota');
  if(!carrinho.length){nota.textContent='Escolha pelo menos um jogo para apostar.';return;}
  const promo=document.getElementById('promo').value.trim().toUpperCase();
  const total=carrinho.reduce((s,c)=>s+c.valor,0);
- const codigo='BC-'+Math.random().toString(36).slice(2,7).toUpperCase()+'-'+total;
+ let codigoUsuario=localStorage.getItem('bc_codigo')||'';
+ if(!codigoUsuario&&typeof sb==='function'&&sbToken){
+  try{const {j:user}=await sb('/auth/v1/user');
+   const {j:perfil}=await sb('/rest/v1/perfis?select=codigo&id=eq.'+user.id);
+   if(perfil&&perfil[0]){codigoUsuario=perfil[0].codigo;localStorage.setItem('bc_codigo',codigoUsuario);}}catch(e){}}
+ const codigoRecibo=Math.random().toString(36).slice(2,7).toUpperCase();
+ const codigo=(codigoUsuario?codigoUsuario+'-':'')+codigoRecibo+'-'+total;
  const box=document.getElementById('codigo-carrinho');
  box.hidden=false;
  const fatura='lnbc'+total+'exemplo-falso-'+codigo.toLowerCase()+'-bichocoin-conceito';
