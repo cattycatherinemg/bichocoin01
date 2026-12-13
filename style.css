@@ -293,3 +293,4 @@ body.claro .slogan{color:#0f5a2a}
 .bola-mini.vermelha{background:#d32f2f;color:#fff}.bola-mini.verde{background:#1a8a1a;color:#fff}
 .premio-grande{font-size:56px;animation:pulsoPremio 1.2s ease-in-out infinite}
 @keyframes pulsoPremio{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.premio-grande{font-size:72px;color:#0a8a2a;text-shadow:2px 2px 0 #063d16}
