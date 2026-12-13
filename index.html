@@ -5,19 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BichoCoin.com — O Bicho sempre paga!</title>
 <meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=52">
 </head>
 <body>
 <div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
 <button id="barra-ver" data-i18n="ver">Ver</button><button id="barra-finalizar" data-i18n="finalizar">Finalizar</button>
 <button id="tema" title="Tela clara/escura">🌙</button></div>
 <header>
-  <div class="logo">🎲 BichoCoin<span>.com</span></div>
+  <img id="logo-topo" alt="BichoCoin.com">
   <p class="slogan" data-i18n="slogan">O Bicho sempre paga!</p>
   <p class="aviso" data-i18n="aviso">Conceito em estudo — resultados oficiais, sem sorteio da casa</p>
 </header>
 
 <main>
+  <section id="entrada">
+    <button class="botao-categoria" data-pagina="bicho">🐾<span>Jogo do Bicho</span></button>
+    <button class="botao-categoria" data-pagina="br"><img src="https://flagcdn.com/w160/br.png" alt=""><span>Loterias do Brasil</span></button>
+    <button class="botao-categoria" data-pagina="us"><img src="https://flagcdn.com/w160/us.png" alt=""><span>Loterias Americanas</span></button>
+  </section>
+  <div id="pagina-bicho" hidden><button class="voltar-entrada">⬅ Voltar</button>
   <section class="destaque">
     <h1 data-i18n="bicho">🐾 JOGO DO BICHO</h1>
     <p class="fonte">Resultado oficial: <a href="https://dclottery.com/games/dc-4" target="_blank" rel="noopener">DC-4 · Washington DC (EUA)</a> · 3x ao dia</p>
@@ -26,13 +32,15 @@
     <div class="modalidades" id="modalidades"></div>
     <div id="anteriores"></div>
     <p class="contador">Próximo sorteio do bicho em <strong id="dc-contador">--:--:--</strong></p>
-  </section>
+  </section></div>
 
+  <div id="pagina-br" hidden><button class="voltar-entrada">⬅ Voltar</button>
   <h2><img class="bandeira-titulo" src="https://flagcdn.com/w80/br.png" alt=""> <span data-i18n="lotbr">LOTERIAS BRASILEIRAS</span></h2>
-  <section class="grade" id="loterias-br"></section>
+  <section class="grade" id="loterias-br"></section></div>
 
+  <div id="pagina-us" hidden><button class="voltar-entrada">⬅ Voltar</button>
   <h2><img class="bandeira-titulo" src="https://flagcdn.com/w80/us.png" alt=""> <span data-i18n="lotus">LOTERIAS AMERICANAS</span></h2>
-  <section class="grade" id="loterias-us"></section>
+  <section class="grade" id="loterias-us"></section></div>
 
   <section class="apostar" id="tela-carrinho" hidden><button id="carrinho-fechar">✕ Sair do carrinho</button>
     <h2>🛒 Seu carrinho</h2>
@@ -99,7 +107,7 @@
     <button data-lang="zh" title="繁體中文"><img src="https://flagcdn.com/w160/tw.png" alt=""></button>
   </div>
 </div>
-<script src="bichinhos.js?v=51"></script>
-<script src="app.js?v=51"></script>
+<script src="bichinhos.js?v=52"></script>
+<script src="logo.js?v=52"></script><script src="app.js?v=52"></script>
 </body>
 </html>

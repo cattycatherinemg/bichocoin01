@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=51').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=52').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -493,3 +493,17 @@ const INFO_I18N={
  zh:{somos:['👋 關於我們',`<div class="secao vermelha"><h3>🚨 地下彩莊的騙局</h3><p>大多數彩莊<strong>自己編造結果</strong>。巴西聯邦彩票每週只開獎2到3次——其他日子，每家彩莊想怎麼開就怎麼開。騙局就在這裡。</p></div><div class="secao verde"><h3>✅ 我們的結果是官方的</h3><p>我們的號碼來自<strong>DC-4，華盛頓特區（美國）官方彩票</strong>，每天3次。公開、人人可查、<strong>無法操縱</strong>。</p></div><div class="secao amarela"><h3>🏆 彩票獎池</h3><p>獎金是<strong>獎池累積</strong>，由投注不斷注入。一人中獎全拿；2、3或4人中獎則<strong>平分</strong>，每人以兌換券領取。</p></div><div class="secao azul"><h3>🧾 收據保證</h3><p>您一定會收到<strong>官方網域 @bichocoin.com 寄出的投注收據</strong>。沒有莊家開獎，沒有編造號碼：一切官方，一切可查。</p></div><p><em>本專案正在開發中，未來將提交給有關當局。</em></p>`],
  regras:['📜 遊戲規則',`<p><strong>付款期限：</strong>結帳後，您有<strong>5分鐘</strong>支付帳單。若逾時，投注可能順延到下次開獎，或在截止後暫停。</p><p><strong>暫停：</strong>投注在每次開獎前30分鐘截止，開獎後30分鐘重新開放。</p><p><strong>收據：</strong>付款後，您會收到官方網域 <strong>@bichocoin.com</strong> 寄出的投注收據，證明您在正確的地方投注。</p><p><strong>獎金：</strong>以電子郵件寄送兌換券，有效期3個月。</p>`]}
 };
+
+// Pagina de entrada com 3 categorias
+(function(){
+ const lt=document.getElementById('logo-topo');if(lt&&window.LOGO)lt.src=window.LOGO;
+ const paginas={bicho:'pagina-bicho',br:'pagina-br',us:'pagina-us'};
+ document.querySelectorAll('[data-pagina]').forEach(b=>b.onclick=()=>{
+  document.getElementById('entrada').hidden=true;
+  Object.values(paginas).forEach(id=>document.getElementById(id).hidden=true);
+  document.getElementById(paginas[b.dataset.pagina]).hidden=false;
+  window.scrollTo(0,0);});
+ document.querySelectorAll('.voltar-entrada').forEach(b=>b.onclick=()=>{
+  Object.values(paginas).forEach(id=>document.getElementById(id).hidden=true);
+  document.getElementById('entrada').hidden=false;window.scrollTo(0,0);});
+})();
