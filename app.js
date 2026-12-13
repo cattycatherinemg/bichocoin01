@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=119').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=120').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -577,7 +577,10 @@ document.getElementById('btn-entrar').onclick=async()=>{
  if(!e||!s){aviso.textContent='Preencha e-mail e senha.';return;}
  aviso.textContent='Entrando...';
  const {ok,j}=await sb('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:e,password:s})});
- if(ok&&j.access_token){sbToken=j.access_token;localStorage.setItem('bc_token',sbToken);aviso.textContent='✅ Bem-vindo!';setTimeout(mostrarEntrada,600);}
+ if(ok&&j.access_token){sbToken=j.access_token;localStorage.setItem('bc_token',sbToken);aviso.textContent='✅ Bem-vindo!';
+  try{const {j:u}=await sb('/auth/v1/user');const {j:p}=await sb('/rest/v1/perfis?select=codigo&id=eq.'+u.id);
+  if(p&&p.length)localStorage.setItem('bc_codigo',p[0].codigo);}catch(e){}
+  setTimeout(mostrarEntrada,600);}
  else aviso.textContent='E-mail ou senha incorretos. Se é novo, cadastre-se.';};
 document.getElementById('btn-novo-usuario').onclick=()=>{elLogin.hidden=true;elCad.hidden=false;window.scrollTo(0,0);};
 document.getElementById('btn-voltar-login').onclick=()=>{elCad.hidden=true;elLogin.hidden=false;};
@@ -630,7 +633,7 @@ document.getElementById('midia-btn').onclick=()=>document.getElementById('midia-
 document.getElementById('midia-fechar').onclick=()=>document.getElementById('midia-tela').hidden=true;
 document.getElementById('proposta-btn').onclick=()=>{document.getElementById('midia-tela').hidden=true;document.getElementById('proposta-tela').hidden=false;
  const campo=document.getElementById('prop-nick');campo.value=localStorage.getItem('bc_codigo')||'0000';
- if(!campo.value&&sbToken){sb('/auth/v1/user').then(async({j})=>{
+ if(sbToken){sb('/auth/v1/user').then(async({j})=>{
   const {j:p}=await sb('/rest/v1/perfis?select=codigo&id=eq.'+j.id);
   if(p&&p.length){campo.value=p[0].codigo;localStorage.setItem('bc_codigo',p[0].codigo);}});}};
 document.getElementById('proposta-fechar').onclick=()=>document.getElementById('proposta-tela').hidden=true;
