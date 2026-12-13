@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BichoCoin.com — O Bicho sempre paga!</title>
 <meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
-<link rel="stylesheet" href="style.css?v=60">
+<link rel="stylesheet" href="style.css?v=61">
 </head>
 <body>
 <div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
@@ -24,6 +24,7 @@
   <label>Senha<input id="login-senha" type="password" placeholder="••••••••"></label>
   <button id="btn-entrar">Entrar</button>
   <button id="btn-novo-usuario" class="link-pequeno">Novo usuário? Cadastre-se</button>
+  <button id="btn-esqueci" class="link-pequeno">Esqueci minha senha</button>
   <button id="btn-pular" class="link-pequeno">Pular e ir para o site ➜</button>
   <p id="login-aviso"></p>
  </section>
@@ -43,6 +44,13 @@
   </div>
   <button id="btn-voltar-login" class="link-pequeno">⬅ Voltar</button>
   <p id="cadastro-aviso"></p>
+  <div id="cadastro-sucesso" hidden>
+   <p style="font-size:44px;margin:6px">🎉</p>
+   <p><strong>Cadastro confirmado!</strong></p>
+   <p>Seu número de usuário é<br><strong id="numero-usuario" style="font-size:30px"></strong></p>
+   <p class="ajuda">Enviamos um e-mail de confirmação com esse número. Guarde bem!</p>
+   <button id="btn-ir-site">Ir para o site ➜</button>
+  </div>
  </section>
  <section id="entrada" hidden>
     <button class="botao-categoria" data-pagina="bicho"><span class="bandeira-bicho">Jogo<br>do Bicho</span><span>Jogo do Bicho</span></button>
@@ -130,7 +138,7 @@
     <button data-lang="zh" title="繁體中文"><img src="https://flagcdn.com/w160/tw.png" alt=""></button>
   </div>
 </div>
-<script src="bichinhos.js?v=60"></script>
-<script src="logo.js?v=60"></script><script src="app.js?v=60"></script>
+<script src="bichinhos.js?v=61"></script>
+<script src="logo.js?v=61"></script><script src="app.js?v=61"></script>
 </body>
 </html>

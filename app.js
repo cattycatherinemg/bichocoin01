@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=60').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=61').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -529,5 +529,16 @@ document.getElementById('btn-enviar-link').onclick=()=>{
 document.getElementById('btn-completar').onclick=()=>{
  const n=document.getElementById('cadastro-nick').value.trim(),s=document.getElementById('cadastro-senha').value;
  if(!n||!s){document.getElementById('cadastro-aviso').textContent='Preencha nickname e senha.';return;}
- document.getElementById('cadastro-aviso').textContent='🎉 (teste) Cadastro completo, '+n+'! Bem-vindo ao BichoCoin.';
- setTimeout(mostrarEntrada,1200);};
+ document.getElementById('cadastro-aviso').textContent='';
+ document.getElementById('cadastro-dados-box').hidden=true;
+ const letras='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let cod='';
+ for(let i=0;i<4;i++)cod+=letras[Math.floor(Math.random()*letras.length)];
+ document.getElementById('numero-usuario').textContent=cod;
+ document.getElementById('cadastro-sucesso').hidden=false;};
+
+document.getElementById('btn-ir-site').onclick=mostrarEntrada;
+document.getElementById('btn-esqueci').onclick=()=>{
+ const e=document.getElementById('login-email').value.trim();
+ document.getElementById('login-aviso').textContent=e.includes('@')
+  ?'📧 (teste) Se esse e-mail estiver cadastrado, enviamos um link para criar uma nova senha.'
+  :'Digite seu e-mail no campo acima e toque em Esqueci minha senha.';};
