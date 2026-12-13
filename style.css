@@ -279,3 +279,9 @@ body.claro .slogan{color:#0f5a2a}
 .bola-num{background:#fff;color:#111;border:3px solid #111;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
 .ultimo-peq{font-size:13px;opacity:.75}
 .card{border-top:6px solid #ffd23f}
+
+.titulo-card{background:#d32f2f;color:#fff;border-radius:12px;padding:8px;margin:0 0 8px;font-size:26px}
+.bola-num.vermelha{background:#d32f2f;color:#fff}
+.bola-num.verde{background:#1a8a1a;color:#fff}
+.premio-grande{color:#d32f2f;font-size:42px;font-weight:900;margin:6px 0 0}
+.premio-rotulo{margin:0 0 8px;font-size:15px}

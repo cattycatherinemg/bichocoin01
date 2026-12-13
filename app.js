@@ -88,11 +88,12 @@ function renderGrade(id,lista){
  document.getElementById(id).innerHTML=lista.map(l=>{
   const ms=msProximo(l),enc=encerrado(ms);
   const nums=((resultados[l.nome]||{}).nums||l.nums||'').split(/\s+/).filter(x=>/^\d+$/.test(x));
-  const bolas=nums.map(n=>`<span class="bola-num">${n}</span>`).join('');
+  const extraQ={'Powerball':1,'Mega Millions':1,'Lotto America':1,'2by2':2,'+Milionária':2,'Dia de Sorte':0}[l.nome]||0;
+  const bolas=nums.map((n,i)=>`<span class="bola-num${i>=nums.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):''}">${n}</span>`).join('');
   const premio=1000+((l.nome.length*137)%8500);
-  return `<div class="card"><h3>${l.nome}</h3><div class="bolas">${bolas}</div>
+  return `<div class="card"><h3 class="titulo-card">${l.nome}</h3><div class="bolas">${bolas}</div>
    <p class="ultimo-peq">Último resultado · ${(resultados[l.nome]||{}).quando||''}</p>
-   <p class="pote">${T('acumulado')}: ${fmt(premio)}</p>
+   <p class="premio-grande">${fmt(premio)}</p><p class="premio-rotulo">${T('acumulado')}</p>
    <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?T('encerradas'):T('apostar')}</button>
    <p class="relogio">Próximo sorteio<br>⏰ ${relogio(ms)}</p></div>`;
  }).join('');
@@ -103,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=94').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=95').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
