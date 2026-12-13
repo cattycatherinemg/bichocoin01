@@ -34,6 +34,22 @@ const LOTERIAS_US=[
 ];
 let valor=5; const carrinho=[];
 
+
+function somCaixa(){
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ac=window._ac||(window._ac=new AC());if(ac.state==='suspended')ac.resume();
+  const nota=(f,t,d)=>{const o=ac.createOscillator(),g=ac.createGain();
+   o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.22,ac.currentTime+t);
+   g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+t+d);
+   o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d);};
+  nota(1568,0,0.35);nota(2093,0.09,0.5);nota(2637,0.18,0.6);
+ }catch(e){}
+}
+function piscarCarrinho(){
+ document.querySelectorAll('#barra-carrinho,#carrinho-resumo,.barra-topo').forEach(el=>{
+  el.classList.remove('piscar');void el.offsetWidth;el.classList.add('piscar');});
+}
+
 function fogos(){
  const cv=document.createElement('canvas');cv.className='fogos';
  cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);
@@ -84,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=50').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=51').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -162,6 +178,7 @@ function abrirTela(modalidade){
    escolha=input.value.length===digitos?input.value:null;
    document.getElementById('tela-escolha').textContent=
     escolha?'Você escolheu: '+escolha:'';
+   if(escolha)input.blur();
   };
  }
  const boxValores=document.getElementById('tela-valores');
@@ -186,7 +203,7 @@ function abrirTela(modalidade){
    `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`;
   const campo=document.querySelector('#tela-numero input');
   if(campo){campo.value='';escolha='';}
-  fogos();
+  fogos();somCaixa();piscarCarrinho();
  };
 }
 const fecharTelaJogo=()=>document.getElementById('tela-jogo').hidden=true;
@@ -313,7 +330,7 @@ function abrirLoteria(nome){
   opcoes.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
   atualizarBotao();
   document.getElementById('tela-escolha').textContent=
-   '✅ Foi pro carrinho: '+nome+'. Pode jogar de novo ou voltar.';fogos();
+   '✅ Foi pro carrinho: '+nome+'. Pode jogar de novo ou voltar.';fogos();somCaixa();piscarCarrinho();
  };
 }
 
