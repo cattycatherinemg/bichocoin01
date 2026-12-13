@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=81').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=82').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -256,7 +256,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
   '<button class="copiar" data-copiar="cod-fatura">📋 Copiar QR Code</button></div>';
  desenharQR(document.getElementById('qr-exemplo'),fatura);
  document.getElementById('btn-ver-qr').addEventListener('click',()=>{box.hidden=true;areaQR.hidden=false;nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';});
- document.querySelectorAll('.escolha-carteira').forEach(l=>l.addEventListener('click',()=>{nota.textContent='Invoice emitida ao escritório. Aguardando pagamento para validação.';}));
+ document.querySelectorAll('.escolha-carteira').forEach(l=>l.addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText(codigo).catch(()=>{});nota.textContent='Código copiado! Cole na anotação/comentário da carteira. Invoice emitida ao escritório.';}));
  document.getElementById('codigo-fechar').addEventListener('click',()=>{
   box.hidden=true;clearInterval(window._tempoPagar);});
  let restante=300;
