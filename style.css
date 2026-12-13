@@ -262,3 +262,5 @@ body{padding-top:76px}
 #btn-entrar,#btn-enviar-link,#btn-completar{width:100%;font-size:21px;font-weight:900;padding:15px;margin-top:16px;border:0;border-radius:14px;background:#1a7a3c;color:#fff;cursor:pointer}
 .link-pequeno{display:block;margin:14px auto 0;background:none;border:0;color:var(--accent,#0f5a2a);font-size:16px;font-weight:700;cursor:pointer;text-decoration:underline}
 #login-aviso,#cadastro-aviso{font-weight:700;min-height:22px}
+.link-pequeno{color:#ffd23f}
+body.claro .link-pequeno{color:#0f5a2a}
