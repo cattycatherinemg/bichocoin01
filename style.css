@@ -298,3 +298,5 @@ body.claro .slogan{color:#0f5a2a}
 .premio-grande .rs{font-size:.5em}
 .quebra{flex-basis:100%;height:0}
 .paga-num{font-size:1.6em;font-weight:900;display:inline-block;animation:pulsoPremio 1.2s ease-in-out infinite}
+#tela-titulo{display:flex;align-items:center;justify-content:center;gap:12px}
+h1 .bandeira-bicho{display:inline-flex;vertical-align:middle;margin-right:12px}
