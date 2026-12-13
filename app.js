@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=43').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=44').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -225,7 +225,7 @@ renderCarrinho();
 const REGRAS={
  'Quina':{n:5,max:80},
  'Mega-Sena':{n:6,max:60},
- 'Dia de Sorte':{n:7,max:31,extra:{nome:'Mês da sorte',n:1,opcoes:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']}},
+ 'Dia de Sorte':{n:7,max:31,extra:{nome:'Mês da sorte',n:1,max:12,opcoes:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']}},
  '+Milionária':{n:6,max:50,extra:{nome:'Trevos',n:2,max:6}},
  'Powerball':{n:5,max:69,extra:{nome:'Powerball',n:1,max:26}},
  'Mega Millions':{n:5,max:70,extra:{nome:'Mega Ball',n:1,max:25}},
@@ -247,7 +247,7 @@ function abrirLoteria(nome){
   `<button data-grupo="${grupo}" data-num="${op?op[i-1]:i}">${op?op[i-1]:String(i).padStart(2,'0')}</button>`).join('');
  opcoes.className='loteria-areas';
  opcoes.innerHTML='<div class="area-principal"><div class="grade-numeros">'+grade('principal',r.max)+'</div></div>'+
-  (r.extra?`<div class="area-extra" hidden><div class="grupo-extra">${r.extra.nome}:</div><div class="grade-numeros">`+
+  (r.extra?`<div class="area-extra" hidden><div class="grupo-extra">Bola extra — ${r.extra.nome}:</div><div class="grade-numeros">`+
    grade('extra',r.extra.max,r.extra.opcoes)+'</div></div>':'');
  const btnAdd=document.getElementById('tela-adicionar');
  const atualizarBotao=()=>{const s=escolhidos();
