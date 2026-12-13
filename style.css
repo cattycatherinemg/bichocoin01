@@ -179,3 +179,6 @@ body{padding-top:76px}
 
 #tela-jogo{padding-bottom:320px}
 .bicho-nome{color:#ffd23f}
+
+#bandeiras button img{width:84px;height:auto;border-radius:10px;display:block;margin:0 auto}
+.ant{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}

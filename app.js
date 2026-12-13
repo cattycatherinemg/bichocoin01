@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=34').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=35').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -411,13 +411,14 @@ function renderModalidades(p){
    <div class="bola ${d[5]}">${d[2]}</div>
    <p class="bichinho">${d[3]||'&nbsp;'}</p><p class="paga">${T('paga')} ${d[4]}</p>
    <button data-jogo="${d[0]}">${T('apostar')}</button></div>`).join('');
- const ant=(p.dc4||{}).anteriores||[];
+ const ant=((p.dc4||{}).anteriores||[]).slice().reverse();
  document.getElementById('anteriores').innerHTML=ant.length?
   '<strong>'+T('anteriores')+':</strong>'+ant.map(x=>{
    const dz=x.milhar.slice(2),g=Math.ceil((+dz||100)/4);
-   return `<div class="ant"><span>${x.quando}</span>`+
+   return `<div class="ant">`+
     x.milhar.split('').map(n=>`<span class="mini-bola">${n}</span>`).join('')+
-    `<span>${imgBicho(g-1,'bicho-img-mini')} ${String(g).padStart(2,'0')} ${nomeBicho(g-1)}</span></div>`;}).join(''):'';
+    `<span>${imgBicho(g-1,'bicho-img-mini')} ${String(g).padStart(2,'0')} ${nomeBicho(g-1)}</span>`+
+    `<span>${x.quando}</span></div>`;}).join(''):'';
 }
 
 const INFO_I18N={
