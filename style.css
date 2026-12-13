@@ -185,3 +185,5 @@ body{padding-top:76px}
 
 .extra-fixa{position:sticky;bottom:196px;background:#0f3d2e;border:3px solid #ffd23f;border-radius:20px;padding:12px;margin:16px auto;max-width:760px;z-index:6}
 .grupo-extra{color:#ffd23f;font-weight:900;font-size:22px;text-align:center;margin-bottom:10px}
+
+.extra-fixa{position:static;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch}
