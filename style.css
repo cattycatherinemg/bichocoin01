@@ -300,3 +300,4 @@ body.claro .slogan{color:#0f5a2a}
 .paga-num{font-size:1.6em;font-weight:900;display:inline-block;animation:pulsoPremio 1.2s ease-in-out infinite}
 #tela-titulo{display:flex;align-items:center;justify-content:center;gap:12px}
 h1 .bandeira-bicho{display:inline-flex;vertical-align:middle;margin-right:12px}
+.previsao{display:block;font-size:34px;font-weight:900;color:#0a8a2a;margin-top:8px;animation:pulsoPremio .8s ease-in-out infinite}

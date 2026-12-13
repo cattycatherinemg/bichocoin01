@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=103').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=104').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -221,8 +221,11 @@ function abrirTela(modalidade){
   if(!escolha){document.getElementById('tela-escolha').textContent='Escolha primeiro 👆';return;}
   carrinho.push({jogo:`Bicho ${modalidade} ${escolha}`,valor:valorEscolhido});
   renderCarrinho();
-  document.getElementById('tela-escolha').textContent=
-   `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`;
+  const mult={Grupo:18,Dezena:60,Centena:600,Milhar:6000}[modalidade]||0;
+  document.getElementById('tela-escolha').innerHTML=
+   `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`+
+   (mult?`<span class="previsao">💰 Se acertar, você ganha R$ ${(valorEscolhido*mult).toLocaleString('pt-BR')}!</span>`:'');
+  setTimeout(()=>{const p=document.querySelector('.previsao');if(p)p.remove();},5000);
   const campo=document.querySelector('#tela-numero input');
   if(campo){campo.value='';escolha='';}
   fogos();somCaixa();piscarCarrinho();
