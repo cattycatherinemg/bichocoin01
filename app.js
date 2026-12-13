@@ -67,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=35').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=36').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -245,8 +245,8 @@ function abrirLoteria(nome){
  const grade=(grupo,max,op)=>Array.from({length:max},(_,i)=>i+1).map(i=>
   `<button data-grupo="${grupo}" data-num="${op?op[i-1]:i}">${op?op[i-1]:String(i).padStart(2,'0')}</button>`).join('');
  opcoes.innerHTML=grade('principal',r.max)+
-  (r.extra?`<div class="grupo-extra">${r.extra.nome}:</div>`+
-   grade('extra',r.extra.max,r.extra.opcoes):'');
+  (r.extra?`<div class="extra-fixa"><div class="grupo-extra">${r.extra.nome}:</div>`+
+   grade('extra',r.extra.max,r.extra.opcoes)+'</div>':'');
  tela.hidden=false;window.scrollTo(0,0);
  const escolhidos=()=>({
   p:[...opcoes.querySelectorAll('[data-grupo="principal"].sel')].map(x=>x.dataset.num),
@@ -269,6 +269,7 @@ function abrirLoteria(nome){
    return;}
   carrinho.push({jogo:nome+' '+s.p.join(' ')+(s.e.length?' + '+s.e.join(' '):''),valor});
   renderCarrinho();
+  opcoes.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
   document.getElementById('tela-escolha').textContent=
    '✅ Foi pro carrinho: '+nome+'. Pode jogar de novo ou voltar.';
  };
