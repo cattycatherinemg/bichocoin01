@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=62').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=63').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -555,7 +555,7 @@ document.getElementById('btn-enviar-link').onclick=async()=>{
  const aviso=document.getElementById('cadastro-aviso');
  if(!e.includes('@')){aviso.textContent='Digite um e-mail válido.';return;}
  aviso.textContent='Enviando...';
- const {ok}=await sb('/auth/v1/otp',{method:'POST',body:JSON.stringify({email:e,create_user:true,options:{email_redirect_to:'https://bichocoin.com/'}})});
+ const {ok}=await sb('/auth/v1/otp?redirect_to='+encodeURIComponent('https://bichocoin.com/'),{method:'POST',body:JSON.stringify({email:e,create_user:true})});
  aviso.textContent=ok?'📧 Link enviado para '+e+'. Abra seu e-mail e clique no link para completar o cadastro.':'Não consegui enviar agora. Tente de novo em instantes.';};
 document.getElementById('btn-completar').onclick=async()=>{
  const n=document.getElementById('cadastro-nick').value.trim(),s=document.getElementById('cadastro-senha').value;
@@ -580,5 +580,5 @@ document.getElementById('btn-esqueci').onclick=async()=>{
  const e=document.getElementById('login-email').value.trim();
  const aviso=document.getElementById('login-aviso');
  if(!e.includes('@')){aviso.textContent='Digite seu e-mail no campo acima e toque em Esqueci minha senha.';return;}
- await sb('/auth/v1/recover',{method:'POST',body:JSON.stringify({email:e,options:{redirect_to:'https://bichocoin.com/'}})});
+ await sb('/auth/v1/recover?redirect_to='+encodeURIComponent('https://bichocoin.com/'),{method:'POST',body:JSON.stringify({email:e})});
  aviso.textContent='📧 Se esse e-mail estiver cadastrado, enviamos um link para criar uma nova senha.';};
