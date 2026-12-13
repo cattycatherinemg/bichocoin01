@@ -84,7 +84,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=49').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=50').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -184,8 +184,8 @@ function abrirTela(modalidade){
   renderCarrinho();
   document.getElementById('tela-escolha').textContent=
    `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`;
-  const campo=document.getElementById('tela-numero');
-  if(campo&&!campo.hidden){campo.value='';escolha='';}
+  const campo=document.querySelector('#tela-numero input');
+  if(campo){campo.value='';escolha='';}
   fogos();
  };
 }
