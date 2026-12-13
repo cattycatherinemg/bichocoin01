@@ -93,7 +93,7 @@ function renderGrade(id,lista){
   const premio=1000+((l.nome.length*137)%8500);
   return `<div class="card"><h3 class="titulo-card">${l.nome}</h3><div class="bolas">${bolas}</div>
    <p class="ultimo-peq">Último resultado · ${(resultados[l.nome]||{}).quando||''}</p>
-   <p class="premio-grande">${fmt(premio)}</p><p class="premio-rotulo">${T('acumulado')}</p>
+   <div class="historico">${((resultados[l.nome]||{}).historico||[]).map(h=>`<div class="hist-item"><div class="bolas-mini">${h.nums.split(/\s+/).filter(x=>/^\d+$/.test(x)).map((n,i,arr)=>`<span class="bola-mini${i>=arr.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):'' }">${n}</span>`).join('')}</div><small>${h.quando}</small></div>`).join('')}</div><p class="premio-grande">${fmt(premio)}</p><p class="premio-rotulo">${T('acumulado')}</p>
    <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?T('encerradas'):T('apostar')}</button>
    <p class="relogio">Próximo sorteio<br>⏰ ${relogio(ms)}</p></div>`;
  }).join('');
@@ -104,15 +104,16 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=95').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=96').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
  // Powerball e Mega Millions ao vivo da base oficial de Nova York
- const ny=(id,nome,extra)=>fetch(`https://data.ny.gov/resource/${id}.json?$limit=1&$order=draw_date%20DESC`)
+ const ny=(id,nome,extra)=>fetch(`https://data.ny.gov/resource/${id}.json?$limit=3&$order=draw_date%20DESC`)
   .then(r=>r.json()).then(d=>{if(d[0]&&resultados[nome]){
    resultados[nome].nums=d[0].winning_numbers+(extra?(' + '+d[0][extra]):'');
    resultados[nome].quando=d[0].draw_date.slice(0,10).split('-').reverse().join('/');
+   resultados[nome].historico=d.slice(1,3).map(x=>({nums:x.winning_numbers+(extra?(' '+x[extra]):''),quando:x.draw_date.slice(0,10).split('-').reverse().join('/')}));
    renderTudo();}}).catch(()=>{});
  ny('d6yy-54nr','Powerball');ny('5xaw-6ayf','Mega Millions','mega_ball');
  // Loterias BR ao vivo via API de dados abertos compilados da Caixa
@@ -124,6 +125,12 @@ fetch('resultados.json?v=95').then(r=>r.json()).then(p=>{
    resultados[nome].nums=nums;
    resultados[nome].quando=d.data.split('-').reverse().join('/')+' · concurso '+d.concurso;
    if(d.estimativa_proximo)resultados[nome].acumulado=d.estimativa_proximo;
+   resultados[nome].historico=[];
+   [d.concurso-1,d.concurso-2].forEach(c=>fetch('https://loteria.superfacil.site/api/v1/'+id+'/concursos/'+c+'/')
+    .then(r=>r.json()).then(h=>{let hn=h.dezenas.map(n=>String(n).padStart(2,'0')).join(' ');
+     if(h.trevos)hn+=' '+h.trevos.map(n=>String(n).padStart(2,'0')).join(' ');
+     resultados[nome].historico.push({nums:hn,quando:h.data.split('-').reverse().join('/')});
+     resultados[nome].historico.sort((x,y)=>y.quando.localeCompare(x.quando));renderTudo();}).catch(()=>{}));
    renderTudo();}}).catch(()=>{});
  br('quina','Quina');br('megasena','Mega-Sena');br('diadesorte','Dia de Sorte');br('maismilionaria','+Milionária');
 }).catch(renderTudo);
