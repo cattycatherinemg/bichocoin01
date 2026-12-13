@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=92').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=93').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -111,6 +111,17 @@ fetch('resultados.json?v=92').then(r=>r.json()).then(p=>{
    resultados[nome].quando=d[0].draw_date.slice(0,10).split('-').reverse().join('/');
    renderTudo();}}).catch(()=>{});
  ny('d6yy-54nr','Powerball');ny('5xaw-6ayf','Mega Millions','mega_ball');
+ // Loterias BR ao vivo via API de dados abertos compilados da Caixa
+ const br=(id,nome)=>fetch('https://loteria.superfacil.site/api/v1/'+id+'/ultimo/')
+  .then(r=>r.json()).then(d=>{if(d&&d.dezenas&&resultados[nome]){
+   let nums=d.dezenas.map(n=>String(n).padStart(2,'0')).join(' ');
+   if(d.mes_da_sorte)nums+=' · '+d.mes_da_sorte;
+   if(d.trevos)nums+=' · trevos '+d.trevos.join(' e ');
+   resultados[nome].nums=nums;
+   resultados[nome].quando=d.data.split('-').reverse().join('/')+' · concurso '+d.concurso;
+   if(d.estimativa_proximo)resultados[nome].acumulado=d.estimativa_proximo;
+   renderTudo();}}).catch(()=>{});
+ br('quina','Quina');br('megasena','Mega-Sena');br('diadesorte','Dia de Sorte');br('maismilionaria','+Milionária');
 }).catch(renderTudo);
 setInterval(renderTudo,1000);
 // DC-4
