@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=69').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=70').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -245,10 +245,15 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
   '<button class="copiar" data-copiar="cod-carrinho">📋 Copiar código</button>'+
   '<canvas id="qr-exemplo" width="220" height="220"></canvas>'+
   '<p class="codigo-fatura" id="cod-fatura">'+fatura+'</p>'+
-  '<a class="copiar" style="display:inline-block;text-decoration:none" href="lightning:'+fatura+'">⚡ Abrir na carteira</a><br>'+'<button class="copiar" data-copiar="cod-fatura">📋 Copiar código da carteira</button>'+
+  '<button class="copiar" id="btn-carteiras">⚡ Abrir na carteira</button><div id="escolha-carteira" hidden>'+
+ '<p><strong>Escolha sua carteira:</strong></p>'+
+ [['Wallet of Satoshi','walletofsatoshi:'],['Phoenix','phoenix:'],['Zeus','zeusln:'],['Blink','blink:'],['Outra carteira','lightning:']]
+ .map(c=>'<a class="copiar" style="display:block;margin:8px auto;text-decoration:none;max-width:280px" href="'+c[1]+fatura+'">⚡ '+c[0]+'</a>').join('')+
+ '</div><br>'+'<button class="copiar" data-copiar="cod-fatura">📋 Copiar código da carteira</button>'+
   '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar esta fatura.</p>'+
   '<small>Exemplo ilustrativo. Na versão final, finalizar já abre sua carteira com valor e código preenchidos. Se demorar, sua aposta pode cair no próximo sorteio.</small>';
  desenharQR(document.getElementById('qr-exemplo'),fatura);
+ document.getElementById('btn-carteiras').addEventListener('click',()=>{document.getElementById('escolha-carteira').hidden=false;});
  document.getElementById('codigo-fechar').addEventListener('click',()=>{
   box.hidden=true;clearInterval(window._tempoPagar);});
  let restante=300;
