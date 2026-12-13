@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=101').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=102').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -181,18 +181,18 @@ function abrirTela(modalidade){
  const opcoes=document.getElementById('tela-opcoes');
  const numBox=document.getElementById('tela-numero');
  const input=document.getElementById('numero-input');
- document.getElementById('tela-titulo').textContent='🐾 Bicho — '+modalidade;
+ document.getElementById('tela-titulo').innerHTML='<span class="bandeira-bicho">Jogo<br>do Bicho</span> Bicho — '+modalidade;
  document.getElementById('tela-escolha').textContent='';
  opcoes.innerHTML='';opcoes.className='';numBox.hidden=true;
  document.getElementById('tela-adicionar').textContent=T('jogarCarrinho');
  if(modalidade==='Grupo'){
-  document.getElementById('tela-ajuda').textContent='Toque no bicho. Paga 18x.';
+  document.getElementById('tela-ajuda').innerHTML='Toque no bicho. Paga <span class="paga-num">18x</span>.';
   opcoes.className='grade-bichos';opcoes.innerHTML=BICHOS.map((b,i)=>
    `<button data-sel="${String(i+1).padStart(2,'0')} ${b}"><span class="bicho-nome">${nomeBicho(i)}</span>${imgBicho(i)}</button>`).join('');
  }else{
   const digitos=modalidade==='Dezena'?2:modalidade==='Centena'?3:4;
-  document.getElementById('tela-ajuda').textContent=
-   `Digite os ${digitos} números. Paga ${modalidade==='Dezena'?'60x':modalidade==='Centena'?'600x':'6000x'}.`;
+  document.getElementById('tela-ajuda').innerHTML=
+   `Digite os ${digitos} números. Paga <span class="paga-num">${modalidade==='Dezena'?'60x':modalidade==='Centena'?'600x':'6000x'}</span>.`;
   numBox.hidden=false;input.value='';input.maxLength=digitos;
   input.placeholder='0'.repeat(digitos);
   input.oninput=()=>{
@@ -318,7 +318,7 @@ function abrirLoteria(nome){
  document.getElementById('tela-numero').hidden=true;
  document.getElementById('tela-valores').hidden=true;
  document.getElementById('tela-titulo').textContent='🍀 '+nome;
- document.getElementById('tela-ajuda').textContent=
+ document.getElementById('tela-ajuda').innerHTML=
   `Escolha ${r.n} números${r.rotulo?' '+r.rotulo.toLowerCase():''}`+
   (r.extra?` e ${r.extra.n} ${r.extra.nome.toLowerCase()}`:'')+'.';
  document.getElementById('tela-escolha').textContent='';
@@ -338,7 +338,7 @@ function abrirLoteria(nome){
    const mostrarExtra=s.p.length>=r.n;
    areaExtra.hidden=!mostrarExtra;
    areaPrincipal.hidden=mostrarExtra;
-   if(mostrarExtra){document.getElementById('tela-ajuda').textContent=
+   if(mostrarExtra){document.getElementById('tela-ajuda').innerHTML=
     'Agora escolha '+r.extra.n+' '+r.extra.nome.toLowerCase()+' 👇';
     if(!window._extraAberta){window.scrollTo(0,0);window._extraAberta=true;}}
    else window._extraAberta=false;
