@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=76').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=77').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -601,3 +601,8 @@ document.getElementById('btn-sair').onclick=()=>{
  sbToken='';localStorage.removeItem('bc_token');localStorage.removeItem('bc_codigo');
  document.getElementById('btn-sair').hidden=true;
  elEntrada.hidden=true;elCad.hidden=true;elLogin.hidden=false;window.scrollTo(0,0);};
+// Codigo promocional salvo no aparelho
+(function(){const p=document.getElementById('promo');if(!p)return;
+ p.value=localStorage.getItem('bc_promo')||'';
+ p.addEventListener('input',()=>{const v=p.value.trim().toUpperCase();
+  if(v)localStorage.setItem('bc_promo',v);else localStorage.removeItem('bc_promo');});})();
