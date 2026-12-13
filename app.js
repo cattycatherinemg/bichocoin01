@@ -9,6 +9,15 @@ const TR={
 };
 const T=k=>(TR[LANG]||TR.pt)[k]||TR.pt[k]||k;
 const BICHOS=['Avestruz','Águia','Burro','Borboleta','Cachorro','Cabra','Carneiro','Camelo','Cobra','Coelho','Cavalo','Elefante','Galo','Gato','Jacaré','Leão','Macaco','Porco','Pavão','Peru','Touro','Tigre','Urso','Veado','Vaca'];
+const BICHOS_ARQ=['01-avestruz','02-aguia','03-burro','04-borboleta','05-cachorro','06-cabra','07-carneiro','08-camelo','09-cobra','10-coelho','11-cavalo','12-elefante','13-galo','14-gato','15-jacare','16-leao','17-macaco','18-porco','19-pavao','20-peru','21-touro','22-tigre','23-urso','24-veado','25-vaca'];
+const BICHOS_I18N={
+ en:['Ostrich','Eagle','Donkey','Butterfly','Dog','Goat','Ram','Camel','Snake','Rabbit','Horse','Elephant','Rooster','Cat','Alligator','Lion','Monkey','Pig','Peacock','Turkey','Bull','Tiger','Bear','Deer','Cow'],
+ es:['Avestruz','Águila','Burro','Mariposa','Perro','Cabra','Carnero','Camello','Serpiente','Conejo','Caballo','Elefante','Gallo','Gato','Caimán','León','Mono','Cerdo','Pavo real','Pavo','Toro','Tigre','Oso','Ciervo','Vaca'],
+ fr:['Autruche','Aigle','Âne','Papillon','Chien','Chèvre','Bélier','Chameau','Serpent','Lapin','Cheval','Éléphant','Coq','Chat','Alligator','Lion','Singe','Cochon','Paon','Dinde','Taureau','Tigre','Ours','Cerf','Vache'],
+ ja:['ダチョウ','ワシ','ロバ','チョウ','イヌ','ヤギ','ヒツジ','ラクダ','ヘビ','ウサギ','ウマ','ゾウ','ニワトリ','ネコ','ワニ','ライオン','サル','ブタ','クジャク','シチメンチョウ','ウシ（雄）','トラ','クマ','シカ','ウシ'],
+ zh:['鴕鳥','老鷹','驢','蝴蝶','狗','山羊','公羊','駱駝','蛇','兔子','馬','大象','公雞','貓','鱷魚','獅子','猴子','豬','孔雀','火雞','公牛','老虎','熊','鹿','牛']};
+const nomeBicho=i=>(BICHOS_I18N[LANG]||BICHOS)[i];
+const imgBicho=(i,cls)=>`<img class="${cls||'bicho-img'}" src="${BICHOS_IMG[i]}" alt="${nomeBicho(i)}" loading="lazy">`;
 const EMOJI=['🦩','🦅','🫏','🦋','🐶','🐐','🐏','🐪','🐍','🐰','🐎','🐘','🐓','🐱','🐊','🦁','🐒','🐷','🦚','🦃','🐂','🐯','🐻','🦌','🐄'];
 // dias: 0=dom ... 6=sáb ; hora no fuso do sorteio
 const LOTERIAS_BR=[
@@ -58,7 +67,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=32').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=33').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -123,7 +132,7 @@ function abrirTela(modalidade){
  if(modalidade==='Grupo'){
   document.getElementById('tela-ajuda').textContent='Toque no bicho. Paga 18x.';
   opcoes.className='grade-bichos';opcoes.innerHTML=BICHOS.map((b,i)=>
-   `<button data-sel="${String(i+1).padStart(2,'0')} ${b}">${EMOJI[i]}<br>${String(i+1).padStart(2,'0')} ${b}</button>`).join('');
+   `<button data-sel="${String(i+1).padStart(2,'0')} ${b}"><span class="bicho-nome">${nomeBicho(i)}</span>${imgBicho(i)}</button>`).join('');
  }else{
   const digitos=modalidade==='Dezena'?2:modalidade==='Centena'?3:4;
   document.getElementById('tela-ajuda').textContent=
@@ -393,8 +402,8 @@ function renderModalidades(p){
  const dezena=milhar.slice(2),grupo=Math.ceil((+dezena||100)/4);
  document.getElementById('dc-ultimo').textContent=T('ultimo')+': '+(p.dc4.quando||'');
  const dados=[
-  ['Grupo',T('grupo'),String(grupo).padStart(2,'0'),EMOJI[grupo-1]+' '+BICHOS[grupo-1],'18x',''],
-  ['Dezena',T('dezena'),dezena,EMOJI[grupo-1]+' '+BICHOS[grupo-1],'60x',''],
+  ['Grupo',T('grupo'),String(grupo).padStart(2,'0'),imgBicho(grupo-1,'bicho-img-pequena')+' '+nomeBicho(grupo-1),'18x',''],
+  ['Dezena',T('dezena'),dezena,imgBicho(grupo-1,'bicho-img-pequena')+' '+nomeBicho(grupo-1),'60x',''],
   ['Centena',T('centena'),milhar.slice(1),'','600x','larga'],
   ['Milhar',T('milhar'),milhar,'','6000x','larga']];
  document.getElementById('modalidades').innerHTML=dados.map(d=>
