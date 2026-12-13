@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=118').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=119').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -629,7 +629,7 @@ document.getElementById('btn-sair').onclick=()=>{
 document.getElementById('midia-btn').onclick=()=>document.getElementById('midia-tela').hidden=false;
 document.getElementById('midia-fechar').onclick=()=>document.getElementById('midia-tela').hidden=true;
 document.getElementById('proposta-btn').onclick=()=>{document.getElementById('midia-tela').hidden=true;document.getElementById('proposta-tela').hidden=false;
- const campo=document.getElementById('prop-nick');campo.value=localStorage.getItem('bc_codigo')||'';
+ const campo=document.getElementById('prop-nick');campo.value=localStorage.getItem('bc_codigo')||'0000';
  if(!campo.value&&sbToken){sb('/auth/v1/user').then(async({j})=>{
   const {j:p}=await sb('/rest/v1/perfis?select=codigo&id=eq.'+j.id);
   if(p&&p.length){campo.value=p[0].codigo;localStorage.setItem('bc_codigo',p[0].codigo);}});}};
