@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=68').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=69').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -245,7 +245,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
   '<button class="copiar" data-copiar="cod-carrinho">📋 Copiar código</button>'+
   '<canvas id="qr-exemplo" width="220" height="220"></canvas>'+
   '<p class="codigo-fatura" id="cod-fatura">'+fatura+'</p>'+
-  '<button class="copiar" data-copiar="cod-fatura">📋 Copiar código da carteira</button>'+
+  '<a class="copiar" style="display:inline-block;text-decoration:none" href="lightning:'+fatura+'">⚡ Abrir na carteira</a><br>'+'<button class="copiar" data-copiar="cod-fatura">📋 Copiar código da carteira</button>'+
   '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar esta fatura.</p>'+
   '<small>Exemplo ilustrativo. Na versão final, finalizar já abre sua carteira com valor e código preenchidos. Se demorar, sua aposta pode cair no próximo sorteio.</small>';
  desenharQR(document.getElementById('qr-exemplo'),fatura);
