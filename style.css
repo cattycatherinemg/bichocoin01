@@ -239,3 +239,5 @@ body{padding-top:76px}
  ul#carrinho li span:last-child{display:flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}
  ul#carrinho li input{width:48px!important}
 }
+
+.fogos{position:fixed;inset:0;pointer-events:none;z-index:999}
