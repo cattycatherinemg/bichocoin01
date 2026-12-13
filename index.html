@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BichoCoin.com — O Bicho sempre paga!</title>
 <meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
-<link rel="stylesheet" href="style.css?v=113">
+<link rel="stylesheet" href="style.css?v=114">
 </head>
 <body>
 <div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
@@ -37,7 +37,115 @@
   </div>
   <div id="cadastro-dados-box" hidden>
    <p class="ajuda">✅ E-mail confirmado! Agora complete:</p>
-   <label>Nickname (você precisa estar logado)<input id="prop-nick" readonly placeholder="Entre no site primeiro"></label>
+   <label>Nickname (apelido)<input id="cadastro-nick" type="text" placeholder="Ex.: Sortudo123"></label>
+   <label>E-mail<input id="cadastro-email2" type="email" readonly></label>
+   <label>Crie uma senha<input id="cadastro-senha" type="password" placeholder="••••••••"></label>
+   <button id="btn-completar">Completar cadastro</button>
+  </div>
+  <button id="btn-voltar-login" class="link-pequeno">⬅ Voltar</button>
+  <p id="cadastro-aviso"></p>
+  <div id="cadastro-sucesso" hidden>
+   <p style="font-size:44px;margin:6px">🎉</p>
+   <p><strong>Cadastro confirmado!</strong></p>
+   <p>Seu número de usuário é<br><strong id="numero-usuario" style="font-size:30px"></strong></p>
+   <p class="ajuda">Enviamos um e-mail de confirmação com esse número. Guarde bem!</p>
+   <button id="btn-ir-site">Ir para o site ➜</button>
+  </div>
+ </section>
+ <section id="entrada" hidden>
+    <button class="botao-categoria" data-pagina="bicho"><span class="bandeira-bicho">Jogo<br>do Bicho</span><span>Jogo do Bicho</span></button>
+    <button class="botao-categoria" data-pagina="br"><img src="https://flagcdn.com/w160/br.png" alt=""><span>Loterias do Brasil</span></button>
+    <button class="botao-categoria" data-pagina="us"><img src="https://flagcdn.com/w160/us.png" alt=""><span>Loterias Americanas</span></button>
+  </section>
+  <div id="pagina-bicho" hidden><button class="voltar-entrada">⬅ Voltar</button>
+  <section class="destaque">
+    <h1><span class="bandeira-bicho">Jogo<br>do Bicho</span> JOGO DO BICHO</h1>
+    <p class="fonte">Resultado oficial: <a href="https://dclottery.com/games/dc-4" target="_blank" rel="noopener">DC-4 · Washington DC (EUA)</a> · 3x ao dia</p>
+    <p class="ultimo" id="dc-ultimo"></p>
+    
+    <div class="modalidades" id="modalidades"></div>
+    <div id="anteriores"></div>
+    <p class="contador">Próximo sorteio do bicho em <strong id="dc-contador">--:--:--</strong></p>
+  </section></div>
+
+  <div id="pagina-br" hidden><button class="voltar-entrada">⬅ Voltar</button>
+  <h2><img class="bandeira-titulo" src="https://flagcdn.com/w80/br.png" alt=""> <span data-i18n="lotbr">LOTERIAS BRASILEIRAS</span></h2>
+  <section class="grade" id="loterias-br"></section></div>
+
+  <div id="pagina-us" hidden><button class="voltar-entrada">⬅ Voltar</button>
+  <h2><img class="bandeira-titulo" src="https://flagcdn.com/w80/us.png" alt=""> <span data-i18n="lotus">LOTERIAS AMERICANAS</span></h2>
+  <section class="grade" id="loterias-us"></section></div>
+
+  <section class="apostar" id="tela-carrinho" hidden><button id="carrinho-fechar">✕ Sair do carrinho</button>
+    <h2>🛒 Seu carrinho</h2>
+    <ul id="carrinho"><li class="vazio">Nenhuma aposta ainda. Toque num jogo acima.</li></ul>
+    <p class="total">Total: <strong id="total">R$ 0</strong></p>
+    
+    <label class="promo">Código promocional (opcional)
+      <input id="promo" type="text" placeholder="Ex.: AB1" maxlength="3" autocomplete="off">
+      <small>Com código, você entra no sorteio dos influenciadores mesmo se perder.</small>
+    </label>
+    <button id="finalizar">Finalizar e pagar ⚡</button>
+    <p id="codigo-carrinho" hidden></p>
+    <p class="nota" id="nota">Pagamento via Lightning Network, na sua carteira. Em breve.</p><div id="area-qr-carrinho" hidden></div>
+  </section>
+
+  <footer><p>© 2026 BichoCoin.com™ · Versão 1.0 · Todos os direitos reservados</p></footer>
+</main>
+<div id="tela-jogo" hidden>
+  <button id="voltar">⬅ Voltar</button>
+  <h2 id="tela-titulo"></h2>
+  <p id="tela-ajuda"></p>
+  <div id="tela-opcoes"></div>
+  <div id="tela-numero" hidden>
+    <input id="numero-input" inputmode="numeric" autocomplete="off">
+  </div>
+  <p id="previsao-box"></p>
+  <div id="rodape-aposta">
+    <div id="tela-valores" hidden>
+      <p>Quanto quer apostar?</p>
+      <div id="valores-presets"></div>
+    </div>
+    <p id="tela-escolha"></p>
+    <button id="tela-adicionar">Jogar pro carrinho 🛒</button>
+  </div>
+</div>
+<button id="aba-cortina" title="Abrir menu">☰<span>MENU</span></button>
+<div id="cortina-fundo" hidden></div>
+<nav id="cortina">
+  <button id="cortina-fechar">✕</button>
+  <h2>🎲 BichoCoin</h2>
+  <button data-info="bicho">🐾 Como jogar no Jogo do Bicho</button>
+  <button data-info="loterias">🍀 Como jogar nas loterias</button>
+  <button data-info="premio">🏆 Como você recebe o prêmio</button>
+  <button data-info="influenciador">🎁 Código do influenciador</button>
+  <button data-info="regras">📜 Regras do jogo</button>
+    <button data-info="somos">👋 Quem somos</button>
+<button id="midia-btn">📣 Mídia</button>
+<button id="idiomas-btn">🌐 Idioma / Language</button>
+</nav>
+<div id="info" hidden>
+  <button id="info-fechar">✕</button>
+  <h2 id="info-titulo"></h2>
+  <div id="info-texto"></div>
+</div>
+<div id="midia-tela" hidden>
+  <button id="midia-fechar">✕</button>
+  <h2>📣 Mídia</h2>
+  <a class="midia-link" href="#" target="_blank" rel="noopener">▶️ YouTube</a>
+  <a class="midia-link" href="#" target="_blank" rel="noopener">📘 Facebook</a>
+  <a class="midia-link" href="#" target="_blank" rel="noopener">📸 Instagram</a>
+  <a class="midia-link" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="midia-link" href="#" target="_blank" rel="noopener">✈️ Telegram</a>
+  <a class="midia-link" href="mailto:dicas@bichocoin.com">💡 Dicas e sugestões</a>
+  <button id="proposta-btn" class="midia-link destaque">🎁 Cadastro de influenciador</button><p class="midia-rodape">dicas@bichocoin.com<br>© 2026 BichoCoin.com™ · Todos os direitos reservados</p>
+</div>
+<div id="proposta-tela" hidden>
+  <button id="proposta-fechar">✕</button>
+  <h2>🎁 Seja nosso divulgador!</h2>
+  <p>Divulgue o BichoCoin e ganhe porcentagem de todas as apostas feitas com o seu código. Parte do seu ganho ainda forma um sorteio para os seus seguidores que apostaram e não ganharam!</p>
+  <p>Seu código tem <strong>3 caracteres</strong> (letras e/ou números). Ex.: RIO, R10, AB1. Sugira 5 opções, na ordem da sua preferência — aprovando, você recebe a primeira que estiver livre, junto com o contrato.</p>
+  <label>Nickname (você precisa estar logado)<input id="prop-nick" readonly placeholder="Entre no site primeiro"></label>
   <label>E-mail de contato<input id="prop-email" type="email"></label>
   <p><strong>5 sugestões de código</strong> (3 caracteres cada)</p>
   <div class="codigos5">
@@ -68,7 +176,7 @@
     <button data-lang="zh" title="繁體中文"><img src="https://flagcdn.com/w160/tw.png" alt=""></button>
   </div>
 </div>
-<script src="bichinhos.js?v=113"></script>
-<script src="logo.js?v=113"></script><script src="app.js?v=113"></script>
+<script src="bichinhos.js?v=114"></script>
+<script src="logo.js?v=114"></script><script src="app.js?v=114"></script>
 </body>
 </html>
