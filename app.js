@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=80').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=81').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -240,11 +240,11 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
  const codigo=(codigoUsuario?codigoUsuario+'-':'')+codigoRecibo+'-'+(promo?promo.slice(0,3):'XXX');
  const box=document.getElementById('codigo-carrinho');
  box.hidden=false;
- const fatura='lnurlp://demo.lnbits.com/lnurlp/RTtsTi';
+ const fatura='LNURL1DP68GURN8GHJ7ER9D4HJUMRWVF5HGUEWVDHK6TMVDE6HYMRS9AF9GARN235S3H9F7A';
  box.innerHTML='<button id="codigo-fechar">✕</button><strong>Como quer pagar?</strong>'+
   '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar.</p>'+
   '<button class="copiar" id="btn-ver-qr" style="display:block;margin:10px auto;max-width:300px">📷 QR Code</button>'+
-  [['Wallet of Satoshi','walletofsatoshi:','🟡'],['Phoenix','phoenix:','🔥'],['Zeus','zeusln:','⚡'],['Blink','blink:','👁️'],['Outra carteira','lightning:','👛']]
+  [['Wallet of Satoshi','lightning:','🟡'],['Phoenix','phoenix:','🔥'],['Zeus','zeusln:','⚡'],['Blink','blink:','👁️'],['Outra carteira','lightning:','👛']]
   .map(c=>'<a class="copiar escolha-carteira" style="display:block;margin:8px auto;text-decoration:none;max-width:300px" href="'+c[1]+fatura+'">'+c[2]+' '+c[0]+'</a>').join('');
  const areaQR=document.getElementById('area-qr-carrinho');
  areaQR.hidden=true;
