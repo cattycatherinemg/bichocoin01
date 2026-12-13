@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=105').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=106').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -225,7 +225,7 @@ function abrirTela(modalidade){
   document.getElementById('tela-escolha').textContent=
    `✅ Foi pro carrinho: ${modalidade} ${escolha} · R$ ${valorEscolhido}. Pode jogar de novo ou voltar.`;
   document.getElementById('previsao-box').innerHTML=
-   mult?`<span class="previsao">💰 Se acertar, você ganha R$ ${(valorEscolhido*mult).toLocaleString('pt-BR')}!</span>`:'';
+   mult?`<span class="previsao">💰 Acertou, ganhou R$ ${(valorEscolhido*mult).toLocaleString('pt-BR')}!</span>`:'';
   setTimeout(()=>{document.getElementById('previsao-box').innerHTML='';},5000);
   const campo=document.querySelector('#tela-numero input');
   if(campo){campo.value='';escolha='';}
