@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=115').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=116').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -636,7 +636,7 @@ document.getElementById('prop-enviar').onclick=()=>{
  email=document.getElementById('prop-email').value.trim(),
  cod=[...document.querySelectorAll('.prop-codigo')].map(i=>i.value.trim()).filter(Boolean).join(','),
  redes=[...document.querySelectorAll('.prop-rede')].map(i=>i.value.trim()).filter(Boolean).join(',');
- document.getElementById('prop-aviso').textContent=(!nick||!email||!cod||!redes)?
-  'Preencha todos os campos 👆':
+ document.getElementById('prop-aviso').textContent=(!nick||!cod||!redes)?
+  'Preencha código, sugestões e redes 👆':
   '✅ Proposta enviada para análise! Aprovando, você recebe seu código e o contrato por e-mail.';
 };
