@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=59').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=60').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -507,3 +507,27 @@ const INFO_I18N={
   Object.values(paginas).forEach(id=>document.getElementById(id).hidden=true);
   document.getElementById('entrada').hidden=false;window.scrollTo(0,0);});
 })();
+
+// Login/cadastro (teste visual, sem Supabase ainda)
+const elLogin=document.getElementById('tela-login'),elCad=document.getElementById('tela-cadastro'),elEntrada=document.getElementById('entrada');
+function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;window.scrollTo(0,0);}
+document.getElementById('btn-pular').onclick=mostrarEntrada;
+document.getElementById('btn-entrar').onclick=()=>{
+ const e=document.getElementById('login-email').value.trim(),s=document.getElementById('login-senha').value;
+ document.getElementById('login-aviso').textContent=(e&&s)?'✅ (teste) Login aceito, bem-vindo!':'Preencha e-mail e senha.';
+ if(e&&s)setTimeout(mostrarEntrada,700);};
+document.getElementById('btn-novo-usuario').onclick=()=>{elLogin.hidden=true;elCad.hidden=false;window.scrollTo(0,0);};
+document.getElementById('btn-voltar-login').onclick=()=>{elCad.hidden=true;elLogin.hidden=false;};
+document.getElementById('btn-enviar-link').onclick=()=>{
+ const e=document.getElementById('cadastro-email').value.trim();
+ if(!e.includes('@')){document.getElementById('cadastro-aviso').textContent='Digite um e-mail válido.';return;}
+ document.getElementById('cadastro-aviso').textContent='📧 (teste) Link enviado para '+e+' — simulando o clique no link...';
+ setTimeout(()=>{document.getElementById('cadastro-email-box').hidden=true;
+  document.getElementById('cadastro-dados-box').hidden=false;
+  document.getElementById('cadastro-email2').value=e;
+  document.getElementById('cadastro-aviso').textContent='';},1200);};
+document.getElementById('btn-completar').onclick=()=>{
+ const n=document.getElementById('cadastro-nick').value.trim(),s=document.getElementById('cadastro-senha').value;
+ if(!n||!s){document.getElementById('cadastro-aviso').textContent='Preencha nickname e senha.';return;}
+ document.getElementById('cadastro-aviso').textContent='🎉 (teste) Cadastro completo, '+n+'! Bem-vindo ao BichoCoin.';
+ setTimeout(mostrarEntrada,1200);};

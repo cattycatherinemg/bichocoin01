@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BichoCoin.com — O Bicho sempre paga!</title>
 <meta name="description" content="Jogo do Bicho e loterias com resultados oficiais. Conceito em estudo.">
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=60">
 </head>
 <body>
 <div id="barra-carrinho">🛒 <span id="barra-itens">0 apostas</span> · <strong id="barra-total">R$ 0</strong>
@@ -17,7 +17,34 @@
 </header>
 
 <main>
-  <section id="entrada">
+  
+ <section id="tela-login">
+  <h2>Entrar</h2>
+  <label>E-mail<input id="login-email" type="email" placeholder="seu@email.com"></label>
+  <label>Senha<input id="login-senha" type="password" placeholder="••••••••"></label>
+  <button id="btn-entrar">Entrar</button>
+  <button id="btn-novo-usuario" class="link-pequeno">Novo usuário? Cadastre-se</button>
+  <button id="btn-pular" class="link-pequeno">Pular e ir para o site ➜</button>
+  <p id="login-aviso"></p>
+ </section>
+ <section id="tela-cadastro" hidden>
+  <h2>Novo cadastro</h2>
+  <div id="cadastro-email-box">
+   <label>Seu e-mail<input id="cadastro-email" type="email" placeholder="seu@email.com"></label>
+   <button id="btn-enviar-link">Enviar link de confirmação 📧</button>
+   <p class="ajuda">Vamos enviar um link para o seu e-mail. Clique nele para confirmar e completar o cadastro.</p>
+  </div>
+  <div id="cadastro-dados-box" hidden>
+   <p class="ajuda">✅ E-mail confirmado! Agora complete:</p>
+   <label>Nickname (apelido)<input id="cadastro-nick" type="text" placeholder="Ex.: Sortudo123"></label>
+   <label>E-mail<input id="cadastro-email2" type="email" readonly></label>
+   <label>Crie uma senha<input id="cadastro-senha" type="password" placeholder="••••••••"></label>
+   <button id="btn-completar">Completar cadastro</button>
+  </div>
+  <button id="btn-voltar-login" class="link-pequeno">⬅ Voltar</button>
+  <p id="cadastro-aviso"></p>
+ </section>
+ <section id="entrada" hidden>
     <button class="botao-categoria" data-pagina="bicho"><span class="bandeira-bicho">Jogo<br>do Bicho</span><span>Jogo do Bicho</span></button>
     <button class="botao-categoria" data-pagina="br"><img src="https://flagcdn.com/w160/br.png" alt=""><span>Loterias do Brasil</span></button>
     <button class="botao-categoria" data-pagina="us"><img src="https://flagcdn.com/w160/us.png" alt=""><span>Loterias Americanas</span></button>
@@ -103,7 +130,7 @@
     <button data-lang="zh" title="繁體中文"><img src="https://flagcdn.com/w160/tw.png" alt=""></button>
   </div>
 </div>
-<script src="bichinhos.js?v=59"></script>
-<script src="logo.js?v=59"></script><script src="app.js?v=59"></script>
+<script src="bichinhos.js?v=60"></script>
+<script src="logo.js?v=60"></script><script src="app.js?v=60"></script>
 </body>
 </html>
