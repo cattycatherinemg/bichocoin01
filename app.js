@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=65').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=66').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -519,7 +519,7 @@ const SB_URL='https://fbxlpbhiswdqjfpmaxzk.supabase.co';
 const SB_KEY='sb_publishable_-LGaXkVJq0KYvSKFN5dWXQ_0GLv4Z4i';
 const elLogin=document.getElementById('tela-login'),elCad=document.getElementById('tela-cadastro'),elEntrada=document.getElementById('entrada');
 let sbToken=localStorage.getItem('bc_token')||'';
-function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;window.scrollTo(0,0);}
+function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;document.getElementById('btn-sair').hidden=!sbToken;window.scrollTo(0,0);}
 async function sb(path,opts={}){
  const r=await fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,'Content-Type':'application/json',...(sbToken?{Authorization:'Bearer '+sbToken}:{}),...(opts.headers||{})}});
  const t=await r.text();let j={};try{j=JSON.parse(t)}catch(e){}
@@ -588,3 +588,10 @@ document.getElementById('btn-esqueci').onclick=async()=>{
  if(!e.includes('@')){aviso.textContent='Digite seu e-mail no campo acima e toque em Esqueci minha senha.';return;}
  await sb('/auth/v1/recover?redirect_to='+encodeURIComponent('https://bichocoin.com/'),{method:'POST',body:JSON.stringify({email:e})});
  aviso.textContent='📧 Se esse e-mail estiver cadastrado, enviamos um link para criar uma nova senha.';};
+
+// Sessao salva: se ja entrou neste aparelho, vai direto pro site
+if(sbToken&&!location.hash.includes('access_token')){mostrarEntrada();}
+document.getElementById('btn-sair').onclick=()=>{
+ sbToken='';localStorage.removeItem('bc_token');localStorage.removeItem('bc_codigo');
+ document.getElementById('btn-sair').hidden=true;
+ elEntrada.hidden=true;elCad.hidden=true;elLogin.hidden=false;window.scrollTo(0,0);};
