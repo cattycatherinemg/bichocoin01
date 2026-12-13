@@ -104,7 +104,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=111').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=112').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -261,7 +261,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{const ge
  if(!codigoUsuario&&typeof sb==='function'&&sbToken){
   try{const {j:user}=await sb('/auth/v1/user');
    const {j:perfil}=await sb('/rest/v1/perfis?select=codigo&id=eq.'+user.id);
-   if(perfil&&perfil[0]){codigoUsuario=perfil[0].codigo;localStorage.setItem('bc_codigo',codigoUsuario);}}catch(e){}}
+   if(perfil&&perfil[0]){codigoUsuario=perfil[0].codigo;localStorage.setItem('bc_nickname',p.nickname||'');localStorage.setItem('bc_codigo',codigoUsuario);}}catch(e){}}
  const codigoRecibo=Math.random().toString(36).slice(2,7).toUpperCase();
  const codigo=(codigoUsuario?codigoUsuario+'-':'')+codigoRecibo+'-'+(promo?promo.slice(0,3):'XXX');
  const box=document.getElementById('codigo-carrinho');
@@ -628,13 +628,14 @@ document.getElementById('btn-sair').onclick=()=>{
 
 document.getElementById('midia-btn').onclick=()=>document.getElementById('midia-tela').hidden=false;
 document.getElementById('midia-fechar').onclick=()=>document.getElementById('midia-tela').hidden=true;
-document.getElementById('proposta-btn').onclick=()=>{document.getElementById('midia-tela').hidden=true;document.getElementById('proposta-tela').hidden=false;};
+document.getElementById('proposta-btn').onclick=()=>{document.getElementById('midia-tela').hidden=true;document.getElementById('proposta-tela').hidden=false;
+ document.getElementById('prop-nick').value=localStorage.getItem('bc_nickname')||'';};
 document.getElementById('proposta-fechar').onclick=()=>document.getElementById('proposta-tela').hidden=true;
 document.getElementById('prop-enviar').onclick=()=>{
  const nick=document.getElementById('prop-nick').value.trim(),
  email=document.getElementById('prop-email').value.trim(),
- cod=document.getElementById('prop-codigos').value.trim(),
- redes=document.getElementById('prop-redes').value.trim();
+ cod=[...document.querySelectorAll('.prop-codigo')].map(i=>i.value.trim()).filter(Boolean).join(','),
+ redes=[...document.querySelectorAll('.prop-rede')].map(i=>i.value.trim()).filter(Boolean).join(',');
  document.getElementById('prop-aviso').textContent=(!nick||!email||!cod||!redes)?
   'Preencha todos os campos 👆':
   '✅ Proposta enviada para análise! Aprovando, você recebe seu código e o contrato por e-mail.';
