@@ -1,17 +1,17 @@
 {
- "atualizado": "2026-12-12",
+ "atualizado": "2026-12-13",
  "dc4": {
-  "milhar": "7584",
-  "quando": "12/12/2026 · meio-dia ET",
+  "milhar": "3314",
+  "quando": "12/12/2026 · 23h30 ET",
   "fonte": "https://dclottery.com/games/dc-4",
   "anteriores": [
    {
-    "milhar": "7346",
-    "quando": "11/12/2026 · 23h30 ET"
+    "milhar": "7584",
+    "quando": "12/12/2026 · 13h50 ET"
    },
    {
-    "milhar": "4097",
-    "quando": "11/12/2026 · 19h50 ET"
+    "milhar": "2633",
+    "quando": "12/12/2026 · 19h50 ET"
    }
   ]
  },
@@ -41,8 +41,8 @@
    "fonte": "https://loterias.caixa.gov.br/Paginas/Mais-Milionaria.aspx"
   },
   "Powerball": {
-   "nums": "11 19 46 47 60 + 05",
-   "quando": "09/12/2026",
+   "nums": "19 33 51 54 55 + 25",
+   "quando": "12/12/2026",
    "acumulado": 20000000,
    "fonte": "https://www.powerball.com/"
   },
@@ -53,8 +53,8 @@
    "fonte": "https://www.megamillions.com/"
   },
   "Lotto America": {
-   "nums": "02 05 09 26 29 + estrela 06",
-   "quando": "09/12/2026",
+   "nums": "15 26 44 46 50 + estrela 06",
+   "quando": "12/12/2026",
    "acumulado": 3000000,
    "fonte": "https://www.lottoamerica.com/"
   },
