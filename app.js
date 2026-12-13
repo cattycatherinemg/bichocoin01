@@ -100,7 +100,7 @@ document.getElementById('modalidades').innerHTML=
  `<div class="modalidade" data-jogo="${m}"><h3>${m}</h3><div class="bola">–</div>
   <p class="bichinho">&nbsp;</p><p class="paga">carregando…</p>
   <button data-jogo="${m}">Apostar</button></div>`).join('');
-fetch('resultados.json?v=79').then(r=>r.json()).then(p=>{
+fetch('resultados.json?v=80').then(r=>r.json()).then(p=>{
  resultados=p.loterias||{};
  renderModalidades(p);
  renderTudo();
@@ -240,7 +240,7 @@ document.getElementById('finalizar').addEventListener('click',async()=>{
  const codigo=(codigoUsuario?codigoUsuario+'-':'')+codigoRecibo+'-'+(promo?promo.slice(0,3):'XXX');
  const box=document.getElementById('codigo-carrinho');
  box.hidden=false;
- const fatura='lnbc'+total+'exemplo-falso-'+codigo.toLowerCase()+'-bichocoin-conceito';
+ const fatura='lnurlp://demo.lnbits.com/lnurlp/RTtsTi';
  box.innerHTML='<button id="codigo-fechar">✕</button><strong>Como quer pagar?</strong>'+
   '<p class="aviso-tempo">⏰ Você tem <span id="tempo-pagar">05:00</span> para pagar.</p>'+
   '<button class="copiar" id="btn-ver-qr" style="display:block;margin:10px auto;max-width:300px">📷 QR Code</button>'+
