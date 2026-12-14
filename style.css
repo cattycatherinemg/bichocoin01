@@ -416,3 +416,5 @@ body.tema-mac .midia-link.destaque{background:#1d1d1f;color:#fff}
 body.tema-mac #prop-enviar{background:#1d1d1f}
 body.tema-mac .bandeira-bicho{color:#3a3a3c}
 body.tema-mac input{border-color:#d2d2d7!important}
+
+body.tema-mac::before{content:none!important;display:none!important}
