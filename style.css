@@ -418,3 +418,25 @@ body.tema-mac .bandeira-bicho{color:#3a3a3c}
 body.tema-mac input{border-color:#d2d2d7!important}
 
 body.tema-mac::before{content:none!important;display:none!important}
+
+
+/* ===== TEMA MAC v125 — lista um embaixo do outro, circulos, sem imagens ===== */
+body.tema-mac img{display:none!important}
+body.tema-mac .grade,body.tema-mac .modalidades{display:flex;flex-direction:column;gap:0}
+body.tema-mac .card,body.tema-mac .modalidade{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:0;border-bottom:1px solid #e3e3e9;border-radius:0;padding:26px 16px;box-shadow:none}
+body.tema-mac .card:first-child,body.tema-mac .modalidade:first-child{border-radius:20px 20px 0 0}
+body.tema-mac .card:last-child,body.tema-mac .modalidade:last-child{border-radius:0 0 20px 20px;border-bottom:0}
+body.tema-mac .card::before,body.tema-mac .modalidade::before{content:"";width:72px;height:72px;border-radius:50%;background:#1d1d1f;margin-bottom:14px}
+body.tema-mac .titulo-card,body.tema-mac .modalidade h3{font-size:26px;font-weight:800;color:#1d1d1f;letter-spacing:-.4px;background:transparent}
+body.tema-mac .card p,body.tema-mac .modalidade .paga{color:#6e6e73;font-weight:400}
+body.tema-mac .card button,body.tema-mac .modalidade button{width:min(320px,90%);padding:14px;font-size:19px;margin-top:10px}
+body.tema-mac .botao-categoria{border-radius:20px}
+body.tema-mac .botao-categoria::before{content:"";flex:0 0 56px;width:56px;height:56px;border-radius:50%;background:#1d1d1f}
+body.tema-mac .bandeira-bicho{display:none}
+body.tema-mac #cortina button[data-info],body.tema-mac #cortina #midia-btn,body.tema-mac #idiomas-btn{border:0;border-bottom:1px solid #e3e3e9;border-radius:0;background:transparent;padding:18px 6px;font-size:19px}
+body.tema-mac #cortina h2{font-size:30px;font-weight:800;letter-spacing:-.5px}
+body.tema-mac h2{font-weight:800;letter-spacing:-.4px}
+body.tema-mac .destaque{border:0;box-shadow:none;background:transparent;padding:10px 0}
+body.tema-mac .modalidade .bola{display:none}
+body.tema-mac #tela-opcoes.grade-bichos button::before{content:"";width:64px;height:64px;border-radius:50%;background:#1d1d1f;display:block;margin:0 auto 6px}
+body.tema-mac .bicho-nome{font-weight:700}
