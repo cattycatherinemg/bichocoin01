@@ -440,3 +440,5 @@ body.tema-mac .destaque{border:0;box-shadow:none;background:transparent;padding:
 body.tema-mac .modalidade .bola{display:none}
 body.tema-mac #tela-opcoes.grade-bichos button::before{content:"";width:64px;height:64px;border-radius:50%;background:#1d1d1f;display:block;margin:0 auto 6px}
 body.tema-mac .bicho-nome{font-weight:700}
+
+.oculto{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
