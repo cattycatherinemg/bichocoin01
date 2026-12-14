@@ -571,6 +571,7 @@ async function sb(path,opts={}){
   });}
 })();
 document.getElementById('btn-pular').onclick=()=>{localStorage.setItem('bc_codigo','0000');mostrarEntrada();};
+document.getElementById('btn-tema-mac').onclick=()=>{document.body.classList.add('tema-mac');localStorage.setItem('bc_codigo','0000');mostrarEntrada();};
 document.getElementById('btn-entrar').onclick=async()=>{
  const e=document.getElementById('login-email').value.trim(),s=document.getElementById('login-senha').value;
  const aviso=document.getElementById('login-aviso');
