@@ -339,3 +339,44 @@ body.tema-mac #rodape-aposta #tela-escolha{color:#0f5a2a}
 body.tema-mac .link-pequeno{color:#0f5a2a}
 body.tema-mac footer{color:#555}
 @media(max-width:640px){body.tema-mac::before{top:62px;width:96vw}body.tema-mac header,body.tema-mac main{margin:10px 8px}}
+
+
+/* ===== TEMA MAC v122 — aplicativo Mac de verdade, sem cara do tema antigo ===== */
+body.tema-mac{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:linear-gradient(160deg,#2f5d8a,#6fa8cf 50%,#b9d9ec)}
+body.tema-mac header,body.tema-mac main{background:rgba(250,250,252,.98);border-radius:12px}
+body.tema-mac .titulo-card{background:transparent;color:#1d1d1f;font-size:24px;font-weight:800;letter-spacing:-.3px}
+body.tema-mac .card{border:1px solid #e3e3e9;border-top:1px solid #e3e3e9;border-radius:16px;background:#fff}
+body.tema-mac .card button,body.tema-mac .modalidade button{background:#0071e3;color:#fff;border-radius:980px;font-weight:600}
+body.tema-mac .premio-grande,body.tema-mac .card p.premio-grande{color:#1d1d1f;text-shadow:none;animation:none;font-weight:800}
+body.tema-mac .previsao,body.tema-mac .paga-num{animation:none;color:#248a3d}
+body.tema-mac .bola-num{background:#f5f5f7;border:1px solid #d2d2d7;color:#1d1d1f}
+body.tema-mac .bola-num.vermelha{background:#ff3b30;color:#fff;border-color:#ff3b30}
+body.tema-mac .bola-num.verde{background:#34c759;color:#fff;border-color:#34c759}
+body.tema-mac .historico .hist-item{background:#f5f5f7}
+body.tema-mac .modalidade{background:#fff;color:#1d1d1f;border:1px solid #e3e3e9}
+body.tema-mac .modalidade .bola{background:#f5f5f7;color:#1d1d1f;border:1px solid #d2d2d7}
+body.tema-mac .modalidade .paga{color:#6e6e73}
+body.tema-mac .destaque{background:#fff;border:1px solid #e3e3e9}
+body.tema-mac .contador strong{color:#ff3b30}
+body.tema-mac #anteriores .mini-bola{background:#f5f5f7;color:#1d1d1f;border:1px solid #d2d2d7}
+body.tema-mac #barra-finalizar{background:#0071e3;color:#fff;border-radius:980px}
+body.tema-mac #barra-ver{border-radius:980px}
+body.tema-mac #voltar,body.tema-mac .voltar-entrada{background:rgba(255,255,255,.9);color:#0071e3;border-radius:980px;font-weight:600}
+body.tema-mac #tela-opcoes button{background:#fff;border:1px solid #e3e3e9;border-radius:14px;color:#1d1d1f}
+body.tema-mac #tela-opcoes button.sel{background:#e8f2fd;outline:2px solid #0071e3;border-color:#0071e3}
+body.tema-mac #tela-opcoes .grade-numeros button{border-radius:50%}
+body.tema-mac #tela-opcoes .area-extra .grade-numeros button{background:#ff3b30;color:#fff}
+body.tema-mac #tela-opcoes .area-extra .grade-numeros button.sel{background:#0071e3}
+body.tema-mac .area-extra{background:rgba(255,255,255,.92);border:1px solid #e3e3e9}
+body.tema-mac .grupo-extra{color:#1d1d1f}
+body.tema-mac .bicho-nome{color:#1d1d1f}
+body.tema-mac #numero-input{border:2px solid #d2d2d7;border-radius:12px;background:#fff;color:#1d1d1f}
+body.tema-mac #valores-presets button{background:#f5f5f7;color:#1d1d1f;border:1px solid #d2d2d7;border-radius:980px}
+body.tema-mac #valores-presets button.sel{background:#0071e3;color:#fff;border-color:#0071e3}
+body.tema-mac #rodape-aposta #tela-adicionar{background:#0071e3;color:#fff;border-radius:980px;font-weight:700}
+body.tema-mac #finalizar{background:#0071e3;border-radius:980px}
+body.tema-mac #aba-cortina{background:rgba(250,250,252,.95);color:#1d1d1f;border:1px solid #d8d8de}
+body.tema-mac #cortina{background:rgba(246,246,248,.98);color:#1d1d1f}
+body.tema-mac #cortina button[data-info],body.tema-mac #cortina #midia-btn,body.tema-mac #idiomas-btn{background:#fff;color:#1d1d1f;border:1px solid #e3e3e9}
+body.tema-mac .bandeira-bicho{background:#f5f5f7;color:#248a3d;border:1px solid #d2d2d7;transform:none;box-shadow:none}
+body.tema-mac .alerta-codigo{animation:none}
