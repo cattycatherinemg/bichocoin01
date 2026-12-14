@@ -380,3 +380,39 @@ body.tema-mac #cortina{background:rgba(246,246,248,.98);color:#1d1d1f}
 body.tema-mac #cortina button[data-info],body.tema-mac #cortina #midia-btn,body.tema-mac #idiomas-btn{background:#fff;color:#1d1d1f;border:1px solid #e3e3e9}
 body.tema-mac .bandeira-bicho{background:#f5f5f7;color:#248a3d;border:1px solid #d2d2d7;transform:none;box-shadow:none}
 body.tema-mac .alerta-codigo{animation:none}
+
+
+/* ===== TEMA MAC v123 — cinza de aplicativo, sem azul, sem emoji, cortina limpa ===== */
+body.tema-mac{background:#e8e8ec;color:#1d1d1f}
+body.tema-mac::before{background:linear-gradient(#ececf0,#dedee4);color:#3a3a3c;box-shadow:none;border-color:#c9c9d1}
+body.tema-mac header,body.tema-mac main{background:#f5f5f7;border-color:#d8d8de;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+body.tema-mac #barra-carrinho{background:rgba(245,245,247,.94);color:#1d1d1f;border-bottom:1px solid #d8d8de;backdrop-filter:blur(10px)}
+body.tema-mac #barra-ver,body.tema-mac #barra-finalizar,body.tema-mac #tema,body.tema-mac #btn-sair{background:#e8e8ec;color:#1d1d1f;border:1px solid #d2d2d7;border-radius:980px;font-weight:600}
+body.tema-mac .slogan{color:#6e6e73;font-weight:600}
+body.tema-mac .botao-categoria{background:#fff;border:1px solid #e3e3e9;box-shadow:0 2px 8px rgba(0,0,0,.06);border-radius:20px}
+body.tema-mac .card button,body.tema-mac .modalidade button,body.tema-mac #finalizar,body.tema-mac #rodape-aposta #tela-adicionar,body.tema-mac #btn-entrar,body.tema-mac #btn-enviar-link,body.tema-mac #btn-completar{background:#1d1d1f;color:#fff;border-radius:980px;font-weight:600}
+body.tema-mac #voltar,body.tema-mac .voltar-entrada{background:#e8e8ec;color:#1d1d1f}
+body.tema-mac #tela-jogo{background:#e8e8ec;color:#1d1d1f}
+body.tema-mac #tela-titulo,body.tema-mac #tela-ajuda{color:#1d1d1f;text-shadow:none}
+body.tema-mac #rodape-aposta{background:rgba(245,245,247,.97);border-top:1px solid #d8d8de}
+body.tema-mac #rodape-aposta #tela-escolha{color:#1d1d1f}
+body.tema-mac #valores-presets button.sel{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+body.tema-mac #tela-opcoes button.sel{background:#ececf0;outline:2px solid #1d1d1f;border-color:#1d1d1f}
+body.tema-mac #tela-opcoes .area-extra .grade-numeros button{background:#48484a;color:#fff}
+body.tema-mac #tela-opcoes .area-extra .grade-numeros button.sel{background:#1d1d1f}
+body.tema-mac .bola-num.vermelha{background:#48484a;border-color:#48484a}
+body.tema-mac .bola-num.verde{background:#8e8e93;border-color:#8e8e93}
+body.tema-mac .contador strong{color:#1d1d1f}
+body.tema-mac .previsao,body.tema-mac .paga-num{color:#1d1d1f}
+body.tema-mac .link-pequeno{color:#3a3a3c}
+body.tema-mac #aba-cortina{background:#f5f5f7;color:#1d1d1f;border:1px solid #d8d8de;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+body.tema-mac #cortina{background:rgba(245,245,247,.98);color:#1d1d1f;border-right:1px solid #d8d8de}
+body.tema-mac #cortina h2{color:#1d1d1f}
+body.tema-mac #cortina button[data-info],body.tema-mac #cortina #midia-btn,body.tema-mac #idiomas-btn{background:#fff;color:#1d1d1f;border:1px solid #e3e3e9;border-radius:16px;font-weight:600}
+body.tema-mac #cortina-fechar,body.tema-mac #info-fechar,body.tema-mac #idiomas-fechar{background:#e8e8ec;color:#1d1d1f}
+body.tema-mac #info,body.tema-mac #midia-tela,body.tema-mac #proposta-tela,body.tema-mac #idiomas-tela{background:#f5f5f7;color:#1d1d1f}
+body.tema-mac .midia-link{background:#fff;color:#1d1d1f;border:1px solid #e3e3e9}
+body.tema-mac .midia-link.destaque{background:#1d1d1f;color:#fff}
+body.tema-mac #prop-enviar{background:#1d1d1f}
+body.tema-mac .bandeira-bicho{color:#3a3a3c}
+body.tema-mac input{border-color:#d2d2d7!important}
