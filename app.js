@@ -455,10 +455,41 @@ const INFO={
  <div class="secao vermelha"><h3>⏰ Pausa séria, sem aposta atrasada</h3>
  <p>Antes do fechamento, o botão <strong>pisca com o contador</strong> pra dar tempo de apostar. <strong>30 minutos antes</strong> do sorteio oficial, o botão <strong>pausa</strong> e ninguém cria aposta nova.</p>
  <p>Se a Caixa ou a loteria americana <strong>atrasar o sorteio</strong>, a gente continua pausado. Só libera quando o <strong>resultado oficial atualizar</strong>. É a seriedade do sistema: ninguém aposta depois que o número saiu.</p></div>`],
- premio:['🏆 Como você recebe o prêmio',`<p>Depois do sorteio, nosso agente confere todas as apostas pagas.</p>
- <p>Se você ganhou, recebe um <strong>voucher Lightning por e-mail</strong>, no endereço do seu cadastro. É só resgatar na sua carteira.</p>
- <p>O prêmio fica esperando por <strong>3 meses</strong>. Depois desse prazo, o voucher é cancelado. Fique de olho no seu e-mail!</p>
- <p>Ganhadores são publicados só pelo <strong>código</strong>, nunca pelo nome de verdade.</p>`],
+ premio:['🏆 Como você recebe o prêmio',`
+ <svg viewBox="0 0 640 300" style="width:100%;background:#fff;border:3px solid #111;border-radius:14px" font-family="Comic Sans MS,cursive" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round">
+<!-- pessoa com celular -->
+<circle cx="55" cy="70" r="22"/><path d="M55 92 v55 M55 110 l38 22 M55 110 l-25 30 M55 147 l-22 48 M55 147 l25 48"/>
+<rect x="88" y="105" width="46" height="82" rx="8"/><path d="M96 122 h30 M96 136 h30"/><circle cx="111" cy="162" r="13"/><path d="M104 162 l5 5 l9 -10"/>
+<text x="30" y="225" font-size="16" fill="#111" stroke="none">1. Você aposta</text>
+<path d="M150 140 h45 M185 128 l14 12 l-14 12"/>
+<!-- carrinho/invoice -->
+<path d="M215 110 h70 l-8 48 h-52 Z M228 172 a7 7 0 1 0 .1 0 M268 172 a7 7 0 1 0 .1 0"/>
+<rect x="238" y="70" width="34" height="34"/><path d="M244 78 h8 v8 h-8 Z M258 78 h8 v8 h-8 Z M244 92 h8 v8 h-8 Z M258 94 h8 M262 94 v8"/>
+<text x="205" y="225" font-size="16" fill="#111" stroke="none">2. Paga em 5 min ⚡</text>
+<path d="M300 140 h45 M335 128 l14 12 l-14 12"/>
+<!-- email recibo -->
+<rect x="360" y="105" width="80" height="56" rx="6"/><path d="M360 112 l40 30 l40 -30"/>
+<text x="345" y="225" font-size="16" fill="#111" stroke="none">3. Recibo no e-mail</text>
+<path d="M455 140 h45 M490 128 l14 12 l-14 12"/>
+<!-- sorteio -->
+<circle cx="560" cy="105" r="38"/><text x="535" y="118" font-size="30" fill="#111" stroke="none">7179</text>
+<path d="M520 160 l-12 30 M600 160 l12 30"/>
+<text x="505" y="225" font-size="16" fill="#111" stroke="none">4. Sorteio oficial</text>
+<!-- segunda linha: ganhou -->
+<path d="M560 245 v25 M548 258 l12 14 l12 -14"/>
+<rect x="360" y="252" width="80" height="40" rx="6"/><path d="M360 258 l40 22 l40 -22"/>
+<text x="452" y="280" font-size="16" fill="#111" stroke="none">5. Ganhou? Voucher chega no seu e-mail 🎁</text>
+<path d="M345 272 h-60 M297 260 l-14 12 l14 12"/>
+<path d="M205 250 h60 v44 h-60 Z M205 262 h60"/><circle cx="248" cy="278" r="6"/>
+<text x="120" y="280" font-size="16" fill="#111" stroke="none">6. Resgata na carteira</text>
+</svg>
+ <div class="secao verde"><h3>📱 Como apostar</h3>
+ <p>Escolha o jogo, toque nos números ou no bichinho, coloque no <strong>carrinho</strong> e finalize. Aparece a <strong>invoice Lightning</strong> com QR: você tem <strong>5 minutos</strong> para pagar na sua carteira.</p></div>
+ <div class="secao azul"><h3>🧾 Recibo no e-mail</h3>
+ <p>Pagou, o <strong>recibo chega no seu e-mail</strong>, vindo de <strong>@bichocoin.com</strong>, com o código da aposta e o sorteio em que ela entrou. Guarde: é a sua prova.</p></div>
+ <div class="secao amarela"><h3>🎁 Ganhou? O prêmio vem até você</h3>
+ <p>Depois do sorteio oficial, nosso agente confere todas as apostas pagas. Se você ganhou, recebe um <strong>voucher Lightning por e-mail</strong>, no endereço do cadastro. É só abrir e <strong>resgatar na sua carteira</strong> — sem pedir pra ninguém, sem ir a lugar nenhum.</p>
+ <p>Ganhadores são publicados só pelo <strong>código</strong>, nunca pelo nome de verdade. <strong>O bicho sempre paga!</strong></p></div>`],
  influenciador:['🎁 Código do influenciador',`<p>Seu influenciador favorito tem um código de <strong>3 letras ou números</strong>.</p>
  <p>Coloque o código na hora de finalizar o carrinho. Assim, mesmo se você perder, entra no <strong>sorteio dos influenciadores</strong>, decidido pelo número oficial da Loteria Federal.</p>
  <p>Sem o código, você joga normalmente, mas não entra nessa promoção.</p>`],
