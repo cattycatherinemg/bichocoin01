@@ -476,3 +476,4 @@ body.cortina-aberta #aba-cortina{left:min(50vw,340px)}
 #cortina-bandeiras{margin-top:0}
 #cortina-bandeiras.coluna{grid-template-columns:1fr;justify-items:center}
 #cortina-bandeiras.coluna button{width:64px}
+#cortina-bandeiras.coluna button{width:128px}
