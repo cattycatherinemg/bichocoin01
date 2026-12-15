@@ -10,12 +10,12 @@ const TR={
 
 // Rotulos dos cards em todos os idiomas
 const T_EXTRA={
- pt:{ultimoRes:'Último resultado',proxSorteio:'Próximo sorteio',pausado:T('pausado'),aguardando:T('aguardando'),aguardandoTxt:T('aguardandoTxt'),corre:T('corre'),pausadoCurto:T('pausadoCurto'),sorteioRealizado:'Sorteio realizado',ultimoSorteio:'Último sorteio',sair:'Sair'},
- en:{ultimoRes:'Latest result',proxSorteio:'Next draw',pausado:'⏸️ Paused for draw',aguardando:'⏸️ Waiting for result',aguardandoTxt:'⏳ Draw done, waiting for official result',corre:'⏰ Hurry! Pauses in ',pausadoCurto:'⏸️ Paused',sorteioRealizado:'Drawn animal',ultimoSorteio:'Latest draw',sair:'Sign out'},
- es:{ultimoRes:'Último resultado',proxSorteio:'Próximo sorteo',pausado:'⏸️ Pausado p/ sorteo',aguardando:'⏸️ Esperando resultado',aguardandoTxt:'⏳ Sorteo hecho, esperando resultado oficial',corre:'⏰ ¡Corre! Pausa en ',pausadoCurto:T('pausadoCurto'),sorteioRealizado:'Sorteo realizado',ultimoSorteio:'Último sorteo',sair:'Salir'},
- fr:{ultimoRes:'Dernier résultat',proxSorteio:'Prochain tirage',pausado:'⏸️ Pause tirage',aguardando:'⏸️ En attente du résultat',aguardandoTxt:'⏳ Tirage fait, en attente du résultat officiel',corre:'⏰ Vite ! Pause dans ',pausadoCurto:'⏸️ En pause',sorteioRealizado:'Animal tiré',ultimoSorteio:'Dernier tirage',sair:'Quitter'},
- ja:{ultimoRes:'最新結果',proxSorteio:'次の抽選',pausado:'⏸️ 抽選のため停止',aguardando:'⏸️ 結果待ち',aguardandoTxt:'⏳ 抽選済み、公式結果待ち',corre:'⏰ 急いで！停止まで ',pausadoCurto:'⏸️ 停止中',sorteioRealizado:'出た動物',ultimoSorteio:'最新の抽選',sair:'ログアウト'},
- zh:{ultimoRes:'最新結果',proxSorteio:'下次開獎',pausado:'⏸️ 開獎暫停',aguardando:'⏸️ 等待結果',aguardandoTxt:'⏳ 已開獎，等待官方結果',corre:'⏰ 快！暫停倒數 ',pausadoCurto:'⏸️ 已暫停',sorteioRealizado:'開出動物',ultimoSorteio:'最新開獎',sair:'登出'}
+ pt:{concurso:'concurso',ultimoRes:'Último resultado',proxSorteio:'Próximo sorteio',pausado:T('pausado'),aguardando:T('aguardando'),aguardandoTxt:T('aguardandoTxt'),corre:T('corre'),pausadoCurto:T('pausadoCurto'),sorteioRealizado:'Sorteio realizado',ultimoSorteio:'Último sorteio',sair:'Sair'},
+ en:{concurso:'draw',ultimoRes:'Latest result',proxSorteio:'Next draw',pausado:'⏸️ Paused for draw',aguardando:'⏸️ Waiting for result',aguardandoTxt:'⏳ Draw done, waiting for official result',corre:'⏰ Hurry! Pauses in ',pausadoCurto:'⏸️ Paused',sorteioRealizado:'Drawn animal',ultimoSorteio:'Latest draw',sair:'Sign out'},
+ es:{concurso:'concurso',ultimoRes:'Último resultado',proxSorteio:'Próximo sorteo',pausado:'⏸️ Pausado p/ sorteo',aguardando:'⏸️ Esperando resultado',aguardandoTxt:'⏳ Sorteo hecho, esperando resultado oficial',corre:'⏰ ¡Corre! Pausa en ',pausadoCurto:T('pausadoCurto'),sorteioRealizado:'Sorteo realizado',ultimoSorteio:'Último sorteo',sair:'Salir'},
+ fr:{concurso:'tirage',ultimoRes:'Dernier résultat',proxSorteio:'Prochain tirage',pausado:'⏸️ Pause tirage',aguardando:'⏸️ En attente du résultat',aguardandoTxt:'⏳ Tirage fait, en attente du résultat officiel',corre:'⏰ Vite ! Pause dans ',pausadoCurto:'⏸️ En pause',sorteioRealizado:'Animal tiré',ultimoSorteio:'Dernier tirage',sair:'Quitter'},
+ ja:{concurso:'回',ultimoRes:'最新結果',proxSorteio:'次の抽選',pausado:'⏸️ 抽選のため停止',aguardando:'⏸️ 結果待ち',aguardandoTxt:'⏳ 抽選済み、公式結果待ち',corre:'⏰ 急いで！停止まで ',pausadoCurto:'⏸️ 停止中',sorteioRealizado:'出た動物',ultimoSorteio:'最新の抽選',sair:'ログアウト'},
+ zh:{concurso:'期',ultimoRes:'最新結果',proxSorteio:'下次開獎',pausado:'⏸️ 開獎暫停',aguardando:'⏸️ 等待結果',aguardandoTxt:'⏳ 已開獎，等待官方結果',corre:'⏰ 快！暫停倒數 ',pausadoCurto:'⏸️ 已暫停',sorteioRealizado:'開出動物',ultimoSorteio:'最新開獎',sair:'登出'}
 };
 Object.keys(T_EXTRA).forEach(l=>Object.assign(TR[l],T_EXTRA[l]));
 
@@ -124,7 +124,7 @@ function renderGrade(id,lista){
   const bolas=nums.map((n,i)=>(l.nome==='Dia de Sorte'&&i===4?'<span class="quebra"></span>':'')+`<span class="bola-num${i>=nums.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):''}">${n}</span>`).join('');
   const premio=1000+((l.nome.length*137)%8500);
   return `<div class="card"><h3 class="titulo-card">${l.nome}</h3><div class="bolas">${bolas}</div>
-   <p class="ultimo-peq">${T('ultimoRes')} · ${(resultados[l.nome]||{}).quando||''}</p>
+   <p class="ultimo-peq">${T('ultimoRes')} · ${(resultados[l.nome]||{}).quando||''}${(resultados[l.nome]||{}).concurso?' · '+T('concurso')+' '+resultados[l.nome].concurso:''}</p>
    <div class="historico">${((resultados[l.nome]||{}).historico||[]).map(h=>`<div class="hist-item"><div class="bolas-mini">${h.nums.split(/\s+/).filter(x=>/^\d+$/.test(x)).map((n,i,arr)=>`<span class="bola-mini${i>=arr.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):'' }">${n}</span>`).join('')}</div><small>${h.quando}</small></div>`).join('')}</div><p class="premio-grande"><span class="rs">R$</span> ${Number(premio).toLocaleString('pt-BR')}</p><p class="premio-rotulo">${T('acumulado')}</p>
    <button data-jogo="${l.nome}" class="${est.fase!=='aberto'?'piscando':''}" ${enc?'disabled':''}>${est.fase==='aguardando'?T('aguardando'):enc?T('pausado'):T('apostar')}</button>
    <p class="relogio">${est.fase==='aguardando'?T('aguardandoTxt'):est.fase==='piscando'?T('corre')+relogio(ms-30*6e4):T('proxSorteio')+'<br>⏰ '+relogio(ms)}</p></div>`;
@@ -155,7 +155,7 @@ fetch('resultados.json?v='+Math.floor(Date.now()/6e4)).then(r=>r.json()).then(p=
    if(d.mes_da_sorte)nums+=' · '+d.mes_da_sorte;
    if(d.trevos)nums+=' · trevos '+d.trevos.join(' e ');
    resultados[nome].nums=nums;
-   resultados[nome].quando=d.data.split('-').reverse().join('/')+' · concurso '+d.concurso;
+   resultados[nome].quando=d.data.split('-').reverse().join('/');resultados[nome].concurso=d.concurso;
    if(d.estimativa_proximo)resultados[nome].acumulado=d.estimativa_proximo;
    resultados[nome].historico=[];
    [d.concurso-1,d.concurso-2].forEach(c=>fetch('https://loteria.superfacil.site/api/v1/'+id+'/concursos/'+c+'/')
