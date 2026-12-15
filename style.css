@@ -456,3 +456,7 @@ body.tema-mac .bicho-nome{font-weight:700}
 .modalidade .bola{font-size:34px}
 .modalidade .bola.larga{font-size:27px}
 .modalidade .paga{margin:6px 0 10px}
+.voltar-entrada{font-size:11px;padding:7px 13px;border-radius:9px;margin:7px}
+#pagina-br:not([hidden]),#pagina-us:not([hidden]){display:flex;flex-wrap:wrap;align-items:center}
+#pagina-br h2,#pagina-us h2{flex:1;margin:7px 0}
+#pagina-br .grade,#pagina-us .grade{width:100%}
