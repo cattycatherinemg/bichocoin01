@@ -442,3 +442,6 @@ body.tema-mac #tela-opcoes.grade-bichos button::before{content:"";width:64px;hei
 body.tema-mac .bicho-nome{font-weight:700}
 
 .oculto{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+
+.modalidade button.piscando{animation:piscar .6s infinite;background:#c62828!important;color:#fff!important}
+#dc-aviso{font-weight:800;color:#c62828;min-height:1.2em}

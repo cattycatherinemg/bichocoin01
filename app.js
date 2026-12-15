@@ -145,12 +145,29 @@ function msDC(){
  const alvo=new Date(et);alvo.setDate(alvo.getDate()+1);alvo.setHours(13,50,0,0);
  return alvo-et;
 }
+// Pausa do bicho (regra do Ricardo): 15 min antes o botao pisca avisando;
+// 10 min antes ate 10 min depois do sorteio, aposta pausada com contador da liberacao.
+function estadoDC(){
+ const et=agoraNoFuso('America/New_York');
+ const sorteios=[[13,50],[19,50],[23,30]].map(([h,m])=>{const d=new Date(et);d.setHours(h,m,0,0);return d;});
+ const proximo=sorteios.find(d=>d>et)||new Date(sorteios[0].getTime()+864e5);
+ const ultimo=[...sorteios].reverse().find(d=>d<=et)||new Date(sorteios[2].getTime()-864e5);
+ const faltam=proximo-et, passaram=et-ultimo;
+ if(faltam<=10*6e4)return{fase:'pausado',liberaEm:faltam+10*6e4};
+ if(passaram<10*6e4)return{fase:'pausado',liberaEm:10*6e4-passaram};
+ if(faltam<=15*6e4)return{fase:'piscando',pausaEm:faltam-10*6e4};
+ return{fase:'aberto',sorteioEm:faltam};
+}
 setInterval(()=>{
- const ms=msDC();
- document.getElementById('dc-contador').textContent=relogio(ms);
- const enc=encerrado(ms);
+ const e=estadoDC(),aviso=document.getElementById('dc-aviso');
+ document.getElementById('dc-contador').textContent=relogio(e.fase==='pausado'?e.liberaEm:e.sorteioEm||msDC());
+ if(aviso)aviso.textContent=e.fase==='pausado'
+  ?'⏸️ Apostas pausadas para o sorteio · libera em '+relogio(e.liberaEm)
+  :e.fase==='piscando'?'⏰ Corre! A aposta pausa em '+relogio(e.pausaEm)+' para o sorteio':'';
  document.querySelectorAll('.modalidade button').forEach(b=>{
-  b.disabled=enc;b.textContent=enc?T('encerradas'):T('apostar');});
+  b.disabled=e.fase==='pausado';
+  b.classList.toggle('piscando',e.fase!=='aberto');
+  b.textContent=e.fase==='pausado'?'⏸️ Pausado':T('apostar');});
 },1000);
 // Carrinho
 function renderCarrinho(){
@@ -477,8 +494,7 @@ function traduzirTela(){
  document.getElementById('finalizar').textContent=T('pagar');
  document.getElementById('voltar').textContent=T('voltar');
  document.getElementById('tela-adicionar').textContent=T('jogarCarrinho');
- const rod=document.querySelector('footer');
- if(rod)rod.innerHTML=T('rodape');
+ // Rodapé não é reescrito na troca de idioma: ele guarda os atalhos ocultos © e .com™.
  const q=document.querySelector('#tela-valores p');if(q)q.textContent=T('quanto');
  const tot=document.querySelector('.total');
  if(tot&&tot.firstChild)tot.firstChild.textContent=T('total')+': ';
