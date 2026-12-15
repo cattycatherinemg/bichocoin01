@@ -563,7 +563,7 @@ function renderModalidades(p){
    return `<div class="ant">`+
     x.milhar.split('').map(n=>`<span class="mini-bola">${n}</span>`).join('')+
     `<span>${imgBicho(g-1,'bicho-img-mini')} ${String(g).padStart(2,'0')} ${nomeBicho(g-1)}</span>`+
-    `<span>${x.quando}</span></div>`;}).join(''):'';
+    `<span>${quandoBR(x.quando)}</span></div>`;}).join(''):'';
 }
 
 const INFO_I18N={
