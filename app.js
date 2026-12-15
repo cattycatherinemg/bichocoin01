@@ -647,7 +647,6 @@ const INFO_RESUMO={
  premio:['🏆 如何領取獎金','<div class="secao verde"><h3>📱 5分鐘內付款</h3><p><strong>收據以電子郵件</strong>寄出。</p></div><div class="secao amarela"><h3>🎁 中獎了？</h3><p><strong>Lightning兌換券寄到信箱</strong>，在錢包兌換即可。</p></div>'],
  influenciador:['🎁 網紅代碼','<div class="secao amarela"><h3>🎁 3個字母代碼</h3><p>結帳時輸入。即使輸了也能參加<strong>粉絲抽獎</strong>。</p></div>']}
 };
-Object.keys(INFO_RESUMO).forEach(l=>Object.assign(INFO_I18N[l]=INFO_I18N[l]||{},INFO_RESUMO[l]));
 
 function renderModalidades(p){
  window._dc=p;
@@ -708,6 +707,7 @@ const INFO_I18N={
 // Login/cadastro REAL via Supabase Auth
 const SB_URL='https://fbxlpbhiswdqjfpmaxzk.supabase.co';
 const SB_KEY='sb_publishable_-LGaXkVJq0KYvSKFN5dWXQ_0GLv4Z4i';
+Object.keys(INFO_RESUMO).forEach(l=>Object.assign(INFO_I18N[l]=INFO_I18N[l]||{},INFO_RESUMO[l]));
 const elLogin=document.getElementById('tela-login'),elCad=document.getElementById('tela-cadastro'),elEntrada=document.getElementById('entrada');
 let sbToken=localStorage.getItem('bc_token')||'';
 function menuCompleto(mostrar){document.querySelectorAll('#cortina [data-info],#midia-btn').forEach(b=>b.hidden=!mostrar);}
