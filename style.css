@@ -460,3 +460,4 @@ body.tema-mac .bicho-nome{font-weight:700}
 #pagina-br:not([hidden]),#pagina-us:not([hidden]){display:flex;flex-wrap:wrap;align-items:center}
 #pagina-br h2,#pagina-us h2{flex:1;margin:7px 0}
 #pagina-br .grade,#pagina-us .grade{width:100%}
+#aba-cortina{z-index:32}
