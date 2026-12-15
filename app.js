@@ -711,10 +711,13 @@ const INFO_I18N={
   document.getElementById('entrada').hidden=true;
   Object.values(paginas).forEach(id=>document.getElementById(id).hidden=true);
   document.getElementById(paginas[b.dataset.pagina]).hidden=false;
+  try{sessionStorage.setItem('bc_pagina',b.dataset.pagina);}catch(e){}
   window.scrollTo(0,0);});
  document.querySelectorAll('.voltar-entrada').forEach(b=>b.onclick=()=>{
   Object.values(paginas).forEach(id=>document.getElementById(id).hidden=true);
-  document.getElementById('entrada').hidden=false;window.scrollTo(0,0);});
+  document.getElementById('entrada').hidden=false;
+  try{sessionStorage.removeItem('bc_pagina');}catch(e){}
+  window.scrollTo(0,0);});
 })();
 
 // Login/cadastro REAL via Supabase Auth
@@ -731,7 +734,9 @@ function menuCompleto(mostrar){
  band.style.display=mostrar?'none':'';
  document.getElementById('barra-carrinho').style.display=mostrar?'':'none';
 }
-function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;document.getElementById('btn-sair').hidden=!sbToken;menuCompleto(true);window.scrollTo(0,0);}
+function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;document.getElementById('btn-sair').hidden=false;menuCompleto(true);
+ try{const pg=sessionStorage.getItem('bc_pagina');
+  if(pg&&document.querySelector('[data-pagina="'+pg+'"]'))document.querySelector('[data-pagina="'+pg+'"]').click();}catch(e){}window.scrollTo(0,0);}
 async function sb(path,opts={}){
  const r=await fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,'Content-Type':'application/json',...(sbToken?{Authorization:'Bearer '+sbToken}:{}),...(opts.headers||{})}});
  const t=await r.text();let j={};try{j=JSON.parse(t)}catch(e){}
