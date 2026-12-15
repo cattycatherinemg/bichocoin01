@@ -490,9 +490,14 @@ const INFO={
  <div class="secao amarela"><h3>🎁 Ganhou? O prêmio vem até você</h3>
  <p>Depois do sorteio oficial, nosso agente confere todas as apostas pagas. Se você ganhou, recebe um <strong>voucher Lightning por e-mail</strong>, no endereço do cadastro. É só abrir e <strong>resgatar na sua carteira</strong> — sem pedir pra ninguém, sem ir a lugar nenhum.</p>
  <p>Ganhadores são publicados só pelo <strong>código</strong>, nunca pelo nome de verdade. <strong>O bicho sempre paga!</strong></p></div>`],
- influenciador:['🎁 Código do influenciador',`<p>Seu influenciador favorito tem um código de <strong>3 letras ou números</strong>.</p>
- <p>Coloque o código na hora de finalizar o carrinho. Assim, mesmo se você perder, entra no <strong>sorteio dos influenciadores</strong>, decidido pelo número oficial da Loteria Federal.</p>
- <p>Sem o código, você joga normalmente, mas não entra nessa promoção.</p>`],
+ influenciador:['🎁 Código do influenciador',`
+ <div class="secao amarela"><h3>🎁 O código de 3 letrinhas</h3>
+ <p>Seu influenciador favorito tem um <strong>código de 3 letras ou números</strong>, tipo <strong>RIO</strong>. Coloque o código na hora de finalizar o carrinho — ele vai junto com a sua aposta.</p></div>
+ <div class="secao verde"><h3>🍀 Perdeu? Ainda pode ganhar!</h3>
+ <p>Com o código, mesmo se a aposta não ganhar, você entra no <strong>sorteio dos fãs</strong> daquele influenciador, decidido pelo número oficial da <strong>Loteria Federal</strong>. É uma segunda chance, de graça, só por ter usado o código.</p></div>
+ <div class="secao azul"><h3>📣 Quer ser influenciador?</h3>
+ <p>Na tela <strong>Mídia</strong> do site você se candidata: sugere 5 códigos, a gente confere suas redes e seguidores, e aprovado você recebe seu código livre por e-mail, com relatório semanal e sua parte paga por voucher.</p>
+ <p>Sem código, você joga normalmente — só não entra no sorteio dos fãs.</p></div>`],
  regras:['📜 Regras do jogo',`
  <div class="secao amarela"><h3>⏰ Tempo e pausa</h3>
  <p><strong>Jogo do Bicho:</strong> botão piscando 15 minutos antes; pausa de 10 minutos antes até 10 minutos depois do sorteio do DC-4.</p>
