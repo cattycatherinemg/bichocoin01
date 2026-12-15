@@ -7,6 +7,18 @@ const TR={
  ja:{rodape:'© 2026 BichoCoin.com™ · Versão 1.0 · Todos os direitos reservados',apostas:'ベット',aposta:'ベット',oficial:'公式結果',vezes:'1日3回',ultimo:'最新結果',grupo:'グループ',dezena:'下2桁',centena:'下3桁',milhar:'4桁',paga:'配当',apostar:'ベットする',encerradas:'受付終了',anteriores:'過去の結果',proximoBicho:'次の抽選まで',ultimoOficial:'最新の公式結果',conferir:'公式で確認',acumulado:'ポットの積立金',proximoEm:'次回まで',menuBicho:'🎲 遊び方',menuLot:'🍀 宝くじの遊び方',menuPremio:'🏆 賞金の受け取り方',menuPromo:'🎁 インフルエンサーコード',menuRegras:'📜 ゲームのルール',menuSomos:'👋 私たちについて',carrinho:'🛒 カート',sairCarrinho:'✕ カートを閉じる',total:'合計',promo:'プロモコード（任意）',pagar:'精算して支払う ⚡',voltar:'⬅ 戻る',jogarCarrinho:'カートに入れる 🛒',quanto:'いくら賭けますか？'},
  zh:{rodape:'© 2026 BichoCoin.com™ · Versão 1.0 · Todos os direitos reservados',apostas:'注',aposta:'注',oficial:'官方結果',vezes:'每天3次',ultimo:'最新結果',grupo:'組別',dezena:'兩位數',centena:'三位數',milhar:'四位數',paga:'賠付',apostar:'下注',encerradas:'已截止下注',anteriores:'往期結果',proximoBicho:'下次開獎倒數',ultimoOficial:'最新官方結果',conferir:'查看官方來源',acumulado:'獎池累積',proximoEm:'下次開獎',menuBicho:'🎲 如何玩',menuLot:'🍀 如何玩彩票',menuPremio:'🏆 如何領取獎金',menuPromo:'🎁 網紅代碼',menuRegras:'📜 遊戲規則',menuSomos:'👋 關於我們',carrinho:'🛒 您的購物車',sairCarrinho:'✕ 離開購物車',total:'總計',promo:'優惠碼（可選）',pagar:'結帳付款 ⚡',voltar:'⬅ 返回',jogarCarrinho:'加入購物車 🛒',quanto:'您想下注多少？'}
 };
+
+// Rotulos dos cards em todos os idiomas
+const T_EXTRA={
+ pt:{ultimoRes:'Último resultado',proxSorteio:'Próximo sorteio',pausado:T('pausado'),aguardando:T('aguardando'),aguardandoTxt:T('aguardandoTxt'),corre:T('corre'),pausadoCurto:T('pausadoCurto'),sorteioRealizado:'Sorteio realizado',ultimoSorteio:'Último sorteio',sair:'Sair'},
+ en:{ultimoRes:'Latest result',proxSorteio:'Next draw',pausado:'⏸️ Paused for draw',aguardando:'⏸️ Waiting for result',aguardandoTxt:'⏳ Draw done, waiting for official result',corre:'⏰ Hurry! Pauses in ',pausadoCurto:'⏸️ Paused',sorteioRealizado:'Drawn animal',ultimoSorteio:'Latest draw',sair:'Sign out'},
+ es:{ultimoRes:'Último resultado',proxSorteio:'Próximo sorteo',pausado:'⏸️ Pausado p/ sorteo',aguardando:'⏸️ Esperando resultado',aguardandoTxt:'⏳ Sorteo hecho, esperando resultado oficial',corre:'⏰ ¡Corre! Pausa en ',pausadoCurto:T('pausadoCurto'),sorteioRealizado:'Sorteo realizado',ultimoSorteio:'Último sorteo',sair:'Salir'},
+ fr:{ultimoRes:'Dernier résultat',proxSorteio:'Prochain tirage',pausado:'⏸️ Pause tirage',aguardando:'⏸️ En attente du résultat',aguardandoTxt:'⏳ Tirage fait, en attente du résultat officiel',corre:'⏰ Vite ! Pause dans ',pausadoCurto:'⏸️ En pause',sorteioRealizado:'Animal tiré',ultimoSorteio:'Dernier tirage',sair:'Quitter'},
+ ja:{ultimoRes:'最新結果',proxSorteio:'次の抽選',pausado:'⏸️ 抽選のため停止',aguardando:'⏸️ 結果待ち',aguardandoTxt:'⏳ 抽選済み、公式結果待ち',corre:'⏰ 急いで！停止まで ',pausadoCurto:'⏸️ 停止中',sorteioRealizado:'出た動物',ultimoSorteio:'最新の抽選',sair:'ログアウト'},
+ zh:{ultimoRes:'最新結果',proxSorteio:'下次開獎',pausado:'⏸️ 開獎暫停',aguardando:'⏸️ 等待結果',aguardandoTxt:'⏳ 已開獎，等待官方結果',corre:'⏰ 快！暫停倒數 ',pausadoCurto:'⏸️ 已暫停',sorteioRealizado:'開出動物',ultimoSorteio:'最新開獎',sair:'登出'}
+};
+Object.keys(T_EXTRA).forEach(l=>Object.assign(TR[l],T_EXTRA[l]));
+
 const T=k=>(TR[LANG]||TR.pt)[k]||TR.pt[k]||k;
 const BICHOS=['Avestruz','Águia','Burro','Borboleta','Cachorro','Cabra','Carneiro','Camelo','Cobra','Coelho','Cavalo','Elefante','Galo','Gato','Jacaré','Leão','Macaco','Porco','Pavão','Peru','Touro','Tigre','Urso','Veado','Vaca'];
 const BICHOS_ARQ=['01-avestruz','02-aguia','03-burro','04-borboleta','05-cachorro','06-cabra','07-carneiro','08-camelo','09-cobra','10-coelho','11-cavalo','12-elefante','13-galo','14-gato','15-jacare','16-leao','17-macaco','18-porco','19-pavao','20-peru','21-touro','22-tigre','23-urso','24-veado','25-vaca'];
@@ -112,10 +124,10 @@ function renderGrade(id,lista){
   const bolas=nums.map((n,i)=>(l.nome==='Dia de Sorte'&&i===4?'<span class="quebra"></span>':'')+`<span class="bola-num${i>=nums.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):''}">${n}</span>`).join('');
   const premio=1000+((l.nome.length*137)%8500);
   return `<div class="card"><h3 class="titulo-card">${l.nome}</h3><div class="bolas">${bolas}</div>
-   <p class="ultimo-peq">Último resultado · ${(resultados[l.nome]||{}).quando||''}</p>
+   <p class="ultimo-peq">${T('ultimoRes')} · ${(resultados[l.nome]||{}).quando||''}</p>
    <div class="historico">${((resultados[l.nome]||{}).historico||[]).map(h=>`<div class="hist-item"><div class="bolas-mini">${h.nums.split(/\s+/).filter(x=>/^\d+$/.test(x)).map((n,i,arr)=>`<span class="bola-mini${i>=arr.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):'' }">${n}</span>`).join('')}</div><small>${h.quando}</small></div>`).join('')}</div><p class="premio-grande"><span class="rs">R$</span> ${Number(premio).toLocaleString('pt-BR')}</p><p class="premio-rotulo">${T('acumulado')}</p>
-   <button data-jogo="${l.nome}" class="${est.fase!=='aberto'?'piscando':''}" ${enc?'disabled':''}>${est.fase==='aguardando'?'⏸️ Aguardando resultado':enc?'⏸️ Pausado p/ sorteio':T('apostar')}</button>
-   <p class="relogio">${est.fase==='aguardando'?'⏳ Sorteio feito, aguardando o resultado oficial atualizar':est.fase==='piscando'?'⏰ Corre! Pausa em '+relogio(ms-30*6e4):'Próximo sorteio<br>⏰ '+relogio(ms)}</p></div>`;
+   <button data-jogo="${l.nome}" class="${est.fase!=='aberto'?'piscando':''}" ${enc?'disabled':''}>${est.fase==='aguardando'?T('aguardando'):enc?T('pausado'):T('apostar')}</button>
+   <p class="relogio">${est.fase==='aguardando'?T('aguardandoTxt'):est.fase==='piscando'?T('corre')+relogio(ms-30*6e4):T('proxSorteio')+'<br>⏰ '+relogio(ms)}</p></div>`;
  }).join('');
 }
 function renderTudo(){renderGrade('loterias-br',LOTERIAS_BR);renderGrade('loterias-us',LOTERIAS_US);}
@@ -201,7 +213,7 @@ setInterval(()=>{
  document.querySelectorAll('.modalidade button').forEach(b=>{
   b.disabled=e.fase==='pausado';
   b.classList.toggle('piscando',e.fase!=='aberto');
-  b.textContent=e.fase==='pausado'?'⏸️ Pausado':T('apostar');});
+  b.textContent=e.fase==='pausado'?T('pausadoCurto'):T('apostar');});
 },1000);
 // Carrinho
 function renderCarrinho(){
@@ -585,6 +597,7 @@ function traduzirTela(){
  document.getElementById('finalizar').textContent=T('pagar');
  document.getElementById('voltar').textContent=T('voltar');
  document.querySelectorAll('.voltar-entrada').forEach(b=>b.textContent=T('voltar'));
+ const bs=document.getElementById('btn-sair');if(bs)bs.textContent=T('sair');
  const cats=document.querySelectorAll('.botao-categoria span');
  if(cats[1])cats[1].textContent=T('menuLot').replace('🍀 ','');
  if(cats[2])cats[2].textContent={pt:'Loterias Americanas',en:'American Lotteries',es:'Loterías Americanas',fr:'Loteries américaines',ja:'アメリカの宝くじ',zh:'美國彩票'}[LANG]||cats[2].textContent;
@@ -625,8 +638,8 @@ function renderModalidades(p){
  const et=agoraNoFuso('America/New_York');
  const prox=[[13,50],[19,50],[23,30]].find(([h,m])=>{const d=new Date(et);d.setHours(h,m,0,0);return d>et;})||[13,50];
  document.getElementById('dc-ultimo').innerHTML=imgBicho(grupo-1,'bicho-img-pequena')+
-  `<div>Sorteio realizado: <strong>${String(grupo).padStart(2,'0')} ${nomeBicho(grupo-1)}</strong><br>`+
-  `Último sorteio: ${quandoBR(p.dc4.quando)}<br>Próximo sorteio: ${horaBR(new Date(et.getFullYear(),et.getMonth(),et.getDate()+(prox[0]<et.getHours()?1:0),prox[0],prox[1]))}</div>`;
+  `<div>${T('sorteioRealizado')}: <strong>${String(grupo).padStart(2,'0')} ${nomeBicho(grupo-1)}</strong><br>`+
+  `${T('ultimoSorteio')}: ${quandoBR(p.dc4.quando)}<br>${T('proxSorteio')}: ${horaBR(new Date(et.getFullYear(),et.getMonth(),et.getDate()+(prox[0]<et.getHours()?1:0),prox[0],prox[1]))}</div>`;
  const dados=[
   ['Grupo',T('grupo'),String(grupo).padStart(2,'0'),'','18x',''],
   ['Dezena',T('dezena'),dezena,'','60x',''],
