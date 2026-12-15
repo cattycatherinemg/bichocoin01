@@ -83,10 +83,30 @@ function relogio(ms){
  const p=n=>String(n).padStart(2,'0');
  return (d?d+'d ':'')+p(h)+':'+p(m)+':'+p(s);
 }
-function encerrado(ms){return ms<=30*6e4;} // pausa 30 min antes do sorteio
+function encerrado(ms){return ms<=30*6e4;}
+// Loterias (regra do Ricardo): pisca 10 min antes da pausa, pausa 30 min antes do
+// sorteio e SO libera quando o resultado novo aparece no site. Se a Caixa ou a
+// loteria americana atrasar, continua pausado: seriedade do sistema.
+function estadoLoteria(l){
+ const agora=agoraNoFuso(l.tz);let proximo=null,ultimo=null;
+ for(let d=-1;d<8;d++){const alvo=new Date(agora);alvo.setDate(alvo.getDate()+d);
+  alvo.setHours(l.hora[0],l.hora[1],0,0);
+  if(!l.dias.includes(alvo.getDay()))continue;
+  if(alvo>agora&&!proximo)proximo=alvo;
+  if(alvo<=agora)ultimo=alvo;}
+ const quando=(resultados[l.nome]||{}).quando||'';
+ const m=quando.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+ const dataResultado=m?new Date(+m[3],+m[2]-1,+m[1]):null;
+ const aguardando=ultimo&&(!dataResultado||dataResultado<new Date(ultimo.getFullYear(),ultimo.getMonth(),ultimo.getDate()))
+   &&(agora-ultimo)<12*36e5;
+ if(aguardando)return{fase:'aguardando',ms:proximo-agora};
+ if(proximo-agora<=30*6e4)return{fase:'pausado',ms:proximo-agora};
+ if(proximo-agora<=40*6e4)return{fase:'piscando',ms:proximo-agora};
+ return{fase:'aberto',ms:proximo-agora};
+}
 function renderGrade(id,lista){
  document.getElementById(id).innerHTML=lista.map(l=>{
-  const ms=msProximo(l),enc=encerrado(ms);
+  const est=estadoLoteria(l),ms=est.ms,enc=est.fase==='pausado'||est.fase==='aguardando';
   const nums=((resultados[l.nome]||{}).nums||l.nums||'').split(/\s+/).filter(x=>/^\d+$/.test(x));
   const extraQ={'Powerball':1,'Mega Millions':1,'Lotto America':1,'2by2':2,'+Milionária':2,'Dia de Sorte':0}[l.nome]||0;
   const bolas=nums.map((n,i)=>(l.nome==='Dia de Sorte'&&i===4?'<span class="quebra"></span>':'')+`<span class="bola-num${i>=nums.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):''}">${n}</span>`).join('');
@@ -94,8 +114,8 @@ function renderGrade(id,lista){
   return `<div class="card"><h3 class="titulo-card">${l.nome}</h3><div class="bolas">${bolas}</div>
    <p class="ultimo-peq">Último resultado · ${(resultados[l.nome]||{}).quando||''}</p>
    <div class="historico">${((resultados[l.nome]||{}).historico||[]).map(h=>`<div class="hist-item"><div class="bolas-mini">${h.nums.split(/\s+/).filter(x=>/^\d+$/.test(x)).map((n,i,arr)=>`<span class="bola-mini${i>=arr.length-extraQ?(l.nome==='+Milionária'?' verde':' vermelha'):'' }">${n}</span>`).join('')}</div><small>${h.quando}</small></div>`).join('')}</div><p class="premio-grande"><span class="rs">R$</span> ${Number(premio).toLocaleString('pt-BR')}</p><p class="premio-rotulo">${T('acumulado')}</p>
-   <button data-jogo="${l.nome}" ${enc?'disabled':''}>${enc?T('encerradas'):T('apostar')}</button>
-   <p class="relogio">Próximo sorteio<br>⏰ ${relogio(ms)}</p></div>`;
+   <button data-jogo="${l.nome}" class="${est.fase!=='aberto'?'piscando':''}" ${enc?'disabled':''}>${est.fase==='aguardando'?'⏸️ Aguardando resultado':enc?'⏸️ Pausado p/ sorteio':T('apostar')}</button>
+   <p class="relogio">${est.fase==='aguardando'?'⏳ Sorteio feito, aguardando o resultado oficial atualizar':est.fase==='piscando'?'⏰ Corre! Pausa em '+relogio(ms-30*6e4):'Próximo sorteio<br>⏰ '+relogio(ms)}</p></div>`;
  }).join('');
 }
 function renderTudo(){renderGrade('loterias-br',LOTERIAS_BR);renderGrade('loterias-us',LOTERIAS_US);}

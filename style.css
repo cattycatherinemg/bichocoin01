@@ -445,3 +445,5 @@ body.tema-mac .bicho-nome{font-weight:700}
 
 .modalidade button.piscando{animation:piscar .6s infinite;background:#c62828!important;color:#fff!important}
 #dc-aviso{font-weight:800;color:#c62828;min-height:1.2em}
+
+.card button.piscando{animation:piscar .6s infinite;background:#c62828!important;color:#fff!important}
