@@ -461,3 +461,7 @@ body.tema-mac .bicho-nome{font-weight:700}
 #pagina-br h2,#pagina-us h2{flex:1;margin:7px 0}
 #pagina-br .grade,#pagina-us .grade{width:100%}
 #aba-cortina{z-index:32}
+
+#cortina-bandeiras{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+#cortina-bandeiras button{background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:12px;padding:6px;cursor:pointer}
+#cortina-bandeiras img{width:100%;border-radius:6px;display:block}

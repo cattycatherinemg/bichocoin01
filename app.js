@@ -17,7 +17,20 @@ const T_EXTRA={
  ja:{concurso:'回',ultimoRes:'最新結果',proxSorteio:'次の抽選',pausado:'⏸️ 抽選のため停止',aguardando:'⏸️ 結果待ち',aguardandoTxt:'⏳ 抽選済み、公式結果待ち',corre:'⏰ 急いで！停止まで ',pausadoCurto:'⏸️ 停止中',sorteioRealizado:'出た動物',ultimoSorteio:'最新の抽選',sair:'ログアウト'},
  zh:{concurso:'期',ultimoRes:'最新結果',proxSorteio:'下次開獎',pausado:'⏸️ 開獎暫停',aguardando:'⏸️ 等待結果',aguardandoTxt:'⏳ 已開獎，等待官方結果',corre:'⏰ 快！暫停倒數 ',pausadoCurto:'⏸️ 已暫停',sorteioRealizado:'開出動物',ultimoSorteio:'最新開獎',sair:'登出'}
 };
+
+// 10 idiomas: alemao, italiano, arabe e hebraico entram
+['de','it','ar','he'].forEach(l=>{TR[l]={...TR.en};});
+Object.assign(TR.de,{apostas:'Wetten',aposta:'Wette',ultimo:'Letztes Ergebnis',grupo:'Gruppe',paga:'zahlt',apostar:'Wetten',menuBicho:'🎲 So spielt man',menuLot:'🍀 Lotterien',menuPremio:'🏆 Dein Gewinn',menuPromo:'🎁 Influencer-Code',menuSomos:'👋 Über uns',carrinho:'🛒 Dein Warenkorb',voltar:'⬅ Zurück',jogarCarrinho:'In den Warenkorb 🛒',quanto:'Wie viel wetten?',acumulado:'Jackpot im Topf'});
+Object.assign(TR.it,{apostas:'scommesse',aposta:'scommessa',ultimo:'Ultimo risultato',gruppo:'Gruppo',grupo:'Gruppo',paga:'paga',apostar:'Scommetti',menuBicho:'🎲 Come giocare',menuLot:'🍀 Lotterie',menuPremio:'🏆 Il tuo premio',menuPromo:'🎁 Codice influencer',menuSomos:'👋 Chi siamo',carrinho:'🛒 Il tuo carrello',voltar:'⬅ Indietro',jogarCarrinho:'Aggiungi al carrello 🛒',quanto:'Quanto vuoi scommettere?',acumulado:'Montepremi accumulato'});
+Object.assign(TR.ar,{apostas:'رهانات',aposta:'رهان',ultimo:'آخر نتيجة',grupo:'المجموعة',paga:'يدفع',apostar:'راهن',menuBicho:'🎲 كيف تلعب',menuLot:'🍀 اليانصيب',menuPremio:'🏆 جائزتك',menuPromo:'🎁 كود المؤثر',menuSomos:'👋 من نحن',carrinho:'🛒 سلتك',voltar:'⬅ رجوع',jogarCarrinho:'أضف إلى السلة 🛒',quanto:'كم تريد أن تراهن؟',acumulado:'الجائزة المتراكمة'});
+Object.assign(TR.he,{apostas:'הימורים',aposta:'הימור',ultimo:'תוצאה אחרונה',grupo:'קבוצה',paga:'משלם',apostar:'המר',menuBicho:'🎲 איך משחקים',menuLot:'🍀 לוטו',menuPremio:'🏆 הפרס שלך',menuPromo:'🎁 קוד משפיען',menuSomos:'👋 מי אנחנו',carrinho:'🛒 העגלה שלך',voltar:'⬅ חזרה',jogarCarrinho:'הוסף לעגלה 🛒',quanto:'כמה להמר?',acumulado:'הפרס המצטבר'});
+['de','it','ar','he'].forEach(l=>{T_EXTRA[l]={...T_EXTRA.en};});
+Object.assign(T_EXTRA.de,{ultimoRes:'Letztes Ergebnis',proxSorteio:'Nächste Ziehung',sair:'Abmelden',concurso:'Ziehung'});
+Object.assign(T_EXTRA.it,{ultimoRes:'Ultimo risultato',proxSorteio:'Prossima estrazione',sair:'Esci',concurso:'estrazione'});
+Object.assign(T_EXTRA.ar,{ultimoRes:'آخر نتيجة',proxSorteio:'السحب القادم',sair:'خروج',concurso:'سحب'});
+Object.assign(T_EXTRA.he,{ultimoRes:'תוצאה אחרונה',proxSorteio:'ההגרלה הבאה',sair:'יציאה',concurso:'הגרלה'});
 Object.keys(T_EXTRA).forEach(l=>Object.assign(TR[l],T_EXTRA[l]));
+
 
 const T=k=>(TR[LANG]||TR.pt)[k]||TR.pt[k]||k;
 const BICHOS=['Avestruz','Águia','Burro','Borboleta','Cachorro','Cabra','Carneiro','Camelo','Cobra','Coelho','Cavalo','Elefante','Galo','Gato','Jacaré','Leão','Macaco','Porco','Pavão','Peru','Touro','Tigre','Urso','Veado','Vaca'];
@@ -567,6 +580,12 @@ const I18N={
  ja:{slogan:'ビチョはいつも払います！',aviso:'研究中のコンセプト — 公式結果のみ、胴元の抽選なし',bicho:'🐾 ジョゴ・ド・ビチョ',lotbr:'ブラジルの宝くじ',lotus:'アメリカの宝くじ',ver:'見る',finalizar:'精算'},
  zh:{slogan:'Bicho 永遠賠付！',aviso:'研究中的概念 — 官方結果，莊家不抽獎',bicho:'🐾 JOGO DO BICHO',lotbr:'巴西彩票',lotus:'美國彩票',ver:'查看',finalizar:'結帳'}
 };
+Object.assign(I18N,{
+ de:{slogan:'Der Bicho zahlt immer!',aviso:'Konzept in Studie — offizielle Ergebnisse, keine Ziehung des Hauses',bicho:'🐾 JOGO DO BICHO',lotbr:'BRASILIANISCHE LOTTERIEN',lotus:'AMERIKANISCHE LOTTERIEN',ver:'Ansehen',finalizar:'Kasse'},
+ it:{slogan:'Il Bicho paga sempre!',aviso:'Concetto in studio — risultati ufficiali, nessuna estrazione della casa',bicho:'🐾 JOGO DO BICHO',lotbr:'LOTTERIE BRASILIANE',lotus:'LOTTERIE AMERICANE',ver:'Vedi',finalizar:'Finalizza'},
+ ar:{slogan:'البيتشو يدفع دائمًا!',aviso:'مفهوم قيد الدراسة — نتائج رسمية، بدون سحب من المنزل',bicho:'🐾 لعبة الحيوان',lotbr:'يانصيب البرازيل',lotus:'يانصيب أمريكا',ver:'عرض',finalizar:'إنهاء'},
+ he:{slogan:'הביצ׳ו תמיד משלם!',aviso:'קונספט במחקר — תוצאות רשמיות, בלי הגרלת בית',bicho:'🐾 משחק החיות',lotbr:'לוטו ברזילאי',lotus:'לוטו אמריקאי',ver:'צפה',finalizar:'סיום'}
+});
 function aplicarIdioma(lang){
  LANG=lang;
  const t=I18N[lang]||I18N.pt;
@@ -576,13 +595,12 @@ function aplicarIdioma(lang){
  try{localStorage.setItem('bichocoin-lang',lang);}catch(e){}
  traduzirTela();
 }
-document.getElementById('idiomas-btn').addEventListener('click',()=>{
- fecharCortina();document.getElementById('idiomas-tela').hidden=false;});
+
 document.getElementById('idiomas-fechar').addEventListener('click',()=>
  document.getElementById('idiomas-tela').hidden=true);
 document.querySelectorAll('[data-lang]').forEach(b=>
  b.addEventListener('click',()=>{aplicarIdioma(b.dataset.lang);
-  document.getElementById('idiomas-tela').hidden=true;}));
+  document.getElementById('idiomas-tela').hidden=true;fecharCortina();}));
 try{const salvo=localStorage.getItem('bichocoin-lang');if(salvo)aplicarIdioma(salvo);}catch(e){}
 
 function traduzirTela(){
