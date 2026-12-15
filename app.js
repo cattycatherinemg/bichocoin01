@@ -725,7 +725,9 @@ const elLogin=document.getElementById('tela-login'),elCad=document.getElementByI
 let sbToken=localStorage.getItem('bc_token')||'';
 function menuCompleto(mostrar){
  document.querySelectorAll('#cortina [data-info],#midia-btn,#traducao-titulo').forEach(b=>b.hidden=!mostrar);
- document.getElementById('cortina-bandeiras').classList.toggle('coluna',!mostrar);
+ const band=document.getElementById('cortina-bandeiras');
+ band.classList.toggle('coluna',!mostrar);
+ band.style.display=mostrar?'none':'';
  document.getElementById('barra-carrinho').style.display=mostrar?'':'none';
 }
 function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;document.getElementById('btn-sair').hidden=!sbToken;menuCompleto(true);window.scrollTo(0,0);}
@@ -840,4 +842,12 @@ document.getElementById('prop-enviar').onclick=()=>{
 ['cad-email','cad-senha','cad-nick'].forEach(id=>{
  const el=document.getElementById(id);
  if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=document.getElementById('btn-cadastrar');if(b)b.click();}});
+});
+
+// Barrinha Traducao abre a telinha das bandeiras
+document.getElementById('traducao-titulo').addEventListener('click',()=>{
+ const band=document.getElementById('cortina-bandeiras');
+ const abrir=band.style.display==='none';
+ band.style.display=abrir?'grid':'none';
+ band.classList.toggle('coluna',abrir);
 });

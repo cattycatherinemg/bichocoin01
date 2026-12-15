@@ -484,3 +484,7 @@ main{padding-top:2px}
 #pagina-bicho .voltar-entrada{margin-top:-40px}
 
 #logo-cortina{width:170px;max-width:80%;display:block;margin:0 auto 8px}
+
+#traducao-titulo{width:100%;text-align:left;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:12px;padding:12px;font-size:18px;font-weight:900;cursor:pointer}
+#cortina-bandeiras:not(.coluna){grid-template-columns:repeat(5,1fr)}
+#cortina-bandeiras button{min-width:0}
