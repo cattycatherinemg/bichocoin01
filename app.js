@@ -692,7 +692,8 @@ const SB_URL='https://fbxlpbhiswdqjfpmaxzk.supabase.co';
 const SB_KEY='sb_publishable_-LGaXkVJq0KYvSKFN5dWXQ_0GLv4Z4i';
 const elLogin=document.getElementById('tela-login'),elCad=document.getElementById('tela-cadastro'),elEntrada=document.getElementById('entrada');
 let sbToken=localStorage.getItem('bc_token')||'';
-function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;document.getElementById('btn-sair').hidden=!sbToken;window.scrollTo(0,0);}
+function menuCompleto(mostrar){document.querySelectorAll('#cortina [data-info],#midia-btn').forEach(b=>b.hidden=!mostrar);}
+function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;document.getElementById('btn-sair').hidden=!sbToken;menuCompleto(true);window.scrollTo(0,0);}
 async function sb(path,opts={}){
  const r=await fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,'Content-Type':'application/json',...(sbToken?{Authorization:'Bearer '+sbToken}:{}),...(opts.headers||{})}});
  const t=await r.text();let j={};try{j=JSON.parse(t)}catch(e){}
@@ -767,10 +768,11 @@ document.getElementById('btn-esqueci').onclick=async()=>{
  aviso.textContent='📧 Se esse e-mail estiver cadastrado, enviamos um link para criar uma nova senha.';};
 
 // Sessao salva: se ja entrou neste aparelho, vai direto pro site
+menuCompleto(false);
 if(sbToken&&!location.hash.includes('access_token')){mostrarEntrada();}
 document.getElementById('btn-sair').onclick=()=>{
  sbToken='';localStorage.removeItem('bc_token');localStorage.removeItem('bc_codigo');
- document.getElementById('btn-sair').hidden=true;
+ document.getElementById('btn-sair').hidden=true;menuCompleto(false);
  elEntrada.hidden=true;elCad.hidden=true;elLogin.hidden=false;window.scrollTo(0,0);};
 // Codigo promocional salvo no aparelho
 (function(){const p=document.getElementById('promo');if(!p)return;
