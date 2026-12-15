@@ -726,6 +726,7 @@ let sbToken=localStorage.getItem('bc_token')||'';
 function menuCompleto(mostrar){
  document.querySelectorAll('#cortina [data-info],#midia-btn,#traducao-titulo').forEach(b=>b.hidden=!mostrar);
  const band=document.getElementById('cortina-bandeiras');
+ if(!mostrar)document.querySelectorAll('#modal-bandeiras button').forEach(b=>band.appendChild(b));
  band.classList.toggle('coluna',!mostrar);
  band.style.display=mostrar?'none':'';
  document.getElementById('barra-carrinho').style.display=mostrar?'':'none';
