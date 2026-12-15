@@ -452,3 +452,7 @@ body.tema-mac .bicho-nome{font-weight:700}
 #dc-ultimo{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:12px;text-align:right;font-size:17px;margin:10px 0}
 #dc-ultimo .bicho-img-pequena{width:105px;height:105px;border-radius:50%}
 .modalidade .p-bicho:empty{display:none}
+.modalidade .bichinho{display:none}
+.modalidade .bola{font-size:34px}
+.modalidade .bola.larga{font-size:27px}
+.modalidade .paga{margin:6px 0 10px}
