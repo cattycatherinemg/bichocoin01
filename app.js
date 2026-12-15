@@ -705,6 +705,7 @@ const INFO_I18N={
 // Pagina de entrada com 3 categorias
 (function(){
  const lt=document.getElementById('logo-topo');if(lt&&window.LOGO)lt.src=window.LOGO;
+ const lc=document.getElementById('logo-cortina');if(lc&&window.LOGO)lc.src=window.LOGO;
  const paginas={bicho:'pagina-bicho',br:'pagina-br',us:'pagina-us'};
  document.querySelectorAll('[data-pagina]').forEach(b=>b.onclick=()=>{
   document.getElementById('entrada').hidden=true;
