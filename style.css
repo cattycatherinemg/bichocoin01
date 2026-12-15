@@ -467,3 +467,12 @@ body.tema-mac .bicho-nome{font-weight:700}
 #cortina-bandeiras img{width:100%;border-radius:6px;display:block}
 
 #cortina{padding-left:64px}
+
+#aba-cortina{transition:left .35s ease}
+body.cortina-aberta #aba-cortina{left:min(50vw,340px)}
+@media(max-width:560px){body.cortina-aberta #aba-cortina{left:50vw}}
+#traducao-box{background:rgba(255,255,255,.06);border-radius:14px;padding:10px;margin-top:14px}
+#traducao-titulo{font-weight:900;margin:2px 0 8px}
+#cortina-bandeiras{margin-top:0}
+#cortina-bandeiras.coluna{grid-template-columns:1fr;justify-items:center}
+#cortina-bandeiras.coluna button{width:64px}

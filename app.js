@@ -553,8 +553,8 @@ const cortina=document.getElementById('cortina'),
  fundo=document.getElementById('cortina-fundo'),
  info=document.getElementById('info');
 const abaCortina=document.getElementById('aba-cortina');
-function fecharCortina(){cortina.classList.remove('aberta');fundo.hidden=true;abaCortina.querySelector('span').textContent='MENU';}
-const abrirCortina=()=>{cortina.classList.add('aberta');fundo.hidden=false;abaCortina.querySelector('span').textContent='FECHAR';};
+function fecharCortina(){cortina.classList.remove('aberta');fundo.hidden=true;abaCortina.querySelector('span').textContent=({pt:'ABRIR',en:'OPEN',es:'ABRIR',fr:'OUVRIR',de:'ÖFFNEN',it:'APRI',ar:'افتح',he:'פתח',ja:'開く',zh:'開啟'}[LANG]||'ABRIR');document.body.classList.remove('cortina-aberta');}
+const abrirCortina=()=>{cortina.classList.add('aberta');fundo.hidden=false;abaCortina.querySelector('span').textContent=({pt:'FECHAR',en:'CLOSE',es:'CERRAR',fr:'FERMER',de:'SCHLIESSEN',it:'CHIUDI',ar:'إغلاق',he:'סגור',ja:'閉じる',zh:'關閉'}[LANG]||'FECHAR');document.body.classList.add('cortina-aberta');};
 abaCortina.addEventListener('click',()=>cortina.classList.contains('aberta')?fecharCortina():abrirCortina());
 fundo.addEventListener('click',fecharCortina);
 document.querySelectorAll('[data-info]').forEach(b=>
@@ -626,9 +626,11 @@ function traduzirTela(){
  document.querySelectorAll('.botao-categoria').forEach(b=>{const sp=b.querySelector('span');if(sp&&catNome[b.dataset.pagina])sp.textContent=catNome[b.dataset.pagina][LANG]||catNome[b.dataset.pagina].pt;});
  const midia=document.getElementById('midia-btn');
  if(midia)midia.textContent='📣 '+({pt:'Mídia',en:'Media',es:'Medios',fr:'Médias',de:'Medien',it:'Media',ar:'الإعلام',he:'מדיה',ja:'メディア',zh:'媒體'}[LANG]||'Mídia');
+ const tt=document.getElementById('traducao-titulo');
+ if(tt)tt.textContent='🌐 '+({pt:'Tradução',en:'Translation',es:'Traducción',fr:'Traduction',de:'Übersetzung',it:'Traduzione',ar:'الترجمة',he:'תרגום',ja:'翻訳',zh:'翻譯'}[LANG]||'Tradução');
  const aba=document.querySelector('#aba-cortina span');
  if(aba)aba.textContent=document.getElementById('cortina').classList.contains('aberta')
-  ?({pt:'FECHAR',en:'CLOSE',es:'CERRAR',fr:'FERMER',de:'SCHLIESSEN',it:'CHIUDI',ar:'إغلاق',he:'סגור',ja:'閉じる',zh:'關閉'}[LANG]||'FECHAR'):'MENU';
+  ?({pt:'FECHAR',en:'CLOSE',es:'CERRAR',fr:'FERMER',de:'SCHLIESSEN',it:'CHIUDI',ar:'إغلاق',he:'סגור',ja:'閉じる',zh:'關閉'}[LANG]||'FECHAR'):({pt:'ABRIR',en:'OPEN',es:'ABRIR',fr:'OUVRIR',de:'ÖFFNEN',it:'APRI',ar:'افتح',he:'פתח',ja:'開く',zh:'開啟'}[LANG]||'ABRIR');
  document.getElementById('tela-adicionar').textContent=T('jogarCarrinho');
  // Rodapé não é reescrito na troca de idioma: ele guarda os atalhos ocultos © e .com™.
  const q=document.querySelector('#tela-valores p');if(q)q.textContent=T('quanto');
@@ -720,7 +722,11 @@ const SB_KEY='sb_publishable_-LGaXkVJq0KYvSKFN5dWXQ_0GLv4Z4i';
 Object.keys(INFO_RESUMO).forEach(l=>Object.assign(INFO_I18N[l]=INFO_I18N[l]||{},INFO_RESUMO[l]));
 const elLogin=document.getElementById('tela-login'),elCad=document.getElementById('tela-cadastro'),elEntrada=document.getElementById('entrada');
 let sbToken=localStorage.getItem('bc_token')||'';
-function menuCompleto(mostrar){document.querySelectorAll('#cortina [data-info],#midia-btn').forEach(b=>b.hidden=!mostrar);}
+function menuCompleto(mostrar){
+ document.querySelectorAll('#cortina [data-info],#midia-btn,#traducao-titulo').forEach(b=>b.hidden=!mostrar);
+ document.getElementById('cortina-bandeiras').classList.toggle('coluna',!mostrar);
+ document.getElementById('barra-carrinho').style.display=mostrar?'':'none';
+}
 function mostrarEntrada(){elLogin.hidden=true;elCad.hidden=true;elEntrada.hidden=false;document.getElementById('btn-sair').hidden=!sbToken;menuCompleto(true);window.scrollTo(0,0);}
 async function sb(path,opts={}){
  const r=await fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,'Content-Type':'application/json',...(sbToken?{Authorization:'Bearer '+sbToken}:{}),...(opts.headers||{})}});
