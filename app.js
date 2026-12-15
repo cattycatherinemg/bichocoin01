@@ -831,3 +831,12 @@ document.getElementById('prop-enviar').onclick=()=>{
   'Preencha código, sugestões e redes 👆':
   '✅ Proposta enviada para análise! Aprovando, você recebe seu código e o contrato por e-mail.';
 };
+// Enter no e-mail/senha entra direto (ou mostra o erro)
+['login-email','login-senha'].forEach(id=>{
+ const el=document.getElementById(id);
+ if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('btn-entrar').click();}});
+});
+['cad-email','cad-senha','cad-nick'].forEach(id=>{
+ const el=document.getElementById(id);
+ if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=document.getElementById('btn-cadastrar');if(b)b.click();}});
+});
