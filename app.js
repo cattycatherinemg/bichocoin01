@@ -201,10 +201,14 @@ function horaBR(dataET){
 function quandoBR(quando){
  const m=(quando||'').match(/(\d{2})\/(\d{2})\/(\d{4}) · (\d{2})h(\d{2})/);
  if(!m)return quando||'';
- // monta o instante do sorteio em ET e converte
- const et=new Date(Date.UTC(+m[3],+m[2]-1,+m[1],+m[4],+m[5]));
- const desloc=new Date(et.toLocaleString('en-US',{timeZone:'America/New_York'}))-et;
- return horaBR(new Date(et.getTime()-desloc));
+ let utc=Date.UTC(+m[3],+m[2]-1,+m[1],+m[4],+m[5]);
+ for(let i=0;i<2;i++){
+  const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(utc));
+  const v={};p.forEach(x=>v[x.type]=+x.value);
+  const paredeET=Date.UTC(v.year,v.month-1,v.day,v.hour%24,v.minute);
+  utc+=Date.UTC(+m[3],+m[2]-1,+m[1],+m[4],+m[5])-paredeET;
+ }
+ return horaBR(new Date(utc));
 }
 function estadoDC(){
  const et=agoraNoFuso('America/New_York');
@@ -503,10 +507,10 @@ const INFO={
 <!-- segunda linha: ganhou -->
 <path d="M560 245 v25 M548 258 l12 14 l12 -14"/>
 <rect x="360" y="252" width="80" height="40" rx="6"/><path d="M360 258 l40 22 l40 -22"/>
-<text x="452" y="280" font-size="16" fill="#111" stroke="none">5. Ganhou? Voucher chega no seu e-mail 🎁</text>
+<text x="452" y="280" font-size="15" fill="#111" stroke="none">5. Voucher no e-mail 🎁</text>
 <path d="M345 272 h-60 M297 260 l-14 12 l14 12"/>
 <path d="M205 250 h60 v44 h-60 Z M205 262 h60"/><circle cx="248" cy="278" r="6"/>
-<text x="120" y="280" font-size="16" fill="#111" stroke="none">6. Resgata na carteira</text>
+<text x="20" y="280" font-size="15" fill="#111" stroke="none">6. Resgata na carteira</text>
 </svg>
  <div class="secao verde"><h3>📱 Como apostar</h3>
  <p>Escolha o jogo, toque nos números ou no bichinho, coloque no <strong>carrinho</strong> e finalize. Aparece a <strong>invoice Lightning</strong> com QR: você tem <strong>5 minutos</strong> para pagar na sua carteira.</p></div>
@@ -616,9 +620,15 @@ function traduzirTela(){
  document.getElementById('voltar').textContent=T('voltar');
  document.querySelectorAll('.voltar-entrada').forEach(b=>b.textContent=T('voltar'));
  const bs=document.getElementById('btn-sair');if(bs)bs.textContent=T('sair');
- const cats=document.querySelectorAll('.botao-categoria span');
- if(cats[1])cats[1].textContent=T('menuLot').replace('🍀 ','');
- if(cats[2])cats[2].textContent={pt:'Loterias Americanas',en:'American Lotteries',es:'Loterías Americanas',fr:'Loteries américaines',ja:'アメリカの宝くじ',zh:'美國彩票'}[LANG]||cats[2].textContent;
+ const catNome={bicho:{pt:'Jogo do Bicho',en:'Animal Game',es:'Jogo do Bicho',fr:'Jogo do Bicho',de:'Tier-Spiel',it:'Gioco degli Animali',ar:'لعبة الحيوان',he:'משחק החיות',ja:'ビチョ',zh:'動物遊戲'},
+  br:{pt:'Loterias do Brasil',en:'Brazilian Lotteries',es:'Loterías de Brasil',fr:'Loteries du Brésil',de:'Brasilianische Lotterien',it:'Lotterie Brasiliane',ar:'يانصيب البرازيل',he:'לוטו ברזילאי',ja:'ブラジルの宝くじ',zh:'巴西彩票'},
+  us:{pt:'Loterias Americanas',en:'American Lotteries',es:'Loterías Americanas',fr:'Loteries américaines',de:'Amerikanische Lotterien',it:'Lotterie Americane',ar:'يانصيب أمريكا',he:'לוטו אמריקאי',ja:'アメリカの宝くじ',zh:'美國彩票'}};
+ document.querySelectorAll('.botao-categoria').forEach(b=>{const sp=b.querySelector('span');if(sp&&catNome[b.dataset.pagina])sp.textContent=catNome[b.dataset.pagina][LANG]||catNome[b.dataset.pagina].pt;});
+ const midia=document.getElementById('midia-btn');
+ if(midia)midia.textContent='📣 '+({pt:'Mídia',en:'Media',es:'Medios',fr:'Médias',de:'Medien',it:'Media',ar:'الإعلام',he:'מדיה',ja:'メディア',zh:'媒體'}[LANG]||'Mídia');
+ const aba=document.querySelector('#aba-cortina span');
+ if(aba)aba.textContent=document.getElementById('cortina').classList.contains('aberta')
+  ?({pt:'FECHAR',en:'CLOSE',es:'CERRAR',fr:'FERMER',de:'SCHLIESSEN',it:'CHIUDI',ar:'إغلاق',he:'סגור',ja:'閉じる',zh:'關閉'}[LANG]||'FECHAR'):'MENU';
  document.getElementById('tela-adicionar').textContent=T('jogarCarrinho');
  // Rodapé não é reescrito na troca de idioma: ele guarda os atalhos ocultos © e .com™.
  const q=document.querySelector('#tela-valores p');if(q)q.textContent=T('quanto');

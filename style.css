@@ -465,3 +465,5 @@ body.tema-mac .bicho-nome{font-weight:700}
 #cortina-bandeiras{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
 #cortina-bandeiras button{background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:12px;padding:6px;cursor:pointer}
 #cortina-bandeiras img{width:100%;border-radius:6px;display:block}
+
+#cortina{padding-left:64px}
