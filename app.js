@@ -431,27 +431,47 @@ function abrirLoteria(nome){
 
 // Cortina lateral + telinhas de explicacao
 const INFO={
- bicho:['🐾 Como jogar no Jogo do Bicho',`<p>Todo dia, <strong>3 vezes ao dia</strong>, sai um número oficial de 4 dígitos em Washington DC (EUA), o <strong>DC-4</strong>. É ele que decide. A casa não sorteia nada.</p>
- <p><strong>Grupo:</strong> os 2 últimos números dizem o bicho. Ex.: terminou em 84, deu grupo 21, Touro. Paga <strong>18x</strong>.</p>
- <p><strong>Dezena:</strong> acertar os 2 últimos números. Paga <strong>60x</strong>.</p>
- <p><strong>Centena:</strong> acertar os 3 últimos. Paga <strong>600x</strong>.</p>
- <p><strong>Milhar:</strong> acertar os 4 números. Paga <strong>4000x</strong>.</p>
- <p>Você sempre joga no <strong>próximo sorteio</strong>. As apostas fecham 30 minutos antes e reabrem 30 minutos depois.</p>`],
- loterias:['🍀 Como jogar nas loterias',`<p>Você escolhe os números do seu jogo favorito: Quina, Mega-Sena, Dia de Sorte, +Milionária, Powerball, Mega Millions, Lotto America ou 2by2.</p>
- <p>O resultado é o <strong>sorteio oficial</strong> de cada loteria, na Caixa ou nos Estados Unidos. A casa não sorteia nada.</p>
- <p>O prêmio é o <strong>acumulado do nosso pote</strong>, que vai enchendo com as apostas. Um ganhador leva o pote todo; se vários acertarem, o prêmio é dividido entre eles e cada um recebe sua parte por voucher.</p>
- <p>As apostas fecham 30 minutos antes de cada sorteio.</p>`],
+ bicho:['🐾 Como jogar no Jogo do Bicho',`
+ <div class="secao verde"><h3>🐾 O jogo</h3>
+ <p>Todo dia, <strong>3 vezes ao dia</strong>, sai um número oficial de 4 dígitos em Washington DC (EUA): o <strong>DC-4</strong>. É esse número que decide tudo. <strong>A casa não sorteia nada.</strong></p>
+ <p><strong>Grupo:</strong> os 2 últimos números dizem o bicho. Ex.: terminou em 84, deu grupo 21, Touro. Paga <strong>18x</strong>.<br>
+ <strong>Dezena:</strong> acertar os 2 últimos números. Paga <strong>60x</strong>.<br>
+ <strong>Centena:</strong> acertar os 3 últimos. Paga <strong>600x</strong>.<br>
+ <strong>Milhar:</strong> acertar os 4 números. Paga <strong>4000x</strong>.</p></div>
+ <div class="secao amarela"><h3>⏰ O tempo do jogo</h3>
+ <p>Você sempre joga no <strong>próximo sorteio</strong>. Faltando 15 minutos, o botão <strong>começa a piscar</strong> com o reloginho, pra dar tempo de apostar.</p>
+ <p><strong>10 minutos antes</strong> do sorteio, o botão <strong>pausa</strong>: ninguém cria aposta nova enquanto o sorteio acontece. Isso é seriedade: ninguém aposta sabendo o resultado.</p>
+ <p>Saiu o resultado oficial e passaram <strong>10 minutos</strong>, o botão <strong>libera</strong> de novo pro próximo sorteio. O contador na tela mostra quanto falta.</p></div>
+ <div class="secao azul"><h3>🇺🇸 Por que o DC-4 de Washington?</h3>
+ <p>A Loteria Federal brasileira só sorteia <strong>2 ou 3 vezes por semana</strong> e às vezes <strong>atrasa</strong>. Nos outros dias, cada banca inventa o próprio sorteio, do jeito que quiser. É aí que mora o golpe.</p>
+ <p>O <strong>DC-4</strong> é a loteria oficial de Washington DC, capital dos Estados Unidos: sorteia <strong>3 vezes ao dia, todos os dias</strong>, no horário certo, com resultado público que <strong>qualquer pessoa pode conferir</strong>. Impossível de manipular, impossível de atrasar o jogo.</p></div>`],
+ loterias:['🍀 Como jogar nas loterias',`
+ <div class="secao verde"><h3>🇧🇷 Loterias do Brasil</h3>
+ <p><strong>Quina, Mega-Sena, Dia de Sorte e +Milionária.</strong> Você escolhe seus números e o resultado é o <strong>sorteio oficial da Caixa Econômica Federal</strong>. A casa não sorteia nada.</p></div>
+ <div class="secao azul"><h3>🇺🇸 Loterias americanas</h3>
+ <p><strong>Powerball, Mega Millions, Lotto America e 2by2.</strong> O resultado vem do <strong>órgão oficial de cada loteria</strong> nos Estados Unidos. Cada uma tem sua fonte oficial, pública e conferível.</p></div>
+ <div class="secao amarela"><h3>🏆 O prêmio é o pote</h3>
+ <p>O prêmio é o <strong>acumulado do nosso pote</strong>, que enche com as apostas: <strong>90% de tudo que entra vai pro pote</strong>. Um ganhador leva tudo; se vários acertarem, o prêmio é <strong>dividido</strong> e cada um recebe sua parte por voucher.</p></div>
+ <div class="secao vermelha"><h3>⏰ Pausa séria, sem aposta atrasada</h3>
+ <p>Antes do fechamento, o botão <strong>pisca com o contador</strong> pra dar tempo de apostar. <strong>30 minutos antes</strong> do sorteio oficial, o botão <strong>pausa</strong> e ninguém cria aposta nova.</p>
+ <p>Se a Caixa ou a loteria americana <strong>atrasar o sorteio</strong>, a gente continua pausado. Só libera quando o <strong>resultado oficial atualizar</strong>. É a seriedade do sistema: ninguém aposta depois que o número saiu.</p></div>`],
  premio:['🏆 Como você recebe o prêmio',`<p>Depois do sorteio, nosso agente confere todas as apostas pagas.</p>
  <p>Se você ganhou, recebe um <strong>voucher Lightning por e-mail</strong>, no endereço do seu cadastro. É só resgatar na sua carteira.</p>
  <p>O prêmio fica esperando por <strong>3 meses</strong>. Depois desse prazo, o voucher é cancelado. Fique de olho no seu e-mail!</p>
- <p>Ganhadores são publicados só pelo <strong>nick</strong>, nunca pelo nome de verdade.</p>`],
- influenciador:['🎁 Código do influenciador',`<p>Seu influenciador favorito tem um código de <strong>5 letras ou números</strong>.</p>
+ <p>Ganhadores são publicados só pelo <strong>código</strong>, nunca pelo nome de verdade.</p>`],
+ influenciador:['🎁 Código do influenciador',`<p>Seu influenciador favorito tem um código de <strong>3 letras ou números</strong>.</p>
  <p>Coloque o código na hora de finalizar o carrinho. Assim, mesmo se você perder, entra no <strong>sorteio dos influenciadores</strong>, decidido pelo número oficial da Loteria Federal.</p>
  <p>Sem o código, você joga normalmente, mas não entra nessa promoção.</p>`],
- regras:['📜 Regras do jogo',`<p><strong>Prazo de pagamento:</strong> depois de finalizar, você tem <strong>5 minutos</strong> para pagar a fatura. Se demorar, sua aposta pode cair no próximo sorteio, ou ficar pausada se o jogo já tiver encerrado.</p>
- <p><strong>Pausa:</strong> as apostas fecham 30 minutos antes de cada sorteio e reabrem 30 minutos depois.</p>
- <p><strong>Recibo:</strong> ao pagar, você recebe por e-mail o recibo da sua aposta, enviado do domínio oficial <strong>@bichocoin.com</strong>. É a prova de que apostou no lugar certo.</p>
- <p><strong>Prêmio:</strong> voucher por e-mail, válido por 3 meses.</p>`],
+ regras:['📜 Regras do jogo',`
+ <div class="secao amarela"><h3>⏰ Tempo e pausa</h3>
+ <p><strong>Jogo do Bicho:</strong> botão piscando 15 minutos antes; pausa de 10 minutos antes até 10 minutos depois do sorteio do DC-4.</p>
+ <p><strong>Loterias:</strong> botão piscando antes do fechamento; pausa 30 minutos antes do sorteio oficial e só libera quando o resultado oficial atualizar no site. Atrasou o sorteio, continua pausado.</p>
+ <p>Botão pausado = <strong>nenhuma aposta nova</strong> naquela categoria, até liberar.</p></div>
+ <div class="secao verde"><h3>⚡ Pagamento</h3>
+ <p>Depois de finalizar o carrinho, você tem <strong>5 minutos</strong> para pagar a invoice Lightning. Sem pagamento, a aposta não vale.</p>
+ <p>Ao pagar, você recebe o <strong>recibo por e-mail</strong>, do domínio oficial <strong>@bichocoin.com</strong>, com o código da sua aposta e o sorteio em que ela entrou. É a sua prova.</p></div>
+ <div class="secao azul"><h3>🎁 Prêmio</h3>
+ <p>Ganhou, o prêmio chega por <strong>voucher Lightning no seu e-mail</strong>. Ganhadores são publicados só pelo <strong>código</strong>, nunca pelo nome de verdade. O bicho sempre paga!</p></div>`],
  somos:['👋 Quem somos',`
  <div class="secao vermelha"><h3>🚨 O golpe das casas de bicho</h3>
  <p>A maioria das casas <strong>inventa o próprio resultado</strong>. A Loteria Federal só sorteia 2 ou 3 vezes por semana — nos outros dias, cada casa sorteia seus números, do jeito que quiser. É aí que mora o golpe.</p></div>
