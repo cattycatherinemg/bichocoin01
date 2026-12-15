@@ -535,10 +535,10 @@ INFO.comojogar=['🎲 Como jogar',INFO.bicho[1]+INFO.loterias[1]+INFO.regras[1]]
 const cortina=document.getElementById('cortina'),
  fundo=document.getElementById('cortina-fundo'),
  info=document.getElementById('info');
-function fecharCortina(){cortina.classList.remove('aberta');fundo.hidden=true;}
-const abrirCortina=()=>{cortina.classList.add('aberta');fundo.hidden=false;};
-document.getElementById('aba-cortina').addEventListener('click',abrirCortina);
-document.getElementById('cortina-fechar').addEventListener('click',fecharCortina);
+const abaCortina=document.getElementById('aba-cortina');
+function fecharCortina(){cortina.classList.remove('aberta');fundo.hidden=true;abaCortina.querySelector('span').textContent='MENU';}
+const abrirCortina=()=>{cortina.classList.add('aberta');fundo.hidden=false;abaCortina.querySelector('span').textContent='FECHAR';};
+abaCortina.addEventListener('click',()=>cortina.classList.contains('aberta')?fecharCortina():abrirCortina());
 fundo.addEventListener('click',fecharCortina);
 document.querySelectorAll('[data-info]').forEach(b=>
  b.addEventListener('click',()=>{
