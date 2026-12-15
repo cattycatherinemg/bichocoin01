@@ -604,7 +604,7 @@ document.getElementById('idiomas-fechar').addEventListener('click',()=>
  document.getElementById('idiomas-tela').hidden=true);
 document.querySelectorAll('[data-lang]').forEach(b=>
  b.addEventListener('click',()=>{aplicarIdioma(b.dataset.lang);
-  document.getElementById('idiomas-tela').hidden=true;fecharCortina();}));
+  document.getElementById('idiomas-tela').hidden=true;fecharCortina();const mt=document.getElementById('modal-traducao');if(mt)mt.hidden=true;}));
 try{const salvo=localStorage.getItem('bichocoin-lang');if(salvo)aplicarIdioma(salvo);}catch(e){}
 
 function traduzirTela(){
@@ -845,9 +845,13 @@ document.getElementById('prop-enviar').onclick=()=>{
 });
 
 // Barrinha Traducao abre a telinha das bandeiras
+const modalTraducao=document.createElement('div');
+modalTraducao.id='modal-traducao';modalTraducao.hidden=true;
+modalTraducao.innerHTML='<div class="modal-traducao-caixa"><h3>🌐 Tradução</h3><div id="modal-bandeiras"></div></div>';
+document.body.appendChild(modalTraducao);
+modalTraducao.addEventListener('click',e=>{if(e.target===modalTraducao)modalTraducao.hidden=true;});
 document.getElementById('traducao-titulo').addEventListener('click',()=>{
- const band=document.getElementById('cortina-bandeiras');
- const abrir=band.style.display==='none';
- band.style.display=abrir?'grid':'none';
- band.classList.toggle('coluna',abrir);
+ const destino=document.getElementById('modal-bandeiras');
+ document.querySelectorAll('#cortina-bandeiras button').forEach(b=>destino.appendChild(b));
+ fecharCortina();modalTraducao.hidden=false;
 });
