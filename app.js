@@ -527,10 +527,14 @@ function renderModalidades(p){
  window._dc=p;
  const milhar=(p.dc4||{}).milhar||'';if(milhar.length!==4)return;
  const dezena=milhar.slice(2),grupo=Math.ceil((+dezena||100)/4);
- document.getElementById('dc-ultimo').textContent=T('ultimo')+': '+(p.dc4.quando||'');
+ const et=agoraNoFuso('America/New_York');
+ const prox=[[13,50],[19,50],[23,30]].find(([h,m])=>{const d=new Date(et);d.setHours(h,m,0,0);return d>et;})||[13,50];
+ document.getElementById('dc-ultimo').innerHTML=imgBicho(grupo-1,'bicho-img-pequena')+
+  `<div>Sorteio realizado: <strong>${String(grupo).padStart(2,'0')} ${nomeBicho(grupo-1)}</strong><br>`+
+  `Último sorteio: ${p.dc4.quando||''} · Próximo sorteio: ${String(prox[0]).padStart(2,'0')}h${String(prox[1]).padStart(2,'0')} ET</div>`;
  const dados=[
-  ['Grupo',T('grupo'),String(grupo).padStart(2,'0'),imgBicho(grupo-1,'bicho-img-pequena')+' '+nomeBicho(grupo-1),'18x',''],
-  ['Dezena',T('dezena'),dezena,imgBicho(grupo-1,'bicho-img-pequena')+' '+nomeBicho(grupo-1),'60x',''],
+  ['Grupo',T('grupo'),String(grupo).padStart(2,'0'),'','18x',''],
+  ['Dezena',T('dezena'),dezena,'','60x',''],
   ['Centena',T('centena'),milhar.slice(1),'','600x','larga'],
   ['Milhar',T('milhar'),milhar,'','4000x','larga']];
  document.getElementById('modalidades').innerHTML=dados.map(d=>

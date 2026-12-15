@@ -447,3 +447,8 @@ body.tema-mac .bicho-nome{font-weight:700}
 #dc-aviso{font-weight:800;color:#c62828;min-height:1.2em}
 
 .card button.piscando{animation:piscar .6s infinite;background:#c62828!important;color:#fff!important}
+
+.destaque h1{white-space:nowrap;font-size:clamp(22px,6vw,34px)}
+#dc-ultimo{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;font-size:17px;margin:10px 0}
+#dc-ultimo .bicho-img-pequena{width:84px;height:84px;border-radius:50%}
+.modalidade .p-bicho:empty{display:none}
