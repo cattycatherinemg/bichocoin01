@@ -167,6 +167,20 @@ function msDC(){
 }
 // Pausa do bicho (regra do Ricardo): 15 min antes o botao pisca avisando;
 // 10 min antes ate 10 min depois do sorteio, aposta pausada com contador da liberacao.
+
+// Horarios exibidos sempre em hora do Brasil (conversao com horario de verao automatica)
+function horaBR(dataET){
+ return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
+  .format(dataET).replace(', ',' · ')+' (hora do Brasil)';
+}
+function quandoBR(quando){
+ const m=(quando||'').match(/(\d{2})\/(\d{2})\/(\d{4}) · (\d{2})h(\d{2})/);
+ if(!m)return quando||'';
+ // monta o instante do sorteio em ET e converte
+ const et=new Date(Date.UTC(+m[3],+m[2]-1,+m[1],+m[4],+m[5]));
+ const desloc=new Date(et.toLocaleString('en-US',{timeZone:'America/New_York'}))-et;
+ return horaBR(new Date(et.getTime()-desloc));
+}
 function estadoDC(){
  const et=agoraNoFuso('America/New_York');
  const sorteios=[[13,50],[19,50],[23,30]].map(([h,m])=>{const d=new Date(et);d.setHours(h,m,0,0);return d;});
@@ -531,7 +545,7 @@ function renderModalidades(p){
  const prox=[[13,50],[19,50],[23,30]].find(([h,m])=>{const d=new Date(et);d.setHours(h,m,0,0);return d>et;})||[13,50];
  document.getElementById('dc-ultimo').innerHTML=imgBicho(grupo-1,'bicho-img-pequena')+
   `<div>Sorteio realizado: <strong>${String(grupo).padStart(2,'0')} ${nomeBicho(grupo-1)}</strong><br>`+
-  `Último sorteio: ${p.dc4.quando||''} · Próximo sorteio: ${String(prox[0]).padStart(2,'0')}h${String(prox[1]).padStart(2,'0')} ET</div>`;
+  `Último sorteio: ${quandoBR(p.dc4.quando)}<br>Próximo sorteio: ${horaBR(new Date(et.getFullYear(),et.getMonth(),et.getDate()+(prox[0]<et.getHours()?1:0),prox[0],prox[1]))}</div>`;
  const dados=[
   ['Grupo',T('grupo'),String(grupo).padStart(2,'0'),'','18x',''],
   ['Dezena',T('dezena'),dezena,'','60x',''],
